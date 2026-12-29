@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Drylin Liners &amp; Adapters</title>
+<meta name="description" content="Oefenprogramma met 44 flashcards voor artikelnummers van drylin R liners, massieve lagers, adapters en behuizingen. Voorkant het nummer, achterkant de uitleg en een productfoto. Ook met meerkeuzequiz, typoefening en een overzicht met de logica achter de nummers. Lichtgrijze pagina met witte kaarten, oranje accenten en het igus-logo, vergelijkbaar met Quizlet.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f2,#1b1b1a);--soft:light-dark(#e4e3e1,#343331);--card:light-dark(#fff,#262524);--ink:light-dark(#2b2a29,#f2f0ee);--mut:light-dark(#63605d,#b5b1ac);--line:light-dark(#dcd9d6,#484643);--acc:#f07d00;--tint:light-dark(#fde9d3,#4a2f12);--good:light-dark(#12733f,#6fdc9f);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.05;margin:0;font-weight:700}h2{font-size:24px;line-height:1.15;margin:32px 0 12px}
+button,input{font:500 16px/1.25 Roboto,system-ui,sans-serif;min-height:44px;border-radius:8px;border:0;padding:8px 16px;color:inherit}
+button{cursor:pointer;background:var(--soft);color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px}button.pri{background:var(--acc);color:#1f1000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{background:#fff;border-bottom:1px solid var(--line)}.top div{max-width:860px;margin:auto;padding:12px 16px}.top img{display:block;width:210px;height:auto}</style>
+<style>.top div{display:flex;align-items:center;justify-content:space-between;gap:16px}.top a{flex:none;color:#2b2a29;font-weight:500;text-decoration:none;padding:10px 14px;border-radius:8px;background:#e4e3e1}.top a:focus-visible{outline:3px solid #f07d00;outline-offset:2px}@media(max-width:420px){.top img{width:170px}}</style>
+<div class="top"><div><img src="img/logo.png" alt="igus.be motion plastics" width="1068" height="178"><a href="../">Alle sets</a></div></div><main>
+<style>
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:18px}
+.bar{height:8px;border-radius:4px;background:var(--soft);margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#modes{align-items:flex-start}#modes .pick{flex:none;display:grid;min-width:160px;border-radius:8px;background:var(--soft)}#modes .pick.on{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}#modes .pick button{background:none;box-shadow:none;text-align:left}#modes .head{display:flex;align-items:stretch}#modes .head .cur{flex:1;padding-right:4px}#modes .pick>[data-m]{margin:0 16px;padding:8px 0;border-top:1px solid var(--line);border-radius:0}
+#modes .more{flex:none;display:flex;align-items:center;justify-content:center;width:44px;padding:0}#modes .more::after{content:"";flex:none;width:8px;height:8px;border:solid var(--acc);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}#modes .more[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}#groups{margin-top:12px;gap:6px}#groups button{font-size:14px;font-weight:400;min-height:38px;padding:6px 14px;border-radius:999px;background:none;border:1px solid var(--line)}#groups button:hover{border-color:var(--mut)}#groups button[aria-pressed=true]{background:var(--tint);border-color:var(--acc);box-shadow:none;font-weight:500}#groups button small{font-size:13px;color:var(--mut);margin-left:2px}
+@media(max-width:600px){#modes,#groups{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}#modes button,#groups button{flex:none}#modes button{padding:8px 11px;font-size:15px}}
+</style>
+<header><h1>Drylin Liners &amp; Adapters</h1><span id="known"></span></header>
+<div class="row" id="modes" role="group" aria-label="Oefenvorm"></div>
+<div class="row" id="groups" role="group" aria-label="Selectie"></div>
+<div class="bar"><i id="fill"></i></div><div class="meta"><span id="pos"></span><span id="score"></span></div>
+<style>
+.stage{perspective:1400px}
+#card{display:grid;width:100%;padding:0;background:none;transform-style:preserve-3d;transition:transform .45s;min-height:min(430px,62vh)}
+#card.f{transform:rotateX(180deg)}
+.face{border:1px solid var(--line);border-top:4px solid var(--acc);grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);color:var(--ink);border-radius:14px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.back{transform:rotateX(180deg)}
+.nr{font-weight:700;font-size:clamp(38px,9vw,68px);line-height:1.05}.back .nr{font-size:28px}
+.ph{background:#fff;border-radius:10px;display:block;width:min(100%,340px);aspect-ratio:5/4;object-fit:contain}
+.what{font-size:20px;line-height:1.35;font-weight:500;max-width:30em}.hint{color:var(--mut);font-weight:400;font-size:15px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ctl button{min-height:52px}.sub{margin-top:8px;justify-content:space-between}
+</style>
+<section id="cards"><div class="stage"><button id="card" aria-live="polite"><span class="face" id="front"></span><span class="face back" id="back"></span></button></div>
+<div class="ctl"><button id="no">Nog oefenen</button><button id="yes" class="pri">Ken ik</button></div>
+<div class="row sub"><button id="prev">Vorige</button><button id="side" aria-pressed="false">Begin met de foto</button><button id="mix">Schudden</button></div></section>
+<style>
+.panel{border:1px solid var(--line);border-top:4px solid var(--acc);background:var(--card);color:var(--ink);border-radius:14px;padding:24px}.panel .ask{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:18px}
+.panel .nr{font-size:clamp(34px,7vw,52px)}.panel .ph{width:min(100%,280px)}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#opts button{background:none;color:var(--ink);border:2px solid var(--line);min-height:60px;text-align:left}
+#opts .ok{border-color:var(--good);color:var(--good);opacity:1}#opts .ko{border-color:var(--bad);color:var(--bad)}
+#type{display:flex;gap:8px}#ans{flex:1;border:2px solid var(--line);background:transparent}
+#fb{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}#fb p{margin:0;flex:1 1 260px}#fb b{display:block}#fb .ph{width:110px}.g{color:var(--good)}.b{color:var(--bad)}
+@media(max-width:480px){#opts{grid-template-columns:minmax(0,1fr)}.panel,.face{padding:18px}}
+</style>
+<section id="quiz" class="panel" hidden><div class="ask" id="ask"></div><div id="opts"></div>
+<form id="type"><input id="ans" aria-label="Artikelnummer" placeholder="bv. JUM-01" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="pri">Controleer</button></form>
+<div id="fb" aria-live="polite" hidden></div></section>
+<section id="done" class="panel" hidden><div class="ask" id="end"></div></section>
+<style>
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+#list div{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;line-height:1.35;font-size:15px}#list b{display:block;font-size:18px;margin:8px 0 2px}
+#uitleg{margin-top:20px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 16px}#uitleg[open]{padding-bottom:8px}
+#uitleg summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;list-style:none;border-radius:8px}#uitleg summary::-webkit-details-marker{display:none}#uitleg summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#uitleg h2{margin:12px 0}#uitleg summary::after{content:"";flex:none;width:10px;height:10px;margin:0 4px;border:solid var(--acc);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}#uitleg[open] summary::after{transform:translateY(3px) rotate(225deg)}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 28px}dl div{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line)}dt{flex:0 0 92px;font-weight:700}dd{margin:0}
+#q{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+@media(max-width:430px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="all" hidden>
+<details id="uitleg"><summary><h2>Verklaring artikelnummer</h2></summary><dl id="logic"></dl></details>
+<h2>Alle kaarten in deze selectie</h2><input id="q" type="search" aria-label="Zoeken" placeholder="Zoek op nummer of uitleg"><div id="list"></div>
+<p><button id="reset">Voortgang wissen</button></p></section>
+</main>
+<script>{
+// nummer | uitleg | groep | gelijkende foto's
+const C=`JUM-01|iglidur J, lang, gesloten, voor assen|l|a
+JUMO-01|iglidur J, lang, open, voor ondersteunde assen|l|b
+JUM-11|iglidur J, lang, gesloten, precisie|l|a
+JUMO-11|iglidur J, lang, open, precisie|l|b
+JUM-02|iglidur J, kort, gesloten, voor assen|l|a
+J200UM-01|iglidur J200, lang, gesloten, voor assen|l|c
+J200UMO-01|iglidur J200, lang, open, voor ondersteunde assen|l|d
+E7UM-01|iglidur E7, lang, gesloten, voor assen|l|c
+E7UMO-01|iglidur E7, lang, open, voor ondersteunde assen|l|d
+E7UM-02|iglidur E7, kort, gesloten, voor assen|l|c
+XUM-01|iglidur X, lang, gesloten, hoge temperatuur|l|c
+XUMO-01|iglidur X, lang, open, hoge temperatuur|l|d
+XUM-02|iglidur X, kort, gesloten, hoge temperatuur|l|c
+A180UM-01|iglidur A180, lang, gesloten, voor assen|l|e
+A180UMO-01|iglidur A180, lang, open, voor ondersteunde assen|l|f
+A160UM-01|iglidur A160, lang, gesloten, voor assen|l|g
+A160UMO-01|iglidur A160, lang, open, voor ondersteunde assen|l|h
+A160UM-02|iglidur A160, kort, gesloten, voor assen|l|g
+RJM-01|Massief lineair lager in iglidur J (geen liner, want geen U)|m|i
+RJMP-01|Massief lineair lager in iglidur J, precisie (geen liner, want geen U)|m|i
+RA160M-01-10|Massief lineair lager in iglidur A160 (geen liner, want geen U)|m|j
+RJUM-01|Gesloten aluminium adapter met iglidur J-liner|a|k
+RJUM-11|Gesloten aluminium adapter met iglidur J-liner, precisie|a|k
+RJUM-ES|Gesloten adapter in roestvrij staal|a|l
+RJUM-03|Gesloten aluminium adapter, zwevend|a|m
+TJUM-01|Gedeelde aluminium adapter met iglidur J-liner|a|n
+TJUM-03|Gedeelde aluminium adapter, zwevend|a|m
+OJUM-01|Open aluminium adapter, voor ondersteunde assen|a|o
+OJUM-03|Open aluminium adapter, zwevend|a|o
+RJUM-05|Gesloten aluminium adapter, kort (kussenblok)|a|p
+RJUM-06|Gesloten aluminium adapter, lang (kussenblok)|a|p
+OJUM-06|Open aluminium adapter, lang (kussenblok)|a|q
+FJUM-01|Gesloten aluminium adapter met ronde flens|a|r
+FJUM-02|Gesloten aluminium adapter met vierkante flens|a|s
+RGA-01|Aluminium behuizing, gesloten, lang|b|t
+RGA-03|Aluminium behuizing, gesloten, lang, zwevend (zelfuitlijnend)|b|t
+RGA-04|Aluminium behuizing, gesloten, lang, met massief kunststof lager|b|t
+RGAS-01|Aluminium behuizing, gesloten, kort|b|u
+RGAS-03|Aluminium behuizing, gesloten, kort, zwevend (zelfuitlijnend)|b|u
+RGAS-04|Aluminium behuizing, gesloten, kort, met massief kunststof lager|b|u
+OGA-01|Aluminium behuizing, open, lang|b|v
+OGA-03|Aluminium behuizing, open, lang, zwevend (zelfuitlijnend)|b|v
+OGAS-01|Aluminium behuizing, open, kort|b|w
+OGAS-03|Aluminium behuizing, open, kort, zwevend (zelfuitlijnend)|b|w`.split('\n').map(s=>{const[n,w,g,k]=s.split('|');return{n,w,g,k}});
+const L=[['J, J200, E7, X, A180, A160','het iglidur-materiaal van de liner'],['UM','er zit een liner in (de U van liner)'],['geen U','massief lager, dus geen liner'],['UMO','open liner, voor ondersteunde assen'],['R… vooraan','gesloten adapter, massief lager of behuizing'],['O… vooraan','open adapter of behuizing'],['T… vooraan','gedeelde adapter'],['F… vooraan','adapter met flens'],['-01 / -02','liner: lang / kort. Bij FJUM: ronde / vierkante flens. Bij RGA(S) en OGA(S) is -01 de standaarduitvoering'],['RGA / OGA','aluminium behuizing, lang: gesloten / open'],['RGAS / OGAS','aluminium behuizing, kort: gesloten / open (S van short)'],['-11','precisie'],['-03','adapter of behuizing: zwevend (zelfuitlijnend)'],['-04','behuizing: met massief kunststof lager'],['-05 / -06','kussenblok: kort / lang'],['-ES','roestvrij staal']];
+const M={cards:'Kaartjes',mc:'Meerkeuze',type:'Typen',all:'Overzicht'},G={x:'Alles',l:'Liners',m:'Massieve lagers',a:'Adapters',b:'Behuizingen',t:'Nog te leren'};
+const $=i=>document.getElementById(i),KEY='artnr1';
+let st={mode:'cards',grp:'x',know:{},photo:false};
+try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pic=(c,alt='')=>`<img class="ph" src="img/${c.n}.jpg" alt="${alt}">`;
+let deck=[],i=0,right=0,wrong=[],locked=false,open=false;
+const pool=()=>C.filter(c=>st.grp=='x'||(st.grp=='t'?!st.know[c.n]:c.g==st.grp));
+const start=(d)=>{deck=d||shuf(pool());i=0;right=0;wrong=[];draw()};
+const tabs=()=>{
+ const cur=st.mode=='all'?st.last||'cards':st.mode;
+ $('modes').innerHTML=`<div class="pick${st.mode!='all'?' on':''}"><div class="head"><button class="cur" data-m="${cur}" aria-pressed="${st.mode!='all'}">${M[cur]}</button><button class="more" data-x="1" aria-expanded="${open}" aria-label="Andere oefenvormen"></button></div>`+(open?['cards','mc','type'].filter(k=>k!=cur).map(k=>`<button data-m="${k}">${M[k]}</button>`).join(''):'')+`</div><button data-m="all" aria-pressed="${st.mode=='all'}">${M.all}</button>`;
+ $('groups').innerHTML=Object.entries(G).map(([k,v])=>`<button data-g="${k}" aria-pressed="${st.grp==k}">${v} <small>${k=='x'?C.length:k=='t'?C.filter(c=>!st.know[c.n]).length:C.filter(c=>c.g==k).length}</small></button>`).join('');
+ $('known').textContent=C.filter(c=>st.know[c.n]).length+' van '+C.length+' gekend'};
+const draw=()=>{
+ tabs();save();const all=st.mode=='all',end=!all&&i>=deck.length;
+ $('cards').hidden=st.mode!='cards'||end;$('quiz').hidden=!(st.mode=='mc'||st.mode=='type')||end;$('all').hidden=!all;$('done').hidden=!end;
+ document.querySelector('.bar').hidden=document.querySelector('.meta').hidden=all;
+ $('fill').style.width=(deck.length?i/deck.length*100:0)+'%';
+ $('pos').textContent=deck.length?`Kaart ${Math.min(i+1,deck.length)} van ${deck.length}`:'';
+ $('score').textContent=i||wrong.length?`${right} juist, ${wrong.length} nog oefenen`:'';
+ if(all)return list();if(end)return finish();
+ st.mode=='cards'?card():ask()};
+const card=()=>{const c=deck[i],k=$('card');k.style.transition='none';k.classList.remove('f');void k.offsetWidth;k.style.transition='';
+ $('front').innerHTML=(st.photo?pic(c,'Productfoto'):`<span class="nr">${c.n}</span>`)+'<span class="hint">Tik om te draaien</span>';
+ $('back').innerHTML=`<span class="nr">${c.n}</span>${pic(c,'Productfoto '+c.n)}<span class="what">${c.w}</span>`;
+ $('front').ariaHidden='false';$('back').ariaHidden='true';
+ $('side').setAttribute('aria-pressed',st.photo);$('prev').disabled=!i};
+const flip=()=>{const f=$('card').classList.toggle('f');$('front').ariaHidden=String(f);$('back').ariaHidden=String(!f)};
+const mark=ok=>{const c=deck[i];wrong=wrong.filter(x=>x!=c);if(ok){right++;st.know[c.n]=1}else{wrong.push(c);delete st.know[c.n]}};
+const ask=()=>{locked=false;const c=deck[i],mc=st.mode=='mc',t=mc?Math.random()*3|0:3;$('fb').hidden=true;$('type').hidden=mc;$('opts').hidden=!mc;
+ $('ask').innerHTML=t==0?`<span class="hint">Wat betekent dit nummer?</span><span class="nr">${c.n}</span>`:t==1?`<span class="hint">Welk nummer hoort hierbij?</span><span class="what">${c.w}</span>`:t==2?`<span class="hint">Welk nummer hoort bij deze foto?</span>${pic(c,'Productfoto')}`:`<span class="hint">Typ het artikelnummer</span>${pic(c,'Productfoto')}<span class="what">${c.w}</span>`;
+ if(!mc){$('ans').value='';$('ans').disabled=false;$('ans').focus({preventScroll:true});return}
+ let o=shuf(C.filter(x=>x!=c&&(t!=2||x.k!=c.k)));o.sort((a,b)=>(b.g==c.g)-(a.g==c.g));
+ $('opts').innerHTML=shuf([c,...o.slice(0,3)]).map(x=>`<button data-n="${x.n}">${t==0?x.w:x.n}</button>`).join('')};
+const answer=(ok)=>{if(locked)return;locked=true;const c=deck[i];mark(ok);tabs();save();
+ $('score').textContent=`${right} juist, ${wrong.length} nog oefenen`;
+ $('fb').innerHTML=`${$('ask').querySelector('img')?'':pic(c,'Productfoto '+c.n)}<p><b class="${ok?'g':'b'}">${ok?'Juist':'Niet juist'}: ${c.n}</b>${c.w}</p><button class="pri" id="next">Volgende</button>`;$('fb').hidden=false;
+ $('next').onclick=()=>{i++;draw()};$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})};
+const finish=()=>{const none=!deck.length;
+ $('end').innerHTML=none?`<span class="what">Hier staan geen kaarten meer. Je kent ze allemaal.</span><button class="pri" id="again">Alles opnieuw oefenen</button>`:`<span class="nr">${right} / ${deck.length}</span><span class="what">${wrong.length?'Nog te oefenen: '+wrong.map(c=>c.n).join(', '):'Alles juist in deze ronde.'}</span><div class="row">${wrong.length?'<button class="pri" id="redo">Oefen de foute</button>':''}<button id="again">Nieuwe ronde</button></div>`;
+ $('again').onclick=()=>{if(!pool().length)st.grp='x';start()};if($('redo'))$('redo').onclick=()=>start(shuf(wrong))};
+const list=()=>{const s=$('q').value.toLowerCase();const r=pool().filter(c=>(c.n+' '+c.w).toLowerCase().includes(s));
+ $('list').innerHTML=r.map(c=>`<div>${pic(c,'Productfoto '+c.n)}<b>${c.n}</b>${c.w}</div>`).join('')||'Geen kaarten gevonden.'};
+$('logic').innerHTML=L.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){open=!open;tabs();$('modes').querySelector('.more').focus({preventScroll:true});return}if(b.dataset.m==st.mode){if(open){open=false;tabs()}return}open=false;st.mode=b.dataset.m;if(st.mode!='all')st.last=st.mode;start()};
+$('groups').onclick=e=>{const b=e.target.closest('button');if(b){st.grp=b.dataset.g;start()}};
+$('card').onclick=flip;$('yes').onclick=()=>{mark(true);i++;draw()};$('no').onclick=()=>{mark(false);i++;draw()};
+$('prev').onclick=()=>{if(i){i--;const c=deck[i];if(wrong.includes(c))wrong=wrong.filter(x=>x!=c);else right--;draw()}};
+$('side').onclick=()=>{st.photo=!st.photo;save();card()};$('mix').onclick=()=>start();
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||locked)return;const n=deck[i].n;for(const x of $('opts').children)if(x.dataset.n==n)x.className='ok';if(b.dataset.n!=n)b.className='ko';answer(b.dataset.n==n)};
+$('type').onsubmit=e=>{e.preventDefault();const f=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!f($('ans').value))return;$('ans').disabled=true;answer(f($('ans').value)==f(deck[i].n))};
+$('q').oninput=list;let sure=false;$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Zeker? Tik nog eens om te wissen';return}sure=false;$('reset').textContent='Voortgang wissen';st.know={};draw()};
+addEventListener('keydown',e=>{if(st.mode!='cards'||$('cards').hidden)return;if(e.key=='ArrowRight')$('yes').click();else if(e.key=='ArrowLeft')$('no').click();else if(e.key==' '&&e.target==document.body){e.preventDefault();flip()}});
+start();
+}</script></body></html>

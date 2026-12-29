@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Drylin Rails &amp; Wagens</title>
+<meta name="description" content="Oefenprogramma met 71 flashcards voor drylin rails, blokken, wagens, telescooprails en assen. Kleurcode per reeks: W, N, T, R en Q. Elk nummer heeft xx op de plaats van de maat, met uitleg per deel, foto uit de catalogus, maten en wat erbij past. Ook meerkeuze, typen en nummers ontleden. Lichtgrijze pagina met witte kaarten en igus-logo.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f2,#1b1b1a);--soft:light-dark(#e4e3e1,#343331);--card:light-dark(#fff,#262524);--ink:light-dark(#2b2a29,#f2f0ee);--mut:light-dark(#63605d,#b5b1ac);--line:light-dark(#dcd9d6,#484643);--acc:#f07d00;--tint:light-dark(#fde9d3,#4a2f12);--good:light-dark(#12733f,#6fdc9f);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.05;margin:0;font-weight:700}h2{font-size:24px;line-height:1.15;margin:32px 0 12px}
+button,input{font:500 16px/1.25 Roboto,system-ui,sans-serif;min-height:44px;border-radius:8px;border:0;padding:8px 16px;color:inherit}
+button{cursor:pointer;background:var(--soft);color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px}button.pri{background:var(--acc);color:#1f1000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{background:#fff;border-bottom:1px solid var(--line)}.top div{max-width:860px;margin:auto;padding:12px 16px}.top img{display:block;width:210px;height:auto}</style>
+<style>.top div{display:flex;align-items:center;justify-content:space-between;gap:16px}.top a{flex:none;color:#2b2a29;font-weight:500;text-decoration:none;padding:10px 14px;border-radius:8px;background:#e4e3e1}.top a:focus-visible{outline:3px solid #f07d00;outline-offset:2px}@media(max-width:420px){.top img{width:170px}}</style>
+<div class="top"><div><img src="img/logo.png" alt="igus.be motion plastics" width="1068" height="178"><a href="../">Alle sets</a></div></div><main>
+<style>
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:18px}
+.bar{height:8px;border-radius:4px;background:var(--soft);margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}#groups{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#groups button{font-size:16px;padding:10px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}#groups button span{font-size:14px;font-weight:400;line-height:1.35;color:var(--mut)}
+#modes{align-items:flex-start}#modes .pick{flex:none;display:grid;min-width:160px;border-radius:8px;background:var(--soft)}#modes .pick.on{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}#modes .pick button{background:none;box-shadow:none;text-align:left}#modes .head{display:flex;align-items:stretch}#modes .head .cur{flex:1;padding-right:4px}#modes .pick>[data-m]{margin:0 16px;padding:8px 0;border-top:1px solid var(--line);border-radius:0}
+#modes .more{flex:none;display:flex;align-items:center;justify-content:center;width:44px;padding:0}#modes .more::after{content:"";flex:none;width:8px;height:8px;border:solid var(--acc);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}#modes .more[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+@media(max-width:600px){#groups{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}#groups{display:flex}#modes button,#groups button{flex:none}#groups button{width:200px}#modes button{padding:8px 11px;font-size:15px}}
+</style>
+<header><h1>Drylin rails &amp; wagens</h1><span id="known"></span></header>
+<div class="row" id="modes" role="group" aria-label="Oefenvorm"></div>
+<style>
+:root{--W:light-dark(#2563a8,#7db4f0);--N:light-dark(#2f7d3b,#7fcf8a);--T:light-dark(#7a43ad,#c49bee);--R:light-dark(#b0343c,#f29096);--Q:light-dark(#0b7580,#5fc9d2);--on:light-dark(#fff,#1b1b1a)}
+.fW{--f:var(--W)}.fN{--f:var(--N)}.fT{--f:var(--T)}.fR{--f:var(--R)}.fQ{--f:var(--Q)}
+#modes{margin-bottom:0}#groups button[data-g]:not([data-g=x]){border-left:6px solid var(--f)}
+.sel{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}.sel select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:400 16px/1.25 Roboto,system-ui,sans-serif;min-height:44px;padding:8px 12px}
+.sel label span{display:block;font-size:14px;color:var(--mut);margin-bottom:3px}
+.stage{perspective:1400px}
+#card{display:grid;width:100%;padding:0;background:none;transform-style:preserve-3d;transition:transform .45s;min-height:min(430px,62vh);font-weight:400}
+#card.flip{transform:rotateX(180deg)}
+.face,.panel{border:1px solid var(--line);border-top:6px solid var(--f,var(--acc));background:var(--card);color:var(--ink);border-radius:14px;padding:24px}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.back{transform:rotateX(180deg);justify-content:flex-start}
+.tag{display:inline-block;background:var(--f);color:var(--on);border-radius:6px;padding:3px 9px;font-weight:500;font-size:15px;line-height:1.35}
+.nr{font-weight:700;font-size:clamp(32px,8vw,58px);line-height:1.2;overflow-wrap:anywhere}.nr i,.seg i{font-style:normal;color:var(--f);border-bottom:.09em dashed var(--f)}
+.what{font-size:20px;line-height:1.35;font-weight:500;max-width:30em}.hint{color:var(--mut);font-size:15px;font-weight:400}
+.ph{background:#fff;border-radius:10px;display:block;width:200px;aspect-ratio:4/3;object-fit:contain;padding:6px}.face>.ph{width:min(100%,300px)}
+.info{display:grid;gap:14px;width:100%;text-align:left}.hd{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}.hd .nr{display:block;font-size:30px;margin:6px 0 4px}
+.lab{display:block;color:var(--mut);font-size:14px}.blk{display:block}.ez{display:block;background:var(--tint);border-radius:10px;padding:12px 14px;font-size:17px;line-height:1.4}
+.seg{display:grid;grid-template-columns:auto 1fr;gap:0 16px;border-bottom:1px solid var(--line)}.seg>span{border-top:1px solid var(--line);padding:6px 0;line-height:1.4}.seg>span:nth-child(odd){font-weight:700;font-size:18px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ctl button{min-height:52px}.sub{margin-top:8px;justify-content:space-between}
+@media(max-width:560px){.face,.panel{padding:18px}.hd{grid-template-columns:116px 1fr;gap:14px}.hd .ph{width:116px}.hd .nr{font-size:24px}.hd .what{font-size:17px}}
+</style>
+<div class="row" id="groups" role="group" aria-label="Reeks"></div>
+<div class="sel" id="sel"><label><span>Filter</span><select id="kind"></select></label></div>
+<div class="bar"><i id="fill"></i></div><div class="meta"><span id="pos"></span><span id="score"></span></div>
+<section id="cards"><div class="stage"><button id="card" aria-live="polite"><span class="face" id="front"></span><span class="face back" id="back"></span></button></div>
+<div class="ctl"><button id="no">Nog oefenen</button><button id="yes" class="pri">Ken ik</button></div>
+<div class="row sub"><button id="prev">Vorige</button><button id="side" aria-pressed="false">Begin met de foto</button><button id="mix">Schudden</button></div></section>
+<style>
+.ask{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:18px}.ask .ph{width:min(100%,260px)}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#opts button{background:none;border:2px solid var(--line);min-height:60px;text-align:left;overflow-wrap:anywhere}
+#opts .ok{border-color:var(--good);color:var(--good)}#opts .ko{border-color:var(--bad);color:var(--bad)}
+.ask mark{background:var(--f);color:var(--on);border-radius:6px;padding:0 .12em}
+#type{display:flex;gap:8px}input{border:2px solid var(--line);background:transparent;font-weight:400}#ans{flex:1}
+#fb{margin-top:18px;display:grid;gap:14px}.g{color:var(--good)}.b{color:var(--bad)}#fb>b{font-size:18px}
+#logic,#rec{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}#logic div{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}dt{font-weight:700}dd{margin:0}
+
+.fold{margin:32px 0 0}.fold summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary h2{margin:0}.fold summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0 0;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.fold[open] summary::after{transform:rotate(225deg);margin-top:5px}.fold summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.fold[open] summary{margin-bottom:12px}
+#q{width:100%;border:1px solid var(--line);background:var(--card);margin-bottom:12px}
+#list{display:grid;gap:8px}.it{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;align-items:center;border:1px solid var(--line);border-left:6px solid var(--f);background:var(--card);border-radius:12px;padding:12px;width:100%;text-align:left;font-weight:400}.it>.ph{width:92px;padding:3px}.it b{font-size:18px;overflow-wrap:anywhere}.it>.info{grid-column:1/-1}
+@media(max-width:480px){#opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="quiz" class="panel" hidden><div class="ask" id="ask"></div><div id="opts"></div>
+<form id="type"><input id="ans" aria-label="Artikelnummer" placeholder="bv. WSQ-xx" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="pri">Controleer</button></form>
+<div id="fb" aria-live="polite" hidden></div></section>
+<section id="done" class="panel" hidden><div class="ask" id="end"></div></section>
+<section id="all" hidden>
+<details class="fold"><summary><h2>Verklaring artikelnaam</h2></summary><dl id="logic"></dl></details>
+<h2>Overzicht artikels</h2><input id="q" type="search" aria-label="Zoeken of nummer ontleden" placeholder="Zoek, of plak een nummer zoals WW-10-40-15"><div id="list"></div>
+<p><button id="reset">Voortgang wissen</button></p></section>
+</main>
+<script>{
+// reeks|soort|uit eigen set|delen (stuk@voorbeeld:betekenis)|omschrijving|foto|maten|past bij|tip
+const C=`W|rail|1|WS:profielrail;Q:vierkant;-;xx@10:asmaat|Enkele rail, vierkant, aluminium|0|06, 10, 16, 20, 25|WJ200QM|Q van quadraat, dus vierkant. Zonder Q is de rail rond.
+W|rail|1|WS:profielrail;-;xx@16:asmaat|Enkele rail, rond, aluminium|4|10, 16, 20, 25|WJ200UM|Maat 06 bestaat enkel vierkant.
+W|rail|1|WS:profielrail;-;xx@10:asmaat;-;ES:inox;-;FG:precisiegietwerk|Enkele rail, rond, inox|3|10, 16, 20, 25|WJUM-ES-FG|ES van Edelstahl: inox 316.
+W|rail|1|WS:profielrail;Q:vierkant;-;xx@10:asmaat;-;xx@40:railbreedte|Dubbele rail, vierkant, aluminium|15|06-30, 06-60, 10-40, 10-80, 10-120, 16-60, 20-80|WWQ, WWC|Twee getallen betekent dubbele rail: eerst de asmaat, dan de breedte.
+W|rail|1|WS:profielrail;-;xx@16:asmaat;-;xx@60:railbreedte|Dubbele rail, rond, aluminium|16|10-30, 10-40, 10-80, 10-120, 16-60, 16-120, 20-80, 25-120|WW|Zelfde opbouw als WSQ, maar rond.
+W|rail|1|WS:profielrail;-;xx@10:asmaat;-;xx@40:railbreedte;-;ES:inox;-;FG:precisiegietwerk|Dubbele rail, rond, inox|23|10-30-ES, 10-40-ES-FG|WW|De maat 10-30 heeft enkel ES, zonder FG.
+W|rail|1|WS:profielrail;X:hoog profiel;-;xx@10:asmaat;-;xx@40:railbreedte|Hoge profielrail, torsiestijf|17|vierkant: 06-30, 06-60. Rond: 10-40, 10-80, 16-60|WWQ of WWC (06), WW (10 en 16)|X van eXtra hoog en stijf. Maat 06 is vierkant, 10 en 16 zijn rond.
+W|rail|1|W:drylin W;S:rail;P:polymeer;C:koolstofvezel (carbon);-;xx@06:asmaat;-;xx@30:railbreedte|Rail zonder metaal, met koolstofvezel (donker)|19|06-30||C van Carbon: donker, licht en doorlaatbaar voor röntgen.
+W|rail|1|W:drylin W;S:rail;P:polymeer;G:glasvezel;-;xx@06:asmaat;-;xx@30:railbreedte|Rail zonder metaal, met glasvezel (wit)|20|06-30||G van Glas: wit en goedkoper dan WSPC.
+W|rail|0|WSB:gebogen rail;-;xx@10:asmaat;-;xx@40:railbreedte|Gebogen rail voor bochten|36|06-30, 10-40|WWB|B van Bocht. Daarna volgt nog de bochtstraal, bv. RK300.
+W|blok|1|W:drylin W;J200:liner in iglidur J200;QM:vierkant blok;-;01:standaard;-;xx@10:asmaat|Blok voor vierkante rail, zamak|1|06, 10, 16, 20, 25|WSQ, WSX (vierkant)|Q bij Q: vierkant blok op vierkante rail. Met -AL erachter is het aluminium.
+W|blok|1|W:drylin W;J200:liner in iglidur J200;QM:vierkant blok;S:smal;-;01:standaard;-;xx@10:asmaat;-;AL:aluminium|Smal blok voor vierkante rail|2|06, 10, 16, 20, 25|WSQ, WSX (vierkant)|S van Smal. De catalogus toont dit enkel in aluminium (-AL), niet in zamak.
+W|blok|1|W:drylin W;J200:liner in iglidur J200;UM:rond blok;-;01:standaard;-;xx@16:asmaat|Blok voor ronde rail, zamak|5|10, 16, 20, 25|WS, WSX (rond)|UM is rond, QM is vierkant. Met -AL is het aluminium, met -LL zwevend.
+W|blok|1|W:drylin W;J:liner in iglidur J;UM:rond blok;-;01:standaard;-;xx@10:asmaat;-;ES:inox;-;FG:precisiegietwerk|Blok voor ronde rail, inox|6|10, 16, 20, 25|WS-ES-FG|Let op de liner: hier J, niet J200.
+W|blok|1|W:drylin W;J200:liner in iglidur J200;UM:rond blok;T:tandem;-;01:standaard;-;xx@16:asmaat;-;AL:aluminium|Tandemblok voor ronde rail, aluminium|8|10, 16, 20|WS, WSX (rond)|T van Tandem: twee lagers na elkaar in één lang blok.
+W|blok|0|W:drylin W;J200:liner in iglidur J200;UM:rond blok;S:smal;-;01:standaard;-;xx@10:asmaat;-;AL:aluminium|Smal blok voor ronde rail, aluminium|13|10, 16, 20, 25|WS, WSX (rond)|S van Smal, net als bij QMS.
+W|blok|0|W:drylin W;J200:liner in iglidur J200;UM:rond blok;E:instelbare speling;-;01:standaard;-;xx@16:asmaat|Rond blok, speling met de hand instelbaar|9|10, 16, 20, 25|WS, WSX (rond)|E betekent instelbaar, ook bij WWE, TWE en QWE.
+W|blok|0|W:drylin W;J200:liner in iglidur J200;UM:rond blok;-;01:standaard;-;xx@16:asmaat;-;P40:veervoorspanning (40, 90, 140 of 230)|Rond blok met veervoorspanning|10|10, 16, 20|WS, WSX (rond)|P van Preload. Voor de P kan nog -AL of -ES staan. De veerkleur toont de kracht: 40 blauw, 90 geel, 140 rood, 230 groen.
+W|blok|1|WJRM:hybride rollager;-;01:enkele rol;-;xx@10:asmaat|Hybride rollager, enkele rol|42|10, 16, 20|WS|R van Rol: rollen en glijden in één blok. 01 is 1 rol.
+W|blok|1|WJRM:hybride rollager;-;21:dubbele rol;-;xx@10:asmaat|Hybride rollager, dubbele rol|43|10, 16, 20|WS|De 2 van 21 staat voor 2 rollen.
+W|wagen|0|WW:wagen;Q:vierkant;-;xx@10:asmaat;-;xx@40:railbreedte;-;xx@15:wagenlengte in cm|Complete wagen voor vierkante dubbele rail|21|bv. 06-30-08, 10-40-15, 20-80-20|WSQ-xx-yy, WSX (vierkant)|Rail WSQ-10-40 vraagt wagen WWQ-10-40. Het laatste getal is de lengte: 15 is 150 mm.
+W|wagen|0|WW:wagen;C:uit één stuk (mono-slide);-;xx@10:asmaat;-;xx@40:railbreedte;-;xx@10:wagenlengte in cm|Mono-slide wagen uit één stuk aluminium|22|bv. 06-30-06, 10-40-10, 20-80-25|WSQ-xx-yy, WSX (vierkant)|C van Compact: lager dan WWQ (22 tegen 26 mm bij 10-40).
+W|wagen|0|WW:wagen;-;xx@10:asmaat;-;xx@40:railbreedte;-;xx@20:wagenlengte in cm|Complete wagen voor ronde dubbele rail|24|bv. 10-30-08, 10-40-15, 25-120-25|WS-xx-yy, WSX (rond)|Geen Q, dus rond. Met -HKA erachter zit er een handklem op.
+W|wagen|0|WWB:wagen voor bochten;-;xx@10:asmaat;-;xx@40:railbreedte;-;xx@10:wagenlengte in cm|Wagen voor gebogen rail|39|bv. 06-30-06, 10-40-10|WSB|B van Bocht, zowel bij de rail (WSB) als bij de wagen (WWB).
+W|wagen|0|WWH:hybride wagen;-;21:dubbele rollagers;-;xx@10:asmaat;-;xx@40:railbreedte;-;xx@15:wagenlengte in cm|Hybride wagen met vier dubbele rollagers|45|bv. 21-10-40-10, 21-16-60-15|WS-xx-yy|H van Hybride. 21 is hier het type rollager, zoals bij WJRM-21.
+W|wagen|0|WWH:hybride wagen;-;xx@10:asmaat;-;xx@40:railbreedte;-;xx@10:wagenlengte in cm|Hybride wagen met vier enkele rollagers, voor horizontale montage|53|10-40-10, 16-60-15, 20-80-25|WS-xx-yy|Geen 21 vooraan, dus enkele rollen.
+N|rail|0|NS:drylin N-rail;-;01:standaard;-;xx@27:inbouwmaat (railbreedte)|Lage rail, aluminium|NS|17, 27, 40, 80|NW|N van Niedrig, Duits voor laag. AR erachter is zwart, UNGEBOHRT is zonder gaten.
+N|wagen|0|NW:drylin N-wagen;-;01:met doorlopend gat;-;xx@27:inbouwmaat (railbreedte)|Lage wagen met doorlopend gat|NW1|27, 40|NS|01 is een gat, 02 is een draadpen.
+N|wagen|0|NW:drylin N-wagen;-;02:met draadpen;-;xx@27:inbouwmaat (railbreedte)|Lage wagen met draadpen|NW2|17, 27, 40, 80|NS|02: er steken 2 pennen uit. -P is met voorspanning.
+N|rail|1|NSV:prismarail;-;01:standaard;-;27:inbouwmaat (railbreedte)|Prismarail|62|enkel 27|NWV|V heeft de vorm van het prisma.
+N|wagen|1|NWV:prismawagen;-;21:type (21 is gat, 22 is draadpen);-;27:inbouwmaat (railbreedte);-;xx@35:wagenlengte in mm;-;P05:voorspanning|Prismawagen met voorspanning|63|35 en 60 lang, telkens met 21 of 22|NSV|21 is een gat, 22 een draadpen. Het P-getal is de voorspanning.
+N|telescoop|1|N:drylin N;T:telescoop;-;35:railbreedte;-;xxx@300:lengte ingeschoven in mm|Telescooprail|66|100 tot 600 mm||T van Telescoop. 35 is de breedte.
+N|telescoop|1|N:drylin N;T:telescoop;-;LM:vergrendeling;-;35:railbreedte;-;xxx@300:lengte ingeschoven in mm|Telescooprail met vergrendeling|67|140 tot 600 mm||LM van Locking Mechanism: klikt vast in midden- en eindstand.
+N|telescoop|1|N:drylin N;T:telescoop;-;60:railbreedte;-;xxx@300:lengte ingeschoven in mm|Telescooprail voor hogere belasting|69|200 tot 1000 mm||60 is breder dan 35, dus sterker.
+N|telescoop|1|N:drylin N;T:telescoop;V:voorgespannen;-;27:railbreedte;-;xxx@300:lengte ingeschoven in mm|Telescooprail met prismawagens|70|150 tot 500 mm||V zoals bij NSV en NWV: prisma met voorspanning.
+N|telescoop|1|N:drylin N;T:telescoop;P:volledig kunststof;-;27:railbreedte;-;18:railhoogte;-;xxx@125:lengte ingeschoven in mm|Telescooprail volledig in kunststof|71|125 en 150 mm||P van Plastic. Tussen hoogte en lengte komt nog de kleur.
+T|rail|1|TS:drylin T-rail;-;01:standaard;-;xx@20:inbouwmaat|T-rail, aluminium|72|15, 20, 25, 30|TW-01, TWA-01, TW-02, TW-03, TW-12|S van Schiene (rail), W van Wagen.
+T|rail|1|TS:drylin T-rail;-;04:miniatuur;-;xx@12:inbouwmaat|Miniatuurrail|83|07, 09, 12, 15|TW-04, TW-14, TWE-04|04 is de miniatuurreeks. 15 bestaat dus als TS-01 en als TS-04.
+T|wagen|1|TW:drylin T-wagen;-;01:standaard;-;xx@20:inbouwmaat|Wagen, speling met de hand instelbaar|74|15, 20, 25, 30|TS-01|Zwarte schroeven: zelf instellen.
+T|wagen|1|TW:drylin T-wagen;A:automatisch;-;01:standaard;-;xx@20:inbouwmaat|Wagen, speling stelt zich automatisch in|75|15, 20, 25, 30|TS-01|A van Automatisch, te herkennen aan de rode knoppen.
+T|wagen|1|TW:drylin T-wagen;-;02:zware uitvoering;-;xx@20:inbouwmaat|Wagen voor zware omstandigheden|TW2|20, 25, 30|TS-01|Heavy duty, voor extreme omstandigheden. Niet in maat 15.
+T|wagen|1|TW:drylin T-wagen;-;03:compact en licht;-;xx@25:inbouwmaat|Compacte, lichte wagen|77|25|TS-01|03 is klein en licht, enkel in maat 25.
+T|wagen|1|TW:drylin T-wagen;-;04:miniatuur;-;xx@12:inbouwmaat|Miniatuurwagen|86|07, 09, 12, 15|TS-04|04 bij 04: miniatuurwagen op miniatuurrail.
+T|wagen|1|TW:drylin T-wagen;-;12:high performance;-;xx@20:inbouwmaat|High performance wagen|73|15, 20, 25, 30|TS-01|Glijdt op iglidur J200.
+T|wagen|1|TW:drylin T-wagen;-;01:standaard;-;xx@20:inbouwmaat;-;HKA:handklem|Wagen met handklem|76|15, 20, 25, 30|TS-01|HKA is de handklem, ook bij W, N en Q. Niet voor veiligheidsdelen.
+T|wagen|0|TW:drylin T-wagen;-;14:miniatuur met iglidur E3;-;xx@12:inbouwmaat|Miniatuurwagen met iglidur E3|84|09, 12, 15|TS-04|14 is een 04 met E3 als glijmateriaal.
+T|wagen|0|TW:drylin T-wagen;E:instelbaar;-;04:miniatuur;-;xx@12:inbouwmaat|Miniatuurwagen, instelbaar|78|12, 15|TS-04|E van instelbaar, 04 van miniatuur.
+R|as|1|AW:aluminium as;M:metrisch;P:precisie;-;xx@12:buitendiameter|Aluminium as, vol|AWMP|06, 08, 10, 12, 16, 20, 25, 30, 40, 50, 60|gesloten lagers|Vanaf 30 mm is AWMP hol. AWMPV is dan de volle versie (30 en 40).
+R|as|1|AW:aluminium as;M:metrisch;R:buis (hol);-;xx@16:buitendiameter|Aluminium as, hol|AWMR|12, 16, 20, 25|gesloten lagers|R van Rohr, Duits voor buis.
+R|as|1|AW:aluminium as;M:metrisch;U:ondersteund;-;xx@16:buitendiameter|Aluminium as, ondersteund|151|12, 16, 20, 25, 30, 40|open lagers (OJUM, OQA, OTA)|U van Unterstützt: ondersteund. Dan heb je een open lager nodig.
+R|as|1|SW:stalen as;M:metrisch;-;xx@16:buitendiameter|Stalen as, gehard en geslepen|155|06, 08, 10, 12, 16, 20, 25, 30, 40, 50|gesloten lagers|S van Staal (Cf53).
+R|as|1|SW:stalen as;M:metrisch;H:hardverchroomd;-;xx@16:buitendiameter|Stalen as, hardverchroomd|155|06, 08, 10, 12, 16, 20, 25, 30, 40, 50|gesloten lagers|De H maakt het verschil: hardverchroomd. SWM zonder H is enkel gehard en geslepen.
+R|as|1|SW:stalen as;U:ondersteund;M:metrisch;-;xx@16:buitendiameter|Stalen as, ondersteund|156|12, 16, 20, 25, 30, 40, 50|open lagers|Een U in de naam van een as: ondersteund.
+R|as|0|SW:stalen as;U:ondersteund;M:metrisch;N:laag;-;xx@16:buitendiameter|Stalen as, laag ondersteund|156|12, 16, 20, 25, 30, 40, 50|open lagers|N van Niedrig, laag, net als bij drylin N.
+R|as|1|EW:inox as;M:metrisch;-;xx@16:buitendiameter|Inox as, gehard (AISI 440B)|152|06, 08, 10, 12, 16, 20, 25, 30, 40, 50|gesloten lagers|E van Edelstahl. igus raadt hier E7-liners aan.
+R|as|1|EEW:inox as, AISI 420C;M:metrisch;-;xx@16:buitendiameter|Inox as, gehard (AISI 420C)|152|06, 08, 10, 12, 16, 20, 25, 30, 40, 50|gesloten lagers|Dubbele E: andere geharde inox, 420C in plaats van 440B.
+R|as|1|EW:inox as;M:metrisch;R:AISI 304;-;xx@16:buitendiameter|Inox as, zacht (AISI 304)|152|06, 08, 10, 12, 16, 20, 25, 30, 40, 50|gesloten lagers|Let op: bij AWMR is R een buis, hier is R zachte 304-inox.
+R|as|0|EW:inox as;M:metrisch;S:AISI 316Ti;-;xx@16:buitendiameter|Inox as, zacht (AISI 316Ti)|152|06, 08, 10, 12, 16, 20, 25, 30, 40|gesloten lagers|S van Sterker tegen corrosie: 316Ti.
+R|as|1|EW:inox as;U:ondersteund;M:metrisch;-;xx@16:buitendiameter|Inox as, ondersteund|153|12, 16, 20, 25, 30, 40, 50|open lagers|E is inox, U is ondersteund. Met EE vooraan is het 420C.
+R|as|0|EW:inox as;U:ondersteund;M:metrisch;N:laag;-;xx@20:buitendiameter|Inox as, laag ondersteund|154|12, 16, 20, 25, 30, 40, 50|open lagers|N van laag, zoals SWUMN.
+R|blok|0|RQ:quadblok, gesloten;A:aluminium behuizing;-;01:standaard, met RJUM-01;-;xx@20:asdiameter|Quadblok, gesloten|143|08, 10, 12, 16, 20, 25, 30, 40|niet-ondersteunde assen|Q van Quad: 4 lagers voor 2 assen. 03 is zwevend, 04 met massieve lagers.
+R|blok|0|OQ:quadblok, open;A:aluminium behuizing;-;01:standaard, met OJUM-01;-;xx@20:asdiameter|Quadblok, open|144|12, 16, 20, 25, 30, 40|AWMU, SWUM, EWUM|O van Open, dus voor ondersteunde assen.
+R|blok|0|RT:tandemblok, gesloten;A:aluminium behuizing;-;01:standaard, met RJUM-01;-;xx@20:asdiameter|Tandemblok, gesloten|145|08, 12, 16, 20, 25, 30, 40|niet-ondersteunde assen|T van Tandem: 2 lagers achter elkaar op 1 as.
+R|blok|0|OT:tandemblok, open;A:aluminium behuizing;-;01:standaard, met OJUM-01;-;xx@20:asdiameter|Tandemblok, open|146|12, 16, 20, 25, 30, 40|AWMU, SWUM, EWUM|O van Open, T van Tandem.
+Q|as|0|AW:aluminium as;M:metrisch;Q:vierkant;-;xx@20:inbouwmaat|Vierkante aluminium rail|179|10, 12, 20|QWE (12 en 20), QJRMP (10)|AWM zoals bij de ronde assen, Q van vierkant.
+Q|wagen|0|Q:vierkant;W:wagen;E:instelbaar;-;01:standaard;-;xx@20:inbouwmaat|Instelbare wagen voor vierkante rail|180|12, 20|AWMQ|Lees letter per letter: Q, Wagen, instElbaar.
+Q|wagen|0|Q:vierkant;W:wagen;E:instelbaar;-;01:standaard;-;xx@20:inbouwmaat;-;HKA:handklem|Instelbare wagen met handklem voor vierkante rail|174|12, 20|AWMQ|Zelfde HKA als bij drylin T.
+Q|blok|0|Q:vierkant;J:liner in iglidur J;R:gesloten;M:metrisch;-;05:compact;-;xx@20:inbouwmaat|Lagerblok voor vierkante rail|175|20|AWMQ|Lijkt op RJUM-05, maar dan vierkant. QJRMT is de tandem.
+Q|blok|0|Q:vierkant;J:liner in iglidur J;F:flens;M:metrisch;-;01:ronde flens;-;xx@20:inbouwmaat|Flenslager met ronde flens voor vierkante rail|162|20|AWMQ|01 rond en 02 vierkant, net als FJUM.
+Q|blok|0|Q:vierkant;J:liner in iglidur J;F:flens;M:metrisch;-;02:vierkante flens;-;xx@20:inbouwmaat|Flenslager met vierkante flens voor vierkante rail|163|20, als tandem (QJFMT) ook 10|AWMQ|01 rond en 02 vierkant, net als FJUM.
+Q|blok|0|Q:vierkant;J:liner in iglidur J;R:gesloten;M:metrisch;P:volledig kunststof;-;01:standaard;-;xx@10:inbouwmaat|Massief kunststof lager voor vierkante rail|164|10|AWMQ|P van Plastic, zoals bij NTP.`.split('\n').map((s,id)=>{const[g,t,own,p,w,f,m,fit,tip]=s.split('|');
+ const P=p.split(';').map(x=>{if(x=='-')return{c:'-',e:'-'};const j=x.indexOf(':'),[c,e]=x.slice(0,j).split('@');return{c,e:e||c,d:x.slice(j+1),v:!!e}});
+ return{id,g,t,own:own=='1',P,w,f,m,fit,tip,n:P.map(x=>x.c).join(''),ex:P.map(x=>x.e).join('')}});
+const FAM={W:['drylin W','Profielrails, enkel of dubbel, met blokken of wagens'],N:['drylin N','Lage inbouwhoogte, ook telescooprails'],T:['drylin T','T-rails met wagens met instelbare speling'],R:['drylin R','Ronde assen, met blokken voor RJUM- en OJUM-lagers'],Q:['drylin Q','Vierkante as: neemt ook koppel op']};
+const KIND={'':'Alles',rail:'Rails',blok:'Blokken en lagers',wagen:'Wagens',telescoop:'Telescooprails',as:'Assen'};
+const L=[['1 getal','WSQ-10: de asmaat. Dus een enkele rail.'],['2 getallen','WSQ-10-40: asmaat en railbreedte. Dus een dubbele rail.'],['3 getallen','WW-10-40-15: ook de wagenlengte, 15 is 150 mm.'],['Lengte','Komt bij rails en assen helemaal achteraan, in mm: AWMP-12-500.'],['-01-xx','Bij blokken, T en N staat eerst het type, dan pas de maat: TW-01-20.'],['Q','Vierkant'],['U','Bij assen: ondersteund. Bij W-blokken: rond (UM)'],['T','Tandem, 2 lagers achter elkaar'],['E','Instelbare speling'],['S','Smal, bij W-blokken'],['-ES / -FG','Inox / precisiegietwerk'],['-AL','Aluminium in plaats van zamak'],['-LL','Zwevend. LLY en LLZ geven de richting'],['-HKA','Handklem'],['-CA','Zilverkleurig geanodiseerd, voordeliger'],['-AR','Zwart, tegen weerspiegeling (drylin N)'],['TK / NK','Compleet systeem: rail met wagens']];
+const M={cards:'Kaartjes',mc:'Meerkeuze',type:'Typen',all:'Overzicht'};
+const $=i=>document.getElementById(i),KEY='drylin1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let st={mode:'cards',grp:'x',kind:'',know:{},photo:false};
+try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+if(!M[st.mode])st.mode='cards';if(st.grp!='x'&&!FAM[st.grp])st.grp='x';if(!(st.kind in KIND))st.kind='';delete st.pick;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pic=(c,alt='')=>`<img class="ph" src="img/p${c.f}.jpg" alt="${alt}">`,tag=c=>`<span class="tag">${FAM[c.g][0]}</span>`;
+const code=c=>c.P.map(x=>x.v?`<i>${x.c}</i>`:x.c).join('');
+// v: optioneel ingevulde waarden
+const info=(c,v)=>`<span class="info f${c.g}"><span class="hd">${pic(c,'Foto '+c.n)}<span>${tag(c)}<span class="nr">${code(c)}</span><span class="what">${c.w}</span></span></span>
+<span class="seg">${c.P.map((x,i)=>x.d?`<span>${x.v?`<i>${v?esc(v[i]):x.c}</i>`:v?esc(v[i]):x.c}</span><span>${x.d}</span>`:'').join('')}${v&&v.rest?`<span>${esc(v.rest)}</span><span>${/^-?\d{3,4}$/.test(v.rest)?'lengte in mm':'optie of lengte, zie de legende'}</span>`:''}</span>
+<span class="two"><span><span class="lab">Maten</span>${c.m}</span>${c.fit?`<span><span class="lab">Past bij</span>${c.fit}</span>`:''}</span><span class="ez">${c.tip}</span></span>`;
+const ok=(c,g=st.grp)=>(g=='x'||c.g==g)&&(!st.kind||c.t==st.kind);
+const pool=()=>C.filter(c=>ok(c));
+let deck=[],i=0,right=0,wrong=[],locked=false,open=-1;
+const start=d=>{deck=d||shuf(pool());i=0;right=0;wrong=[];draw()};
+let mopen=false;
+const modes=()=>{const on=st.mode!='all',cur=on?st.mode:st.last||'cards';
+ $('modes').innerHTML=`<div class="pick${on?' on':''}"><div class="head"><button class="cur" data-m="${cur}" aria-pressed="${on}">${M[cur]}</button><button class="more" data-x="1" aria-expanded="${mopen}" aria-label="Andere oefenvormen"></button></div>`+(mopen?['cards','mc','type'].filter(k=>k!=cur).map(k=>`<button data-m="${k}">${M[k]}</button>`).join(''):'')+`</div><button data-m="all" aria-pressed="${!on}">${M.all}</button>`};
+$('groups').innerHTML='<button data-g="x"></button>'+Object.keys(FAM).map(k=>`<button class="f${k}" data-g="${k}"></button>`).join('');
+$('kind').innerHTML=Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const tabs=()=>{modes();
+ for(const b of $('groups').children){const g=b.dataset.g;b.setAttribute('aria-pressed',g==st.grp);b.innerHTML=`${g=='x'?'Alles':FAM[g][0]} (${C.filter(c=>ok(c,g)).length})<span>${g=='x'?'Alle vijf reeksen samen':FAM[g][1]}</span>`}
+ $('kind').value=st.kind;$('known').textContent=C.filter(c=>st.know[c.n]).length+' van '+C.length+' gekend'};
+const score=()=>$('score').textContent=right||wrong.length?`${right} juist, ${wrong.length} nog oefenen`:'';
+const draw=()=>{tabs();save();const all=st.mode=='all',end=!all&&i>=deck.length;
+ $('cards').hidden=st.mode!='cards'||end;$('quiz').hidden=!(st.mode=='mc'||st.mode=='type')||end;$('all').hidden=!all;$('done').hidden=!end;
+ document.querySelector('.bar').hidden=document.querySelector('.meta').hidden=all;
+ $('fill').style.width=(deck.length?i/deck.length*100:0)+'%';$('pos').textContent=deck.length?`Kaart ${Math.min(i+1,deck.length)} van ${deck.length}`:'';score();
+ if(all)return list();if(end)return finish();st.mode=='cards'?card():ask()};
+const card=()=>{const c=deck[i],k=$('card');k.style.transition='none';k.className='f'+c.g;
+ $('front').innerHTML=tag(c)+(st.photo?pic(c,'Productfoto'):`<span class="nr">${code(c)}</span>`)+'<span class="hint">Tik om te draaien</span>';
+ $('back').innerHTML=info(c);void k.offsetWidth;k.style.transition='';
+ $('front').ariaHidden='false';$('back').ariaHidden='true';$('side').setAttribute('aria-pressed',st.photo);$('prev').disabled=!i};
+const flip=()=>{const f=$('card').classList.toggle('flip');$('front').ariaHidden=String(f);$('back').ariaHidden=String(!f)};
+const mark=y=>{const c=deck[i];wrong=wrong.filter(x=>x!=c);if(y){right++;st.know[c.n]=1}else{wrong.push(c);delete st.know[c.n]}};
+const near=(c,a)=>{a=shuf(a);const s=a.filter(x=>x.g==c.g&&x.t==c.t),r=a.filter(x=>x.g==c.g&&x.t!=c.t),o=a.filter(x=>x.g!=c.g);return[...s,...r,...o].slice(0,3)};
+const VL=['asmaat','railbreedte','wagenlengte in cm','lengte ingeschoven in mm','voorspanning','bochtstraal'];
+let good='';
+const ask=()=>{locked=false;const c=deck[i],mc=st.mode=='mc',va=c.P.filter(x=>x.v),solo=C.filter(x=>x.f==c.f).length==1;
+ const T=['n','w'];if(solo)T.push('f');if(va.length)T.push('s');if(va.length>1)T.push('s');const t=mc?T[Math.random()*T.length|0]:'t';
+ $('fb').hidden=true;$('type').hidden=mc;$('opts').hidden=!mc;$('quiz').className='panel f'+c.g;let o;good=c.n;
+ if(t=='s'){const x=va[Math.random()*va.length|0];good=x.d;const own=va.map(y=>y.d),oth=shuf(VL.filter(d=>!own.includes(d)&&!(d=='asmaat'&&/inbouwmaat|diameter/.test(good))&&!(d=='railbreedte'&&/railbreedte/.test(good))));
+  $('ask').innerHTML=`<span class="hint">Wat betekent het gemarkeerde deel?</span><span class="nr">${c.P.map(y=>y==x?`<mark>${y.e}</mark>`:y.e).join('')}</span><span>${c.w}</span>`;o=shuf([...own,...oth].slice(0,4)).map(d=>[d,d])}
+ else{$('ask').innerHTML=t=='n'?`<span class="hint">Wat is dit?</span>${tag(c)}<span class="nr">${code(c)}</span>`:t=='w'?`<span class="hint">Welk nummer hoort hierbij?</span>${tag(c)}<span class="what">${c.w}</span>`:t=='f'?`<span class="hint">Welk nummer hoort bij deze foto?</span>${pic(c,'Productfoto')}`:`<span class="hint">Typ het artikelnummer. De maat mag je xx laten.</span>${tag(c)}${pic(c,'Productfoto')}<span class="what">${c.w}</span>`;
+  if(mc)o=shuf([c,...near(c,C.filter(x=>x!=c))]).map(x=>[x.n,t=='n'?x.w:code(x)])}
+ if(!mc){$('ans').value='';$('ans').disabled=false;$('ans').focus({preventScroll:true});return}
+ $('opts').innerHTML=o.map(([k,v])=>`<button data-n="${k}">${v}</button>`).join('')};
+const answer=y=>{locked=true;const c=deck[i];mark(y);tabs();save();score();
+ $('fb').innerHTML=`<b class="${y?'g':'b'}">${y?'Juist':'Niet juist'}: ${good}</b>${info(c)}<button class="pri" id="next">Volgende</button>`;$('fb').hidden=false;
+ $('next').onclick=()=>{i++;draw();scrollTo({top:0})};$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})};
+const finish=()=>{const none=!deck.length;$('done').className='panel';
+ $('end').innerHTML=none?`<span class="what">Geen kaarten in deze selectie.</span><button class="pri" id="again">Toon alle kaarten</button>`:`<span class="nr">${right} / ${deck.length}</span><span class="what">${wrong.length?'Nog te oefenen: '+wrong.map(c=>c.n).join(', '):'Alles juist in deze ronde.'}</span><div class="row">${wrong.length?'<button class="pri" id="redo">Oefen de foute</button>':''}<button id="again">Nieuwe ronde</button></div>`;
+ $('again').onclick=()=>{if(!pool().length){st.grp='x';st.kind=''}start()};if($('redo'))$('redo').onclick=()=>start(shuf(wrong))};
+// ingevuld nummer herkennen
+const fit=(c,s)=>{const r=new RegExp('^'+c.P.map(x=>x.v?`(${x.c=='xxx'?'\\d{3,4}|XXX':'\\d{2,3}|XX'})`:x.d&&/^voorspanning|^veer/.test(x.d)?'(P\\d{2,3})':x.c=='21'&&c.n.startsWith('NWV')?'(2[12])':x.c.replace(/\W/g,'\\$&')).join('')+'(-.*)?$'),m=s.match(r);if(!m)return null;let k=1;const v=c.P.map(x=>x.v||x.d&&/^voorspanning|^veer/.test(x.d)||x.c=='21'&&c.n.startsWith('NWV')?m[k++]:x.e);v.rest=(m[k]||'').replace(/^-/,'');return v};
+const list=()=>{const s=$('q').value.trim(),U=s.toUpperCase().replace(/\s+/g,'');
+ let hit=/\d/.test(U)?C.map(c=>[c,fit(c,U)]).filter(x=>x[1]).sort((a,b)=>a[1].rest.length-b[1].rest.length||b[0].n.length-a[0].n.length):[];
+ if(hit.length){const[c,v]=hit[0];$('list').innerHTML=`<div class="it f${c.g}">${info(c,v)}</div>`;return}
+ const q=s.toLowerCase(),r=pool().filter(c=>(c.n+' '+c.w+' '+FAM[c.g][0]).toLowerCase().includes(q));
+ $('list').innerHTML=r.map(c=>`<button class="it f${c.g}" data-i="${c.id}" aria-expanded="${open==c.id}">${open==c.id?info(c):`${pic(c)}<span><b>${code(c)}</b><span class="blk">${c.w}</span><span class="hint">Maten: ${c.m}</span></span>`}</button>`).join('')||'<p class="hint">Niets gevonden in deze selectie.</p>'};
+$('list').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const n=+b.dataset.i;open=open==n?-1:n;list();$('list').querySelector(`[data-i="${n}"]`).focus({preventScroll:true})}};
+$('logic').innerHTML=L.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){mopen=!mopen;modes();$('modes').querySelector('.more').focus({preventScroll:true});return}if(b.dataset.m==st.mode){if(mopen){mopen=false;modes()}return}mopen=false;st.mode=b.dataset.m;if(st.mode!='all')st.last=st.mode;start()};
+$('groups').onclick=e=>{const b=e.target.closest('button');if(b){st.grp=b.dataset.g;start()}};
+$('kind').onchange=e=>{st.kind=e.target.value;start()};
+$('card').onclick=flip;$('yes').onclick=()=>{mark(true);i++;draw()};$('no').onclick=()=>{mark(false);i++;draw()};
+$('prev').onclick=()=>{if(i){i--;const c=deck[i];if(wrong.includes(c))wrong=wrong.filter(x=>x!=c);else right--;draw()}};
+$('side').onclick=()=>{st.photo=!st.photo;save();card()};$('mix').onclick=()=>start();
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||locked)return;for(const x of $('opts').children)if(x.dataset.n==good)x.className='ok';if(b.dataset.n!=good)b.className='ko';answer(b.dataset.n==good)};
+$('type').onsubmit=e=>{e.preventDefault();const a=$('ans').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!a||locked)return;$('ans').disabled=true;
+ const r=new RegExp('^'+deck[i].P.filter(x=>x.d).map(x=>x.v?`(X{2,3}|\\d{2,4})${x==deck[i].P.at(-1)?'?':''}`:x.c.replace(/\W/g,'')).join('')+'$');answer(r.test(a))};
+$('q').oninput=list;let sure=false;$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Zeker? Tik nog eens om te wissen';return}sure=false;$('reset').textContent='Voortgang wissen';st.know={};draw()};
+addEventListener('keydown',e=>{if(st.mode!='cards'||$('cards').hidden||/SELECT|INPUT/.test(e.target.tagName))return;if(e.key=='ArrowRight')$('yes').click();else if(e.key=='ArrowLeft')$('no').click();else if(e.key==' '&&e.target==document.body){e.preventDefault();flip()}});
+start();
+}</script></body></html>

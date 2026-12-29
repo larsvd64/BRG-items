@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>BRG-items oefenen</title>
+<meta name="description" content="Oefenkaarten voor drylin liners, iglidur-materialen en drylin rails en wagens.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f2,#1b1b1a);--soft:light-dark(#e4e3e1,#343331);--card:light-dark(#fff,#262524);--ink:light-dark(#2b2a29,#f2f0ee);--mut:light-dark(#63605d,#b5b1ac);--line:light-dark(#dcd9d6,#484643);--acc:#f07d00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Roboto,system-ui,sans-serif}
+.top{background:#fff;border-bottom:1px solid var(--line)}.top div{max-width:860px;margin:auto;padding:12px 16px}.top img{display:block;width:210px;height:auto}
+main{max-width:860px;margin:auto;padding:32px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.05;margin:0 0 24px}
+.sets{display:grid;gap:12px}
+.set{display:grid;grid-template-columns:216px 1fr;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:14px;padding:20px;color:inherit;text-decoration:none}
+.set:hover{border-color:var(--acc)}.set:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff;border-radius:10px;padding:8px}.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.h{display:block;font-size:24px;line-height:1.15;margin:0 0 6px}.d{display:block;margin:0 0 14px}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.n{display:block;margin-top:6px;color:var(--mut);font-size:15px}
+footer{margin-top:28px;color:var(--mut);font-size:15px}
+@media(max-width:560px){.set{grid-template-columns:104px 1fr;gap:16px;padding:16px}.ph{grid-template-columns:1fr;padding:6px}.ph img:nth-child(n+3){display:none}.h{font-size:20px}}
+</style></head><body>
+<div class="top"><div><img src="img/logo.png" alt="igus.be motion plastics" width="1068" height="178"></div></div>
+<main><h1>BRG-items oefenen</h1>
+<div class="sets">
+<a class="set" href="drylin-liners/" data-k="artnr1" data-t="44"><span class="ph"><img src="drylin-liners/img/JUM-01.jpg" alt=""><img src="drylin-liners/img/RJUM-01.jpg" alt=""><img src="drylin-liners/img/FJUM-02.jpg" alt=""><img src="drylin-liners/img/OGA-01.jpg" alt=""></span><span><b class="h">Drylin liners &amp; adapters</b><span class="d">Liners, massieve lagers, adapters, kussenblokken en behuizingen</span><span class="bar" style="display:block"><i></i></span><span class="n"></span></span></a>
+<a class="set" href="drylin-rails-wagens/" data-k="drylin1" data-t="71"><span class="ph"><img src="drylin-rails-wagens/img/p74.jpg" alt=""><img src="drylin-rails-wagens/img/p16.jpg" alt=""><img src="drylin-rails-wagens/img/p5.jpg" alt=""><img src="drylin-rails-wagens/img/p63.jpg" alt=""></span><span><b class="h">Drylin rails &amp; wagens</b><span class="d">Reeksen W, N, T, R en Q, met de plaats van de maat</span><span class="bar" style="display:block"><i></i></span><span class="n"></span></span></a>
+<a class="set" href="iglidur-materialen/" data-k="iglidur1" data-t="43"><span class="ph"><img src="iglidur-materialen/img/J.jpg" alt=""><img src="iglidur-materialen/img/C500.jpg" alt=""><img src="iglidur-materialen/img/A181.jpg" alt=""><img src="iglidur-materialen/img/Q2.jpg" alt=""></span><span><b class="h">Iglidur materialen</b><span class="d">Eigenschappen, keuzehulp en je logboek met toepassingen</span><span class="bar" style="display:block"><i></i></span><span class="n"></span></span></a>
+</div>
+<footer>Persoonlijk oefenmateriaal, geen officiële pagina van igus. Je voortgang blijft in deze browser.</footer></main>
+<script>
+const toon=()=>{for(const a of document.querySelectorAll('.set')){let n=0;const t=+a.dataset.t;try{n=Math.min(t,Object.keys(JSON.parse(localStorage.getItem(a.dataset.k)||'{}').know||{}).length)}catch(e){}
+ a.querySelector('i').style.width=n/t*100+'%';a.querySelector('.n').textContent=n+' van '+t+' gekend'}};
+toon();addEventListener('pageshow',toon);
+</script></body></html>

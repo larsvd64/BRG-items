@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Iglidur materialen</title>
+<meta name="description" content="Oefenprogramma met 43 flashcards voor iglidur- en igutex-materialen. Achterkant met kleurenfoto, kernzin, ezelsbruggetje, vergelijking en kerncijfers. Ook met meerkeuzequiz, keuzehulp op beweging, temperatuur, druk en omgeving, sorteerbaar overzicht en een logboek voor eigen toepassingen. Lichtgrijze pagina met witte kaarten, oranje accenten en het igus-logo.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f2,#1b1b1a);--soft:light-dark(#e4e3e1,#343331);--card:light-dark(#fff,#262524);--ink:light-dark(#2b2a29,#f2f0ee);--mut:light-dark(#63605d,#b5b1ac);--line:light-dark(#dcd9d6,#484643);--acc:#f07d00;--tint:light-dark(#fde9d3,#4a2f12);--good:light-dark(#12733f,#6fdc9f);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.05;margin:0;font-weight:700}h2{font-size:24px;line-height:1.15;margin:32px 0 12px}
+button,input,select,textarea{font:500 16px/1.25 Roboto,system-ui,sans-serif;min-height:44px;border-radius:8px;border:0;padding:8px 16px;color:inherit}
+button{cursor:pointer;background:var(--soft);color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px}button.pri{background:var(--acc);color:#1f1000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{background:#fff;border-bottom:1px solid var(--line)}.top div{max-width:860px;margin:auto;padding:12px 16px}.top img{display:block;width:210px;height:auto}</style>
+<style>.top div{display:flex;align-items:center;justify-content:space-between;gap:16px}.top a{flex:none;color:#2b2a29;font-weight:500;text-decoration:none;padding:10px 14px;border-radius:8px;background:#e4e3e1}.top a:focus-visible{outline:3px solid #f07d00;outline-offset:2px}@media(max-width:420px){.top img{width:170px}}</style>
+<div class="top"><div><img src="img/logo.png" alt="igus.be motion plastics" width="1068" height="178"><a href="../">Alle sets</a></div></div><main>
+<style>
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:18px}
+.bar{height:8px;border-radius:4px;background:var(--soft);margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#modes{align-items:flex-start}#modes .pick{flex:none;display:grid;min-width:160px;border-radius:8px;background:var(--soft)}#modes .pick.on{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}#modes .pick button{background:none;box-shadow:none;text-align:left}#modes .pick [data-m]{margin:0 16px;padding:8px 0;border-top:1px solid var(--line);border-radius:0}
+#modes .more{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-inline:16px}#modes .more::after{content:"";flex:none;width:8px;height:8px;border:solid var(--acc);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}#modes .more[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#modes .pk{display:flex;align-items:stretch}#modes .pk [data-m]{flex:1;margin:0;border-top:0;padding:8px 4px 8px 16px}#modes .pk .more{flex:none;width:44px;justify-content:center;padding:0}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}#groups{margin-top:12px;gap:6px}#groups button{font-size:14px;font-weight:400;min-height:38px;padding:6px 14px;border-radius:999px;background:none;border:1px solid var(--line)}#groups button:hover{border-color:var(--mut)}#groups button[aria-pressed=true]{background:var(--tint);border-color:var(--acc);box-shadow:none;font-weight:500}#groups button small{font-size:13px;color:var(--mut);margin-left:2px}
+@media(max-width:600px){#modes,#groups{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}#modes button,#groups button{flex:none}#modes button{padding:8px 11px;font-size:15px}}
+</style>
+<header><h1>Iglidur materialen</h1><span id="known"></span></header>
+<div class="row" id="modes" role="group" aria-label="Onderdeel"></div>
+<div class="row" id="groups" role="group" aria-label="Selectie"></div>
+<div class="bar"><i id="fill"></i></div><div class="meta"><span id="pos"></span><span id="score"></span></div>
+<style>
+#pick,#all,#log{margin-top:22px}.stage{perspective:1400px}
+#card{display:grid;width:100%;padding:0;background:none;transform-style:preserve-3d;transition:transform .45s;min-height:min(430px,62vh);font-weight:400}
+#card.f{transform:rotateX(180deg)}
+.face,.panel{border:1px solid var(--line);border-top:4px solid var(--acc);background:var(--card);color:var(--ink);border-radius:14px;padding:24px}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.back{transform:rotateX(180deg);justify-content:flex-start}
+.nr{font-weight:700;font-size:clamp(44px,10vw,76px);line-height:1.05}
+.what{font-size:20px;line-height:1.35;font-weight:500;max-width:30em}.hint{color:var(--mut);font-size:15px;font-weight:400}
+.ph{background:#fff;border-radius:10px;display:block;width:180px;aspect-ratio:4/3;object-fit:contain}
+.sw{display:flex;align-items:end;justify-content:center;border:1px solid var(--line);font-size:14px;line-height:1.25;padding:8px;text-align:center}.sw span{background:#fff;color:#2b2a29;border-radius:6px;padding:3px 7px}
+.info{display:grid;gap:14px;width:100%;text-align:left}.hd{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}.hd .nr{display:block;font-size:40px;margin-bottom:4px}
+.info p{margin:0}.lab{display:block;color:var(--mut);font-size:14px}.ez{display:block;background:var(--tint);border-radius:10px;padding:12px 14px;font-size:18px;line-height:1.4}.blk{display:block}
+.fig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px;border-top:1px solid var(--line);padding-top:12px}.fig b{display:block;font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums}
+.logs{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}.logs>span{overflow-wrap:anywhere}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ctl button{min-height:52px}.sub{margin-top:8px;justify-content:space-between}
+@media(max-width:560px){.face,.panel{padding:18px}.hd{grid-template-columns:112px 1fr;gap:14px}.hd .ph{width:112px}.hd .nr{font-size:32px}.hd .what{font-size:18px}.fig{grid-template-columns:1fr 1fr}}
+</style>
+<section id="cards"><div class="stage"><button id="card" aria-live="polite"><span class="face" id="front"></span><span class="face back" id="back"></span></button></div>
+<div class="ctl"><button id="no">Nog oefenen</button><button id="yes" class="pri">Ken ik</button></div>
+<div class="row sub"><button id="prev">Vorige</button><button id="side" aria-pressed="false">Begin met de eigenschap</button><button id="mix">Schudden</button></div></section>
+<style>
+.ask{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:18px;overflow-wrap:anywhere}
+.panel .nr{font-size:clamp(38px,8vw,56px)}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#opts button{background:none;border:2px solid var(--line);min-height:60px;text-align:left}
+#opts .ok{border-color:var(--good);color:var(--good)}#opts .ko{border-color:var(--bad);color:var(--bad)}
+#fb{margin-top:18px;display:grid;gap:14px}.g{color:var(--good)}.b{color:var(--bad)}#fb>b{font-size:18px}.panel .hd .nr{font-size:32px}
+@media(max-width:480px){#opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="quiz" class="panel" hidden><div class="ask" id="ask"></div><div id="opts"></div><div id="fb" aria-live="polite" hidden></div></section>
+<section id="done" class="panel" hidden><div class="ask" id="end"></div></section>
+<style>
+fieldset{border:0;padding:0;margin:0 0 16px}legend,label>span{font-weight:500;padding:0;margin-bottom:6px;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 20px}
+select,textarea,input[type=text],input[type=date],input[type=search],input[type=number]{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font-weight:400}
+textarea{min-height:76px;resize:vertical;line-height:1.4}
+.items{display:grid;gap:8px;margin-top:12px}.it{display:grid;grid-template-columns:84px 1fr;gap:4px 14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;width:100%;text-align:left;font-weight:400}.it .ph{width:84px;font-size:0}.it .ph span{display:none}.it .info .ph{width:100%;font-size:14px}.it .info .ph span{display:inline}.it b{font-size:18px}.it .blk{overflow-wrap:anywhere}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0 28px}dl div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-top:1px solid var(--line)}dt{margin:0}dd{margin:0;font-weight:700;text-align:right}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.duo div{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px}.duo b{display:block;font-size:18px;margin-bottom:4px}.duo p{margin:0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 12px;text-align:left;border-top:1px solid var(--line);white-space:nowrap}thead th{border-top:0;padding:2px}th button{background:none;padding:6px 10px;font-size:15px;white-space:nowrap}th button[aria-pressed=true]{background:var(--tint);box-shadow:none}td .dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);vertical-align:-4px;margin-right:8px}td:last-child{white-space:normal;min-width:220px}
+#say{min-height:24px;margin:10px 0 0}h2:first-child{margin-top:8px}.it .row{grid-column:1/-1;margin-top:6px}
+@media(max-width:420px){.it{grid-template-columns:64px 1fr}.it .ph{width:64px}.it .info .ph{width:100%}}
+</style>
+<section id="pick" hidden>
+<h2>Wat vraagt de toepassing?</h2>
+<form id="flt"><fieldset><legend>Beweging</legend><div class="row" data-one="mv"><button type="button" data-v="r">Roterend</button><button type="button" data-v="s">Scharnierend</button><button type="button" data-v="l">Lineair</button></div></fieldset>
+<fieldset><legend>Omgeving en eisen</legend><div class="row" data-many="1"><button type="button" data-v="F">Voeding (FDA)</button><button type="button" data-v="W">Onder water</button><button type="button" data-v="C">Chemicaliën</button><button type="button" data-v="V">Vuil en stof</button><button type="button" data-v="E">Elektrisch geleidend</button><button type="button" data-v="B">Barstock</button></div></fieldset>
+<div class="two"><fieldset><label><span>Temperatuur (°C)</span><input type="number" id="ft" inputmode="numeric" placeholder="bv. 120"></label></fieldset><fieldset><label><span>Druk (MPa)</span><input type="number" id="fp" inputmode="decimal" placeholder="bv. 40"></label></fieldset></div>
+<button type="button" id="clr">Filters wissen</button></form>
+<h2 id="cnt"></h2><p class="hint" id="cnth"></p><div class="items" id="res"></div></section>
+<section id="all" hidden>
+<h2>Snel kiezen</h2><dl id="when"></dl>
+<h2>Twijfelgevallen</h2><div class="duo" id="duo"></div>
+<h2>Alles naast elkaar</h2><p class="hint">Tik op een kolomtitel om te sorteren.</p><div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+<p><button id="reset">Voortgang wissen</button></p></section>
+<section id="log" hidden>
+<div class="panel"><h2 id="lt">Toepassing toevoegen</h2><form id="lf">
+<div class="two"><fieldset><label><span>Materiaal</span><select id="l_mat" required></select></label></fieldset><fieldset><label><span>Datum</span><input type="date" id="l_date"></label></fieldset></div>
+<fieldset><label><span>Toepassing</span><input type="text" id="l_app" required maxlength="200" placeholder="bv. klep op vulmachine"></label></fieldset>
+<fieldset><label><span>Omstandigheden</span><input type="text" id="l_env" maxlength="300" placeholder="bv. scharnierend, inox as, dagelijks nat gereinigd"></label></fieldset>
+<fieldset><label><span>Waarom dit materiaal?</span><textarea id="l_why" maxlength="1000"></textarea></label></fieldset>
+<fieldset><legend>Resultaat</legend><div class="row" id="l_res"></div></fieldset>
+<div class="row"><button class="pri" id="lsave">Bewaren</button><button type="button" id="lcancel" hidden>Annuleren</button></div><p id="say" aria-live="polite"></p></form></div>
+<h2 id="lc">Logboek</h2><div id="lh" hidden><input id="lq" type="search" aria-label="Zoeken in logboek" placeholder="Zoek op materiaal of toepassing"></div><div class="items" id="ll"></div><div id="lx" class="row" style="margin-top:14px"><button id="lcopy">Alles kopiëren</button><button id="lsv">Back-up bewaren</button><button id="lrs">Back-up terugzetten</button><input type="file" id="lfile" accept=".json,application/json" hidden></div><p class="hint" id="lmsg" aria-live="polite">Je logboek staat enkel in deze browser. Bewaar af en toe een back-up, ook om het op een ander toestel te zetten.</p></section>
+</main>
+<script>{
+// naam|groep|kern|ezelsbrug|vergelijking|MPa|min|max|vocht %|beweging|eisen|kleur|staal
+const C=`G|a|Betaalbare allrounder, altijd op een stalen as|G van Goed begin: goedkoop en gewoon goed|Zachte as? Neem J. Warmer dan 130 °C? Neem G1.|80|-40|130|0.7|rs|V|matgrijs
+J|a|Gele allrounder, past op alle assen|J van Ja: ja op elke as, ook zacht of hard geanodiseerd alu|Vooral scharnieren? Dan zijn J3, P210 en W360 beter.|35|-50|90|0.3|rsl|VCB|geel
+M250|a|Dik en robuust, dempt trillingen en schokken|M van Massief: dikke wand die je kunt nabewerken|Draait wel, scharniert niet. Neemt 1,4 % vocht op, G maar 0,7 %.|20|-40|80|1.4|r|V|antraciet
+P|a|Voor buiten: weinig vocht, slijtvast en maatvast|P van Paraplu: alle weer, zoals fietsremmen|P is zwart en gaat tot 40-50 MPa. P210 is licht en best tot 20 MPa.|50|-40|130|0.2|rs|V|zwart
+R|a|Slijtvast voor weinig geld|R van Rood en Redelijk geprijsd|W300 is slijtvaster, R is goedkoper.|23||90||||donkerrood
+K|a|Voor langdurig gebruik boven 120 °C|K van Kachel: tot 170 °C|Maar heel even boven 120 °C? Dan kan G of Z ook.|60||170||||geelbeige
+W300|s|Hoogste slijtvastheid, ook op ruwe assen|W van Wear: wint op slijtage|W360 kan heter en natter: 180 °C en 0,2 % vocht, tegen 90 °C en 1,3 %.|60|-40|90|1.3|rs|VB|geel
+W360|s|Scharniert zeer goed, ook bij hitte|W300 een trap hoger: 360 mag tot 180 °C|Meer druk dan W300: 75 tegen 60 MPa.|75|-40|180|0.2|s|VC|geel
+J3|s|Geel, gemaakt om lang te scharnieren|J3: denk aan 300 % langere levensduur|J draait en schuift, J3 scharniert. 45 tegen 35 MPa.|45|-50|90|0.3|s|VCB|geel
+J3B|s|Zwarte versie van het gele scharnierlager|B van Black|Zelfde cijfers als J3, enkel de kleur verschilt.|45|-50|90|0.3|s|V|zwart
+P210|s|Licht gekleurd scharnierlager voor lage last|P-twee-tien: best tot 20 MPa|P is donker en gaat tot 40-50 MPa.|50|-40|100|0.3|rs|VB|lichtgeel
+J200|l|Lineair op hard geanodiseerd aluminium|J200 is grijs, net als aluminium|Alu as: J200. Inox as: E7. Allebei: J.|23|-50|90|0.2|l||grijs
+E7|l|Lineair, langste levensduur op inox|E van Edelstahl, Duits voor inox|Inox as: E7. Alu as: J200. E7 stopt al bij 70 °C.|18|-50|70|0.1|l||grijs
+A160|v|Blauw, voeding, veel reinigen mag|Blauw als water: mag vaak gewassen worden|A181 is ook blauw, maar enkel voor af en toe reinigen.|14|-50|90|0.1|l|FWCB|blauw
+A180|v|Wit, voeding, lichte belasting|Wit als melk: voeding, en licht verteerbaar tot 10 MPa|A181 is blauw en slijtvaster.|30|-50|90|0.2|rsl|FVCB|wit
+A181|v|Blauw en slijtvaster dan A180|A180 plus 1: een stapje beter, en je ziet het blauw|Roteren tot 15 MPa, scharnieren tot 30. Veel reinigen? A160.|30|-50|90|0.2|rs|FVCB|blauw
+A200|v|Voeding, traag en stil|Wit en stil als sneeuw|Neemt het meeste vocht op van alle A-types: 1,5 %.|18|-40|80|1.5||FV|wit
+A250|v|Meskantrollen voor transportbanden in de voeding|Blauwe rolletjes onder de koekjesband|A160 kan tegen reinigen, A250 niet.|34|-40|90|0.3||FB|blauw|#2f62a8
+A350|v|Blauw, voeding en hitte|A in de oven: 350 mag tot 180 °C|A181 stopt bij 90 °C, A500 gaat tot 250 °C.|60|-100|180|0.6|rs|FB|blauw|#2f5f9e
+A500|v|Voeding bij 250 °C, sterk tegen chemicaliën|A500: het hoogste getal, dus de heetste A|Slijt wel vrij snel. A350 volstaat tot 180 °C.|120|-100|250|0.3|rs|FWVCB|bruinbeige
+H|w|Voor nat en heet, en draaiend in olie|H van H₂O en Hitte: nat en tot 200 °C|Continu onder water? Dan H370.|90|-40|200|0.1|rs|WVCEB|grijs
+H1|w|Chemisch sterk en inert, maar bros|H1: 1 val en hij breekt|Probeer eerst J: die is elastischer. H3 is de taaiere H1.|80|-40|200|0.1|r|WCB|crème
+H2|w|Meeste druk van de hele H-familie|H met 2 sterke armen: 110 MPa|H zelf gaat tot 90 MPa.|110|-40|200|0.1||C|bruin|#6b4a2f
+H3|w|Taaier en slijtvaster dan H1|H1 brak te snel, daarom kwam H3|Wel maar 40 MPa, H1 kan 80 aan.|40|-40|200|0.2||WCB|kleur niet gevonden|-
+H4|w|Bruin, tot 200 °C, scharniert beter dan het draait|H4: 4 wielen, denk aan auto's|H1 draait, H4 scharniert liever.|65||200||s|WCB|bruin|#6b4a2f
+H370|w|Dé onderwaterspecialist|Duikt 370 meter diep|H is voor nat en olie, H370 voor echt onder water.|75|-40|200|0.1|r|WCE|grijs
+X|h|Extreem: 150 MPa, 250 °C en bijna elke chemische stof|X van eXtreem|Enkel op harde assen. Schokken of een zachte as? Z. Nat cement of water? X.|150|-100|250|0.1|rsl|WVCEB|zwart
+Z|h|Zwaar en heet, met schokken en zachte assen|Z van Zwaar, met een Zachte as|Even sterk en heet als X, maar nooit onderdompelen, in nat cement of stoomreinigen.|150|-100|250|0.3|rs|VC|bruin
+C500|h|Roze chemiespecialist, ook nat en heet|C van Chemie, roze als een waarschuwing|X draagt meer: 150 tegen 80 MPa.|80|-100|250|0.3|rsl|WCB|roze
+J350|h|Voor hitte, op stalen assen|J in de oven: 350 mag tot 180 °C|J stopt bij 90 °C en 35 MPa, J350 bij 180 °C en 60 MPa.|60|-100|180|0.3|rsl|VCB|geel
+G1|h|Stalen as, maar heter en zwaarder belast|G plus 1 trap: van 130 naar 180 °C|Ook sterker dan G (91 tegen 80 MPa) en minder vocht.|91|-40|180|0.2|rs|V|grijs
+Q|z|Zware last, lage slijtage tot zo'n 40 MPa|Q van Q-lossaal|Hoger dan 40 MPa en scharnierend? Q2.|100|-40|135|0.9|rs|V|zwart
+Q2|z|Scharniert zuinig tot 100 MPa en meer|Q2: 2 richtingen, heen en weer|Niet om te roteren: dan stijgt de slijtage snel.|120|-40|135|1.1|rs|V|oranje
+Q3E|z|Scharniert tot 130 MPa, roteert tot 20|Trede 3: na Q en Q2, net voor TX|Nog zwaarder? Dan een gewikkeld TX-lager.|135|-30|100|1.5|rs|VC|donkergrijs
+TX1|z|Gewikkeld lager tot 200 MPa|TX: Truck eXtreem, voor het zwaarste werk|Hoogste druk van allemaal, maar minder als het warmer wordt.|200|-60|120|0.2|rs|WVC|grijsgroen
+TX2|z|Zware last op harde assen|TX2: 2 keer hard, harde last op harde as|Op hard chroom 3,5 keer slijtvaster dan TX1.|180|-20|130|1|s|VC|kleur niet gevonden|-
+TX3|z|Laagste slijtage bij extreme last|3 is de marathonloper van de TX'en|TX1 draagt iets meer (200 MPa), TX3 houdt het langer vol.|180|-20|130|0.1|rs|WVC|zwart
+L250|x|Snel draaien bij lichte last|L van Licht en Lang lopen: ventilatoren|Lage slijtage tot 20 MPa roterend, 10 scharnierend. Warmer? L350.|45|-40|90|0.7|rs|VB|beige
+L350|x|Snel draaien tot 180 °C, bv. elektromotoren|L in de motor: 350 mag tot 180 °C|Pv-waarde 3, tegen 0,4 bij L250.|59|-100|180|0.4|r|WVC|donkergrijs|#4a4b4d
+L500|x|Hoogste pv-waarde en heetste L|L500: het hoogste getal, dus de snelste en heetste|Pv-waarde 4 en 250 °C. L350 volstaat tot 180 °C.|70|-100|250|0.4||WVC|donkergrijs
+F|x|Voert elektrische lading af|F van Faraday|H, H370 en X geleiden ook. Onder water? H370.|105||140|||E|zwart
+i3|x|3D-printpoeder voor tandwielen|i3 van 3D, denk aan tandwielen|Tandwiel: i3. Wormwiel: i6.|46||80|0.8|||beigegeel|#dcc48b
+i6|x|3D-printpoeder voor wormwielen|Een 6 krult als een worm|Glijdend contact zoals een wormwiel: i6. Gewoon tandwiel: i3.|34||80|0.1||F|wit|#f4f3ef`.split('\n').map(s=>{const[n,g,w,z,v,p,lo,hi,h,m,q,k,s2]=s.split('|');return{n,g,w,z,v,p:+p,lo,hi:+hi,h,m:(m||'').replace(/[^rsl]/g,''),q:q||'',k:k||'',s:s2}});
+const by=Object.fromEntries(C.map(c=>[c.n,c]));
+const DOT={G:'#7a766e',J:'#f0cf83',M250:'#4b484a',P:'#2e2c2c',R:'#7a1a18',K:'#eed0a0',W300:'#eac27a',W360:'#f0cf8e',J3:'#ecd18e',J3B:'#3b3d3d',P210:'#ecca90',J200:'#77767a',E7:'#68625f',A160:'#1763bd',A180:'#f2efed',A181:'#2b8cbb',A200:'#e4eaeb',A500:'#c4a48f',H:'#42424c',H1:'#dfd8c0',H370:'#4a484c',X:'#1f2124',Z:'#6e4a18',C500:'#c93e6b',J350:'#edcc9a',G1:'#5c6063',Q:'#35302f',Q2:'#e2893a',Q3E:'#474d53',TX1:'#766d5f',TX3:'#33342f',L250:'#ddd2bf',L500:'#565b59',F:'#2a2524'};
+const MV={r:'roterend',s:'scharnierend',l:'lineair'},EQ={F:'voeding',W:'onder water',C:'chemicaliën',V:'vuil',E:'geleidend',B:'barstock'};
+// situatie > materiaal
+const W=[['Kosteneffectief, algemeen gebruik','G'],['Zeer zachte assen','J'],['Hoogste slijtvastheid','W300'],['Slijtvast met klein budget','R'],['Hoge nauwkeurigheid','P'],['Lage belasting en temperatuur','P'],['Incidentele beweging, goedkoop','G'],['Hoge druk','G, W300'],['Langdurig boven 120 °C','K'],['Kort boven 120 °C','G, Z'],['Hoge druk bij hoge temperatuur','X, Z'],['Beste algemene chemische weerstand','X'],['Natte omgeving','H'],['Slijtvast onder water','H370'],['Elektrisch geleidend','F, H, H370'],['Wand mechanisch nabewerken','M250'],['Lineair op inox','E7'],['Lineair op aluminium','J200'],['Voeding en veel reinigen','A160'],['Scharnieren boven 100 MPa','Q2, Q3E']];
+const D=[['G of J','Harde stalen as en goedkoop: G. Zachte as of ook lineair: J.'],['J of J3','Draaien of schuiven: J. Scharnieren: J3.'],['X of Z','Chemie, nat cement of water op een harde as: X. Schokken of een zachte as: Z.'],['W300 of W360','Tot 90 °C: W300. Heet of vochtig: W360.'],['P of P210','Buiten of tot 50 MPa: P. Scharnieren tot 20 MPa: P210.'],['E7, J200 of J','Inox as: E7. Alu as: J200. Beide: J.'],['A160, A180 of A181','Veel reinigen: A160. Wit en licht belast: A180. Blauw en slijtvaster: A181.'],['A350 of A500','Tot 180 °C: A350. Tot 250 °C: A500.'],['H, H1, H3 of H370','Nat en olie: H. Inert, maar bros: H1. Taaier: H3. Onder water: H370.'],['Q, Q2 of Q3E','Tot 40 MPa: Q. Scharnieren tot 100: Q2. Tot 130: Q3E.'],['TX1, TX2 of TX3','Hoogste druk: TX1. Harde as: TX2. Laagste slijtage: TX3.'],['L250, L350 of L500','Snel draaien tot 90, 180 of 250 °C.'],['i3 of i6','Tandwiel: i3. Wormwiel: i6.']];
+const M={cards:'Kaartjes',mc:'Meerkeuze',pick:'Kiezen',all:'Overzicht',log:'Logboek'},G={x:'Alles',a:'Allround',s:'Slijtvast',l:'Lineair',v:'Voeding',w:'H-familie',h:'Hitte en chemie',z:'Zware last',x2:'Snel en speciaal',t:'Nog te leren'};
+const RS={ok:'Werkt goed',mid:'Twijfel',ko:'Werkt niet',wait:'Nog op te volgen'};
+const $=i=>document.getElementById(i),KEY='iglidur1',esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nl=x=>String(x).replace('.',',');
+let st={mode:'cards',grp:'x',know:{},rev:false,draft:null};
+try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+if(!M[st.mode])st.mode='cards';if(!G[st.grp])st.grp='x';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let logs=[],deck=[],i=0,right=0,wrong=[],locked=false;
+const nm=c=>(c.n[0]=='T'?'igutex ':'iglidur ')+c.n;
+const pic=c=>!c.s?`<img class="ph" src="img/${c.n}.jpg" alt="Kleur van ${c.n}: ${c.k}">`:c.s=='-'?`<span class="ph sw" style="background:var(--soft)"><span>Kleur niet gevonden</span></span>`:`<span class="ph sw" style="background:${c.s}"><span>Kleurstaal: ${c.k}</span></span>`;
+const mine=c=>logs.filter(l=>l.mat==c.n);
+const info=c=>`<span class="info"><span class="hd">${pic(c)}<span><span class="nr">${c.n}</span><span class="what">${c.w}</span></span></span>
+<span class="ez">${c.z}</span><span class="blk"><span class="lab">Vergelijk</span>${c.v}</span>
+<span class="fig"><span><span class="lab">Druk</span><b>${c.p} MPa</b></span><span><span class="lab">Temperatuur</span><b>${c.lo?c.lo+' tot '+c.hi:'max. '+c.hi} °C</b></span><span><span class="lab">Vocht</span><b>${c.h?nl(c.h)+' %':'?'}</b></span><span><span class="lab">Beweging</span><b>${[...c.m].map(x=>MV[x]).join(', ')||'?'}</b></span></span>
+${mine(c).length?`<span class="logs"><span class="lab">Uit je logboek</span>${mine(c).slice(0,3).map(l=>`<span>${esc(l.app)}${RS[l.res]?' ('+RS[l.res].toLowerCase()+')':''}</span>`).join('')}</span>`:''}</span>`;
+const inG=(c,g)=>g=='x'||(g=='t'?!st.know[c.n]:c.g==(g=='x2'?'x':g)),pool=()=>C.filter(c=>inG(c,st.grp));
+const start=d=>{deck=d||shuf(pool());i=0;right=0;wrong=[];draw()};
+const press=(p,f)=>{for(const b of p.querySelectorAll('button'))b.setAttribute('aria-pressed',f(b))};
+// oefenvormen onder één knop die openvouwt, de rest ernaast
+const PM=['cards','mc'];let mopen=false;
+const modes=()=>{const on=PM.includes(st.mode),cur=on?st.mode:st.last||'cards';
+ $('modes').innerHTML=`<div class="pick${on?' on':''}"><div class="pk"><button data-m="${cur}" aria-pressed="${on}">${M[cur]}</button><button type="button" class="more" data-x="1" aria-expanded="${mopen}" aria-label="Andere oefenvormen"></button></div>${mopen?PM.filter(k=>k!=cur).map(k=>`<button data-m="${k}">${M[k]}</button>`).join(''):''}</div>`+Object.keys(M).filter(k=>!PM.includes(k)).map(k=>`<button data-m="${k}" aria-pressed="${st.mode==k}">${M[k]}</button>`).join('')};
+$('groups').innerHTML=Object.keys(G).map(k=>`<button data-g="${k}"></button>`).join('');
+const tabs=()=>{modes();press($('groups'),b=>b.dataset.g==st.grp);
+ for(const b of $('groups').children)b.innerHTML=`${G[b.dataset.g]} <small>${C.filter(c=>inG(c,b.dataset.g)).length}</small>`;
+ $('known').textContent=C.filter(c=>st.know[c.n]).length+' van '+C.length+' gekend'};
+const draw=()=>{tabs();save();const m=st.mode,q=m=='cards'||m=='mc',end=q&&i>=deck.length;
+ $('cards').hidden=m!='cards'||end;$('quiz').hidden=m!='mc'||end;$('done').hidden=!end;$('pick').hidden=m!='pick';$('all').hidden=m!='all';$('log').hidden=m!='log';
+ $('groups').hidden=document.querySelector('.bar').hidden=document.querySelector('.meta').hidden=!q;
+ if(m=='pick')return pick();if(m=='all')return table();if(m=='log')return showLogs();
+ $('fill').style.width=(deck.length?i/deck.length*100:0)+'%';$('pos').textContent=deck.length?`Kaart ${Math.min(i+1,deck.length)} van ${deck.length}`:'';score();
+ if(end)return finish();m=='cards'?card():ask()};
+const score=()=>$('score').textContent=i||wrong.length||right?`${right} juist, ${wrong.length} nog oefenen`:'';
+const card=()=>{const c=deck[i],k=$('card');k.style.transition='none';k.classList.remove('f');
+ $('front').innerHTML=(st.rev?`<span class="what">${c.w}</span><span class="hint">Welk materiaal is dit?</span>`:`<span class="nr">${c.n}</span>`)+'<span class="hint">Tik om te draaien</span>';
+ $('back').innerHTML=info(c);void k.offsetWidth;k.style.transition='';
+ $('front').ariaHidden='false';$('back').ariaHidden='true';$('side').setAttribute('aria-pressed',st.rev);$('prev').disabled=!i};
+const flip=()=>{const f=$('card').classList.toggle('f');$('front').ariaHidden=String(f);$('back').ariaHidden=String(!f)};
+const mark=ok=>{const c=deck[i];wrong=wrong.filter(x=>x!=c);if(ok){right++;st.know[c.n]=1}else{wrong.push(c);delete st.know[c.n]}};
+const ask=()=>{locked=false;const c=deck[i],L=mine(c).filter(l=>l.app);$('fb').hidden=true;
+ const T=['n','w','w'];const ws=W.filter(x=>x[1].split(', ').includes(c.n));if(ws.length)T.push('s','s');if(L.length)T.push('l','l');
+ for(const f of['p','hi'])if(C.filter(x=>x[f]<c[f]).length>12)T.push(f);
+ const t=T[Math.random()*T.length|0];let no=C.filter(x=>x!=c),q,txt=x=>x.n;
+ if(t=='n'){q=`<span class="hint">Wat typeert dit materiaal?</span><span class="nr">${c.n}</span>`;txt=x=>x.w}
+ else if(t=='w')q=`<span class="hint">Welk materiaal is dit?</span><span class="what">${c.w}</span>`;
+ else if(t=='s'){const s=ws[Math.random()*ws.length|0];no=no.filter(x=>!s[1].split(', ').includes(x.n));q=`<span class="hint">Welk materiaal kies je?</span><span class="what">${s[0]}</span>`}
+ else if(t=='l'){const l=L[Math.random()*L.length|0];q=`<span class="hint">Uit je logboek: welk materiaal was dit?</span><span class="what">${esc(l.app)}</span>${l.env?`<span>${esc(l.env)}</span>`:''}`;no=no.filter(x=>!logs.some(y=>y.mat==x.n&&y.app==l.app))}
+ else{no=no.filter(x=>x[t]<c[t]);q=`<span class="hint">Vergelijk</span><span class="what">${t=='p'?'Welk materiaal kan de hoogste druk aan?':'Welk materiaal kan het heetst?'}</span>`}
+ // familie eerst als afleider; bij situaties en vergelijking willekeurig
+ no=shuf(no);if(t=='n')no.sort((a,b)=>(b.g==c.g)-(a.g==c.g));if(t=='w'||t=='l')no=[...no.filter(x=>x.g==c.g).slice(0,2),...no.filter(x=>x.g!=c.g)];
+ $('ask').innerHTML=q;$('opts').innerHTML=shuf([c,...no.slice(0,3)]).map(x=>`<button data-n="${x.n}">${txt(x)}</button>`).join('')};
+const answer=ok=>{locked=true;const c=deck[i];mark(ok);tabs();save();score();
+ $('fb').innerHTML=`<b class="${ok?'g':'b'}">${ok?'Juist':'Niet juist, het is '+c.n}</b>${info(c)}<button class="pri" id="next">Volgende</button>`;$('fb').hidden=false;
+ $('next').onclick=()=>{i++;draw();scrollTo({top:0})};$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})};
+const finish=()=>{const none=!deck.length;
+ $('end').innerHTML=none?`<span class="what">Hier staan geen kaarten meer. Je kent ze allemaal.</span><button class="pri" id="again">Alles opnieuw oefenen</button>`:`<span class="nr">${right} / ${deck.length}</span><span class="what">${wrong.length?'Nog te oefenen: '+wrong.map(c=>c.n).join(', '):'Alles juist in deze ronde.'}</span><div class="row">${wrong.length?'<button class="pri" id="redo">Oefen de foute</button>':''}<button id="again">Nieuwe ronde</button></div>`;
+ $('again').onclick=()=>{if(!pool().length)st.grp='x';start()};if($('redo'))$('redo').onclick=()=>start(shuf(wrong))};
+// keuzehulp
+const F={mv:'',q:new Set()};let open='';
+const item=c=>`<button class="it" data-o="${c.n}" aria-expanded="${open==c.n}">${open==c.n?`<span style="grid-column:1/-1">${info(c)}</span>`:`${pic(c)}<span><b>${c.n}</b><span class="blk">${c.w}</span><span class="hint">${c.p} MPa, max. ${c.hi} °C${mine(c).length?', '+mine(c).length+' in logboek':''}</span></span>`}</button>`;
+const pick=()=>{press($('flt').querySelector('[data-one]'),b=>b.dataset.v==F.mv);press($('flt').querySelector('[data-many]'),b=>F.q.has(b.dataset.v));
+ const n=id=>{const x=$(id).value.trim();return x===''?null:+x},t=n('ft'),p=n('fp');
+ const base=C.filter(c=>[...F.q].every(x=>c.q.includes(x))&&(t==null||(t<=c.hi&&(t>=0||(c.lo!==''&&t>=+c.lo))))&&(p==null||p<=c.p));
+ const yes=base.filter(c=>!F.mv||c.m.includes(F.mv)),may=F.mv?base.filter(c=>!c.m):[];
+ $('cnt').textContent=yes.length==1?'1 materiaal past':yes.length+' materialen passen';
+ $('cnth').textContent=yes.length?'Allround staat eerst. Druk en temperatuur zijn uiterste grenzen, geen levensduur.':'Laat een eis weg, of leg de vraag voor aan de levensduurcalculator van igus.';
+ $('res').innerHTML=yes.map(item).join('')+(may.length?`<p class="hint">Past misschien ook, beweging niet bekend: ${may.map(c=>c.n).join(', ')}</p>`:'')};
+$('flt').onsubmit=e=>e.preventDefault();$('ft').oninput=$('fp').oninput=pick;
+$('flt').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;if(b.parentNode.dataset.one)F.mv=F.mv==v?'':v;else F.q.has(v)?F.q.delete(v):F.q.add(v);pick()};
+$('clr').onclick=()=>{F.mv='';F.q.clear();$('ft').value=$('fp').value='';pick()};
+$('res').onclick=e=>{const b=e.target.closest('[data-o]');if(b){const n=b.dataset.o;open=open==n?'':n;pick();const x=$('res').querySelector(`[data-o="${n}"]`);x.focus({preventScroll:true})}};
+// overzicht
+$('when').innerHTML=W.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+$('duo').innerHTML=D.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+let so=['',1];const COL=[['n','Materiaal'],['p','MPa'],['hi','Max. °C'],['h','Vocht %'],['m','Beweging'],['q','Geschikt voor']];
+$('th').innerHTML=COL.map(([k,v])=>`<th><button data-s="${k}">${v}</button></th>`).join('');
+const table=()=>{const[k,d]=so;let r=[...C];if(k)r.sort((a,b)=>{const x=a[k],y=b[k];if(x===''||x==null)return 1;if(y===''||y==null)return -1;return d*(k=='n'?x.localeCompare(y,'nl',{numeric:true}):k=='m'||k=='q'?y.length-x.length:x-y)});
+ for(const b of $('th').querySelectorAll('button')){b.setAttribute('aria-pressed',b.dataset.s==k);b.parentNode.setAttribute('aria-sort',b.dataset.s!=k?'none':d>0?'ascending':'descending')}
+ $('tb').innerHTML=r.map(c=>`<tr><td><span class="dot" style="background:${DOT[c.n]||(c.s=='-'?'transparent':c.s)}"></span><b>${c.n}</b></td><td>${c.p}</td><td>${c.hi}</td><td>${c.h?nl(c.h):'?'}</td><td>${[...c.m].map(x=>MV[x]).join(', ')||'?'}</td><td>${[...c.q].map(x=>EQ[x]).join(', ')}</td></tr>`).join('')};
+$('th').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.s;so=so[0]==k?[k,-so[1]]:[k,k=='p'||k=='hi'?-1:1];table()}};
+// logboek
+// logboek in deze browser, met back-upbestand
+const LK='iglidur-logboek';let meld=()=>{};
+const lees=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){return{}}},schrijf=o=>{localStorage.setItem(LK,JSON.stringify(o));meld()};
+const lokaal=()=>({doc:p=>{const id=p.split('/')[1];return{set:async v=>schrijf({...lees(),[id]:v}),delete:async()=>{const o=lees();delete o[id];schrijf(o)}}},
+ collection:()=>({onSnapshot:f=>{meld=()=>f({docs:Object.entries(lees()).map(([id,v])=>({id,data:()=>v}))});meld();addEventListener('storage',e=>{if(e.key==LK)meld()})}})});
+let db=null,dbs='wait',edit=null,res='',busy=false;
+const LF=['mat','date','app','env','why'],today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+$('l_mat').innerHTML='<option value="">Kies een materiaal</option>'+[...C].sort((a,b)=>a.n.localeCompare(b.n,'nl',{numeric:true})).map(c=>`<option>${c.n}</option>`).join('');
+$('l_res').innerHTML=Object.entries(RS).map(([k,v])=>`<button type="button" data-r="${k}">${v}</button>`).join('');
+const say=t=>$('say').textContent=t,setR=r=>{res=r;press($('l_res'),b=>b.dataset.r==r)};
+const fill=o=>{for(const k of LF)$('l_'+k).value=o[k]||'';if(!$('l_date').value)$('l_date').value=today();setR(o.res||'')};
+const read=()=>({...Object.fromEntries(LF.map(k=>[k,$('l_'+k).value.trim()])),res});
+const keep=()=>{st.draft={...read(),edit};save()};
+if(st.draft){edit=st.draft.edit||null;fill(st.draft)}else fill({});
+const head=()=>{$('lt').textContent=edit?'Toepassing aanpassen':'Toepassing toevoegen';$('lcancel').hidden=!edit;$('lsave').disabled=busy||!db};
+const clearF=()=>{edit=null;st.draft=null;save();fill({});head()};
+$('lf').oninput=keep;$('l_res').onclick=e=>{const b=e.target.closest('button');if(b){setR(res==b.dataset.r?'':b.dataset.r);keep()}};
+$('lcancel').onclick=()=>{clearF();say('')};
+$('lf').onsubmit=async e=>{e.preventDefault();if(busy||!db)return;const v=read();busy=true;head();say('Bewaren...');
+ try{const id=edit||Date.now().toString(36)+Math.random().toString(36).slice(2,7),old=edit&&logs.find(l=>l.id==edit);
+  await db.doc('logs/'+id).set({...v,at:old?old.at||Date.now():Date.now()});clearF();say('Bewaard. Je ziet dit voortaan ook op het kaartje van '+v.mat+'.')}
+ catch(x){say('Bewaren lukte niet. Je tekst staat er nog, probeer het opnieuw.')}busy=false;head()};
+let sureD='';
+const showLogs=()=>{head();const s=$('lq').value.toLowerCase();$('lc').textContent=logs.length?`Logboek (${logs.length})`:'Logboek';$('lh').hidden=logs.length<2&&!s;$('lcopy').hidden=$('lsv').hidden=!logs.length;
+ const r=logs.filter(l=>[l.mat,l.app,l.env,l.why,RS[l.res]].join(' ').toLowerCase().includes(s));
+ $('ll').innerHTML=r.map(l=>`<div class="it">${by[l.mat]?pic(by[l.mat]):'<span></span>'}<span><b>${esc(l.mat)}: ${esc(l.app)}</b>${l.env?`<span class="blk">${esc(l.env)}</span>`:''}${l.why?`<span class="blk">Waarom: ${esc(l.why)}</span>`:''}<span class="hint">${[RS[l.res],/^\d{4}-\d\d-\d\d$/.test(l.date||'')?l.date.split('-').reverse().join('/'):''].filter(Boolean).join(', ')}</span></span><span class="row"><button data-e="${esc(l.id)}">Aanpassen</button><button data-d="${esc(l.id)}">${sureD==l.id?'Zeker? Tik nog eens':'Verwijderen'}</button></span></div>`).join('')||`<p class="hint">${dbs=='wait'?'Logboek laden...':dbs=='none'?'Het logboek werkt enkel als je deze pagina aangemeld in Claude opent.':dbs=='err'?'Het logboek laadt niet. Open de pagina opnieuw.':s?'Niets gevonden.':'Nog leeg. Voeg hierboven je eerste toepassing toe.'}</p>`};
+$('lq').oninput=showLogs;
+$('ll').onclick=async e=>{const a=e.target.closest('[data-e]'),d=e.target.closest('[data-d]');
+ if(a){const l=logs.find(x=>x.id==a.dataset.e);if(l){edit=l.id;fill(l);keep();head();say('');$('log').scrollIntoView();$('l_app').focus({preventScroll:true})}}
+ if(d){const id=d.dataset.d;if(sureD!=id){sureD=id;return showLogs()}sureD='';try{await db.doc('logs/'+id).delete();if(edit==id)clearF();say('')}catch(x){say('Verwijderen lukte niet. Probeer het opnieuw.');showLogs()}}};
+$('lcopy').onclick=async()=>{const t=[['Datum','Materiaal','Toepassing','Omstandigheden','Waarom','Resultaat'],...logs.map(l=>[l.date,l.mat,l.app,l.env,l.why,RS[l.res]])].map(r=>r.map(x=>String(x??'').replace(/\s+/g,' ')).join('\t')).join('\n');
+ try{await navigator.clipboard.writeText(t);$('lcopy').textContent='Gekopieerd, plak in Excel'}catch(e){$('lcopy').textContent='Kopiëren lukte niet'}setTimeout(()=>$('lcopy').textContent='Alles kopiëren',2500)};
+$('lsv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(lees(),null,1)],{type:'application/json'}));a.download='iglidur-logboek.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('lrs').onclick=()=>$('lfile').click();
+$('lfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const o=JSON.parse(await f.text()),ok=Object.entries(o).filter(([k,v])=>/^\w+$/.test(k)&&v&&typeof v=='object'&&by[v.mat]&&typeof v.app=='string');if(!ok.length)throw 0;schrijf({...lees(),...Object.fromEntries(ok)});$('lmsg').textContent=ok.length+(ok.length==1?' toepassing':' toepassingen')+' teruggezet.'}
+ catch(x){$('lmsg').textContent='Dit bestand is geen back-up van het logboek.'}};
+(async()=>{let x=lokaal();
+ if(!x){dbs='none';if(st.mode=='log')showLogs();return}
+ db=x;head();const tm=setTimeout(()=>{if(dbs=='wait'){dbs='err';if(st.mode=='log')showLogs()}},10000);
+ db.collection('logs').onSnapshot(sn=>{if(sn.metadata?.fromCache&&!sn.docs.length)return;clearTimeout(tm);dbs='ok';
+  logs=sn.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(b.at||0)-(a.at||0));if(st.mode=='log')showLogs();else if(st.mode=='pick')pick();else if(st.mode=='cards'&&!$('cards').hidden&&deck[i]&&!$('card').classList.contains('f'))$('back').innerHTML=info(deck[i])},
+  ()=>{clearTimeout(tm);dbs='err';if(st.mode=='log')showLogs()})})();
+// bediening
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.x){mopen=!mopen;modes();$('modes').querySelector('.more').focus({preventScroll:true});return}
+ mopen=false;const m=b.dataset.m;st.mode=m;if(PM.includes(m)){st.last=m;start()}else draw()};
+$('groups').onclick=e=>{const b=e.target.closest('button');if(b){st.grp=b.dataset.g;start()}};
+$('card').onclick=flip;$('yes').onclick=()=>{mark(true);i++;draw()};$('no').onclick=()=>{mark(false);i++;draw()};
+$('prev').onclick=()=>{if(i){i--;const c=deck[i];if(wrong.includes(c))wrong=wrong.filter(x=>x!=c);else right--;draw()}};
+$('side').onclick=()=>{st.rev=!st.rev;save();card()};$('mix').onclick=()=>start();
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||locked)return;const n=deck[i].n;for(const x of $('opts').children)if(x.dataset.n==n)x.className='ok';if(b.dataset.n!=n)b.className='ko';answer(b.dataset.n==n)};
+let sure=false;$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Zeker? Tik nog eens om te wissen';return}sure=false;$('reset').textContent='Voortgang wissen';st.know={};draw()};
+addEventListener('keydown',e=>{if(st.mode!='cards'||$('cards').hidden)return;if(e.key=='ArrowRight')$('yes').click();else if(e.key=='ArrowLeft')$('no').click();else if(e.key==' '&&e.target==document.body){e.preventDefault();flip()}});
+start();
+}</script></body></html>
