@@ -18,5 +18,6 @@ De site staat daarna op https://larsvd64.github.io/BRG-items/
 ## Goed om te weten
 
 - Voortgang en logboek staan in je browser, niet in deze repository.
-- Maak in het logboek af en toe een back-up. Daarmee zet je het ook over naar een ander toestel.
+- Foto's in het logboek blijven ook in je browser. Ze komen niet online.
+- Maak in het logboek af en toe een back-up, de foto's zitten erin. Daarmee zet je het ook over naar een ander toestel.
 - Persoonlijk oefenmateriaal, geen officiële pagina van igus. Productfoto's en logo zijn van igus. Controleer cijfers en maten altijd in de catalogus of webshop.

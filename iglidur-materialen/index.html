@@ -46,6 +46,11 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end
 .ph{background:#fff;border-radius:10px;display:block;width:180px;aspect-ratio:4/3;object-fit:contain}
 .sw{display:flex;align-items:end;justify-content:center;border:1px solid var(--line);font-size:14px;line-height:1.25;padding:8px;text-align:center}.sw span{background:#fff;color:#2b2a29;border-radius:6px;padding:3px 7px}
 .info{display:grid;gap:14px;width:100%;text-align:left}.hd{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}.hd .nr{display:block;font-size:40px;margin-bottom:4px}
+.hd{align-items:start!important}.tp{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pv{flex:none;display:grid;grid-template-columns:auto auto;align-items:end;gap:0 7px;font-size:14px;line-height:1.25;color:var(--mut);white-space:nowrap;text-align:right}.pv svg{display:block;color:var(--pc)}.pv b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}.pv i{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--pc)}
+.p0{--pc:var(--mut)}.p1{--pc:var(--bad)}.p2{--pc:light-dark(#a85500,#ffa347)}.p3,.p4{--pc:var(--good)}
+.pvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px}.pvl>div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px}.pvl svg{color:var(--pc);width:34px;height:auto}.pvl b{display:block;font-size:18px}
+.lp{padding:0;background:none;min-height:0;display:block;margin-top:8px;border-radius:8px;max-width:100%}.lp img,#l_prev{display:block;max-width:100%;height:120px;border-radius:8px;object-fit:cover}.lp[aria-expanded=true] img{height:auto;max-height:none}.lt{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}.lt img{width:56px;height:42px;object-fit:cover;border-radius:6px}
 .info p{margin:0}.lab{display:block;color:var(--mut);font-size:14px}.ez{display:block;background:var(--tint);border-radius:10px;padding:12px 14px;font-size:18px;line-height:1.4}.blk{display:block}
 .fig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px;border-top:1px solid var(--line);padding-top:12px}.fig b{display:block;font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums}
 .logs{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:12px}.logs>span{overflow-wrap:anywhere}
@@ -87,6 +92,7 @@ dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr)
 <section id="all" hidden>
 <h2>Snel kiezen</h2><dl id="when"></dl>
 <h2>Twijfelgevallen</h2><div class="duo" id="duo"></div>
+<h2>pv-waarde lezen</h2><p class="hint">pv is druk maal snelheid (MPa × m/s). Hoe lager het maximum, hoe sneller het lager te warm wordt. De cijfers gelden droog, de vier niveaus zijn een eigen vuistregel.</p><div class="pvl" id="pvl"></div>
 <h2>Alles naast elkaar</h2><p class="hint">Tik op een kolomtitel om te sorteren.</p><div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
 <p><button id="reset">Voortgang wissen</button></p></section>
 <section id="log" hidden>
@@ -96,6 +102,7 @@ dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr)
 <fieldset><label><span>Omstandigheden</span><input type="text" id="l_env" maxlength="300" placeholder="bv. scharnierend, inox as, dagelijks nat gereinigd"></label></fieldset>
 <fieldset><label><span>Waarom dit materiaal?</span><textarea id="l_why" maxlength="1000"></textarea></label></fieldset>
 <fieldset><legend>Resultaat</legend><div class="row" id="l_res"></div></fieldset>
+<fieldset id="l_ph" hidden><legend>Foto</legend><input type="file" id="l_file" accept="image/*" hidden><img id="l_prev" alt="Gekozen foto" hidden style="margin-bottom:8px"><div class="row"><button type="button" id="l_pick">Foto kiezen</button><button type="button" id="l_del" hidden>Foto weghalen</button></div></fieldset>
 <div class="row"><button class="pri" id="lsave">Bewaren</button><button type="button" id="lcancel" hidden>Annuleren</button></div><p id="say" aria-live="polite"></p></form></div>
 <h2 id="lc">Logboek</h2><div id="lh" hidden><input id="lq" type="search" aria-label="Zoeken in logboek" placeholder="Zoek op materiaal of toepassing"></div><div class="items" id="ll"></div><div id="lx" class="row" style="margin-top:14px"><button id="lcopy">Alles kopiëren</button><button id="lsv">Back-up bewaren</button><button id="lrs">Back-up terugzetten</button><input type="file" id="lfile" accept=".json,application/json" hidden></div><p class="hint" id="lmsg" aria-live="polite">Je logboek staat enkel in deze browser. Bewaar af en toe een back-up, ook om het op een ander toestel te zetten.</p></section>
 </main>
@@ -105,27 +112,27 @@ const C=`G|a|Betaalbare allrounder, altijd op een stalen as|G van Goed begin: go
 J|a|Gele allrounder, past op alle assen|J van Ja: ja op elke as, ook zacht of hard geanodiseerd alu|Vooral scharnieren? Dan zijn J3, P210 en W360 beter.|35|-50|90|0.3|rsl|VCB|geel
 M250|a|Dik en robuust, dempt trillingen en schokken|M van Massief: dikke wand die je kunt nabewerken|Draait wel, scharniert niet. Neemt 1,4 % vocht op, G maar 0,7 %.|20|-40|80|1.4|r|V|antraciet
 P|a|Voor buiten: weinig vocht, slijtvast en maatvast|P van Paraplu: alle weer, zoals fietsremmen|P is zwart en gaat tot 40-50 MPa. P210 is licht en best tot 20 MPa.|50|-40|130|0.2|rs|V|zwart
-R|a|Slijtvast voor weinig geld|R van Rood en Redelijk geprijsd|W300 is slijtvaster, R is goedkoper.|23||90||||donkerrood
-K|a|Voor langdurig gebruik boven 120 °C|K van Kachel: tot 170 °C|Maar heel even boven 120 °C? Dan kan G of Z ook.|60||170||||geelbeige
+R|a|Slijtvast voor weinig geld|R van Rood en Redelijk geprijsd|W300 is slijtvaster, R is goedkoper.|23|-50|90|0.2|rs||donkerrood
+K|a|Voor langdurig gebruik boven 120 °C|K van Kachel: tot 170 °C|Maar heel even boven 120 °C? Dan kan G of Z ook.|50|-40|170|0.1|rs||geelbeige
 W300|s|Hoogste slijtvastheid, ook op ruwe assen|W van Wear: wint op slijtage|W360 kan heter en natter: 180 °C en 0,2 % vocht, tegen 90 °C en 1,3 %.|60|-40|90|1.3|rs|VB|geel
 W360|s|Scharniert zeer goed, ook bij hitte|W300 een trap hoger: 360 mag tot 180 °C|Meer druk dan W300: 75 tegen 60 MPa.|75|-40|180|0.2|s|VC|geel
 J3|s|Geel, gemaakt om lang te scharnieren|J3: denk aan 300 % langere levensduur|J draait en schuift, J3 scharniert. 45 tegen 35 MPa.|45|-50|90|0.3|s|VCB|geel
-J3B|s|Zwarte versie van het gele scharnierlager|B van Black|Zelfde cijfers als J3, enkel de kleur verschilt.|45|-50|90|0.3|s|V|zwart
+J3B|s|Zwarte versie van het gele scharnierlager|B van Black|Bijna dezelfde cijfers als J3 (44 tegen 45 MPa), vooral de kleur verschilt.|44|-50|90|0.3|s|V|zwart
 P210|s|Licht gekleurd scharnierlager voor lage last|P-twee-tien: best tot 20 MPa|P is donker en gaat tot 40-50 MPa.|50|-40|100|0.3|rs|VB|lichtgeel
 J200|l|Lineair op hard geanodiseerd aluminium|J200 is grijs, net als aluminium|Alu as: J200. Inox as: E7. Allebei: J.|23|-50|90|0.2|l||grijs
 E7|l|Lineair, langste levensduur op inox|E van Edelstahl, Duits voor inox|Inox as: E7. Alu as: J200. E7 stopt al bij 70 °C.|18|-50|70|0.1|l||grijs
 A160|v|Blauw, voeding, veel reinigen mag|Blauw als water: mag vaak gewassen worden|A181 is ook blauw, maar enkel voor af en toe reinigen.|14|-50|90|0.1|l|FWCB|blauw
-A180|v|Wit, voeding, lichte belasting|Wit als melk: voeding, en licht verteerbaar tot 10 MPa|A181 is blauw en slijtvaster.|30|-50|90|0.2|rsl|FVCB|wit
-A181|v|Blauw en slijtvaster dan A180|A180 plus 1: een stapje beter, en je ziet het blauw|Roteren tot 15 MPa, scharnieren tot 30. Veel reinigen? A160.|30|-50|90|0.2|rs|FVCB|blauw
-A200|v|Voeding, traag en stil|Wit en stil als sneeuw|Neemt het meeste vocht op van alle A-types: 1,5 %.|18|-40|80|1.5||FV|wit
-A250|v|Meskantrollen voor transportbanden in de voeding|Blauwe rolletjes onder de koekjesband|A160 kan tegen reinigen, A250 niet.|34|-40|90|0.3||FB|blauw|#2f62a8
+A180|v|Wit, voeding, lichte belasting|Wit als melk: voeding, en licht verteerbaar tot 10 MPa|A181 is blauw en slijtvaster.|28|-50|90|0.2|rsl|FVCB|wit
+A181|v|Blauw en slijtvaster dan A180|A180 plus 1: een stapje beter, en je ziet het blauw|Roteren tot 15 MPa, scharnieren tot 30. Veel reinigen? A160.|31|-50|90|0.2|rs|FVCB|blauw
+A200|v|Voeding, traag en stil|Wit en stil als sneeuw|Neemt het meeste vocht op van alle A-types: 1,5 %.|18|-40|80|1.5|rs|FV|wit
+A250|v|Meskantrollen voor transportbanden in de voeding|Blauwe rolletjes onder de koekjesband|A160 kan tegen reinigen, A250 niet.|34|-40|90|0.3|r|FB|blauw|#2f62a8
 A350|v|Blauw, voeding en hitte|A in de oven: 350 mag tot 180 °C|A181 stopt bij 90 °C, A500 gaat tot 250 °C.|60|-100|180|0.6|rs|FB|blauw|#2f5f9e
 A500|v|Voeding bij 250 °C, sterk tegen chemicaliën|A500: het hoogste getal, dus de heetste A|Slijt wel vrij snel. A350 volstaat tot 180 °C.|120|-100|250|0.3|rs|FWVCB|bruinbeige
 H|w|Voor nat en heet, en draaiend in olie|H van H₂O en Hitte: nat en tot 200 °C|Continu onder water? Dan H370.|90|-40|200|0.1|rs|WVCEB|grijs
 H1|w|Chemisch sterk en inert, maar bros|H1: 1 val en hij breekt|Probeer eerst J: die is elastischer. H3 is de taaiere H1.|80|-40|200|0.1|r|WCB|crème
-H2|w|Meeste druk van de hele H-familie|H met 2 sterke armen: 110 MPa|H zelf gaat tot 90 MPa.|110|-40|200|0.1||C|bruin|#6b4a2f
-H3|w|Taaier en slijtvaster dan H1|H1 brak te snel, daarom kwam H3|Wel maar 40 MPa, H1 kan 80 aan.|40|-40|200|0.2||WCB|kleur niet gevonden|-
-H4|w|Bruin, tot 200 °C, scharniert beter dan het draait|H4: 4 wielen, denk aan auto's|H1 draait, H4 scharniert liever.|65||200||s|WCB|bruin|#6b4a2f
+H2|w|Meeste druk van de hele H-familie|H met 2 sterke armen: 110 MPa|H zelf gaat tot 90 MPa.|110|-40|200|0.1|rsl|C|bruin|#6b4a2f
+H3|w|Taaier en slijtvaster dan H1|H1 brak te snel, daarom kwam H3|Wel maar 40 MPa, H1 kan 80 aan.|40|-40|200|0.2|rs|WCB|grijs|#64615e
+H4|w|Bruin, tot 200 °C, scharniert beter dan het draait|H4: 4 wielen, denk aan auto's|H1 draait, H4 scharniert liever.|65|-40|200|0.1|s|WCB|bruin|#6b4a2f
 H370|w|Dé onderwaterspecialist|Duikt 370 meter diep|H is voor nat en olie, H370 voor echt onder water.|75|-40|200|0.1|r|WCE|grijs
 X|h|Extreem: 150 MPa, 250 °C en bijna elke chemische stof|X van eXtreem|Enkel op harde assen. Schokken of een zachte as? Z. Nat cement of water? X.|150|-100|250|0.1|rsl|WVCEB|zwart
 Z|h|Zwaar en heet, met schokken en zachte assen|Z van Zwaar, met een Zachte as|Even sterk en heet als X, maar nooit onderdompelen, in nat cement of stoomreinigen.|150|-100|250|0.3|rs|VC|bruin
@@ -133,19 +140,26 @@ C500|h|Roze chemiespecialist, ook nat en heet|C van Chemie, roze als een waarsch
 J350|h|Voor hitte, op stalen assen|J in de oven: 350 mag tot 180 °C|J stopt bij 90 °C en 35 MPa, J350 bij 180 °C en 60 MPa.|60|-100|180|0.3|rsl|VCB|geel
 G1|h|Stalen as, maar heter en zwaarder belast|G plus 1 trap: van 130 naar 180 °C|Ook sterker dan G (91 tegen 80 MPa) en minder vocht.|91|-40|180|0.2|rs|V|grijs
 Q|z|Zware last, lage slijtage tot zo'n 40 MPa|Q van Q-lossaal|Hoger dan 40 MPa en scharnierend? Q2.|100|-40|135|0.9|rs|V|zwart
-Q2|z|Scharniert zuinig tot 100 MPa en meer|Q2: 2 richtingen, heen en weer|Niet om te roteren: dan stijgt de slijtage snel.|120|-40|135|1.1|rs|V|oranje
+Q2|z|Scharniert zuinig tot 100 MPa en meer|Q2: 2 richtingen, heen en weer|Niet om te roteren: dan stijgt de slijtage snel.|120|-40|130|1.1|rs|V|oranje
 Q3E|z|Scharniert tot 130 MPa, roteert tot 20|Trede 3: na Q en Q2, net voor TX|Nog zwaarder? Dan een gewikkeld TX-lager.|135|-30|100|1.5|rs|VC|donkergrijs
 TX1|z|Gewikkeld lager tot 200 MPa|TX: Truck eXtreem, voor het zwaarste werk|Hoogste druk van allemaal, maar minder als het warmer wordt.|200|-60|120|0.2|rs|WVC|grijsgroen
-TX2|z|Zware last op harde assen|TX2: 2 keer hard, harde last op harde as|Op hard chroom 3,5 keer slijtvaster dan TX1.|180|-20|130|1|s|VC|kleur niet gevonden|-
+TX2|z|Zware last op harde assen|TX2: 2 keer hard, harde last op harde as|Op hard chroom 3,5 keer slijtvaster dan TX1.|180|-20|130|1|s|VC|zwart met roodbruine draaglaag|linear-gradient(135deg,#653729 50%,#363435 50%)
 TX3|z|Laagste slijtage bij extreme last|3 is de marathonloper van de TX'en|TX1 draagt iets meer (200 MPa), TX3 houdt het langer vol.|180|-20|130|0.1|rs|WVC|zwart
 L250|x|Snel draaien bij lichte last|L van Licht en Lang lopen: ventilatoren|Lage slijtage tot 20 MPa roterend, 10 scharnierend. Warmer? L350.|45|-40|90|0.7|rs|VB|beige
 L350|x|Snel draaien tot 180 °C, bv. elektromotoren|L in de motor: 350 mag tot 180 °C|Pv-waarde 3, tegen 0,4 bij L250.|59|-100|180|0.4|r|WVC|donkergrijs|#4a4b4d
-L500|x|Hoogste pv-waarde en heetste L|L500: het hoogste getal, dus de snelste en heetste|Pv-waarde 4 en 250 °C. L350 volstaat tot 180 °C.|70|-100|250|0.4||WVC|donkergrijs
-F|x|Voert elektrische lading af|F van Faraday|H, H370 en X geleiden ook. Onder water? H370.|105||140|||E|zwart
-i3|x|3D-printpoeder voor tandwielen|i3 van 3D, denk aan tandwielen|Tandwiel: i3. Wormwiel: i6.|46||80|0.8|||beigegeel|#dcc48b
-i6|x|3D-printpoeder voor wormwielen|Een 6 krult als een worm|Glijdend contact zoals een wormwiel: i6. Gewoon tandwiel: i3.|34||80|0.1||F|wit|#f4f3ef`.split('\n').map(s=>{const[n,g,w,z,v,p,lo,hi,h,m,q,k,s2]=s.split('|');return{n,g,w,z,v,p:+p,lo,hi:+hi,h,m:(m||'').replace(/[^rsl]/g,''),q:q||'',k:k||'',s:s2}});
+L500|x|Hoogste pv-waarde en heetste L|L500: het hoogste getal, dus de snelste en heetste|Pv-waarde 4 en 250 °C. L350 volstaat tot 180 °C.|70|-100|250|0.1|r|WVC|donkergrijs
+F|x|Voert elektrische lading af|F van Faraday|H, H370 en X geleiden ook. Onder water? H370.|105|-40|140|1.8|rs|E|zwart
+i3|x|3D-printpoeder voor tandwielen|i3 van 3D, denk aan tandwielen|Tandwiel: i3. Wormwiel: i6.|46|-40|80|0.8|r||beigegeel|#dcc48b
+i6|x|3D-printpoeder voor wormwielen|Een 6 krult als een worm|Glijdend contact zoals een wormwiel: i6. Gewoon tandwiel: i3.|34|-40|80|0.8|r|F|wit|#f4f3ef`.split('\n').map(s=>{const[n,g,w,z,v,p,lo,hi,h,m,q,k,s2]=s.split('|');return{n,g,w,z,v,p:+p,lo,hi:+hi,h,m:(m||'').replace(/[^rsl]/g,''),q:q||'',k:k||'',s:s2}});
 const by=Object.fromEntries(C.map(c=>[c.n,c]));
 const DOT={G:'#7a766e',J:'#f0cf83',M250:'#4b484a',P:'#2e2c2c',R:'#7a1a18',K:'#eed0a0',W300:'#eac27a',W360:'#f0cf8e',J3:'#ecd18e',J3B:'#3b3d3d',P210:'#ecca90',J200:'#77767a',E7:'#68625f',A160:'#1763bd',A180:'#f2efed',A181:'#2b8cbb',A200:'#e4eaeb',A500:'#c4a48f',H:'#42424c',H1:'#dfd8c0',H370:'#4a484c',X:'#1f2124',Z:'#6e4a18',C500:'#c93e6b',J350:'#edcc9a',G1:'#5c6063',Q:'#35302f',Q2:'#e2893a',Q3E:'#474d53',TX1:'#766d5f',TX3:'#33342f',L250:'#ddd2bf',L500:'#565b59',F:'#2a2524'};
+// max. pv-waarde (droog) in MPa·m/s, Bearing-catalogus 2023; i3 en i6 staan er niet in
+const PV={G:.42,J:.34,M250:.12,P:.39,R:.27,K:.3,W300:.23,W360:.35,J3:.5,J3B:.5,P210:.4,J200:.3,E7:.22,A160:.25,A180:.31,A181:.31,A200:.09,A250:.3,A350:.4,A500:.28,H:1.37,H1:.8,H2:.58,H3:.7,H4:.7,H370:.74,X:1.32,Z:.84,C500:.7,J350:.45,G1:.6,Q:.55,Q2:.7,Q3E:.7,TX1:.89,TX2:.2,TX3:.2,L250:.4,L350:3,L500:4,F:.34};
+// eigen indeling in 4 niveaus: tot 0,25 / 0,5 / 1 / daarboven
+const PL=['niet bekend','krap','matig','ruim','zeer ruim'],pl=v=>!v?0:v<=.25?1:v<=.5?2:v<=1?3:4;
+const bars=n=>`<svg viewBox="0 0 26 20" width="26" height="20" aria-hidden="true">${[0,1,2,3].map(k=>`<rect x="${k*7}" y="${15-k*5}" width="5" height="${5+k*5}" rx="1" fill="currentColor"${k<n?'':' opacity=".22"'}/>`).join('')}</svg>`;
+const pvt=c=>{const v=PV[c.n],n=pl(v);return `<span class="pv p${n}" title="Maximale pv-waarde, droog, in MPa·m/s">${bars(n)}<span>pv <b>${v?nl(v):'?'}</b></span><i>${PL[n]}</i></span>`};
+const PVU=['','Tot 0,25. Snel aan de grens: reken druk en snelheid zeker na.','Tot 0,5. Goed voor gewone toepassingen, opletten bij hogere snelheid.','Tot 1. Verdraagt meer druk of snelheid.','Boven 1. De pv-waarde is zelden het probleem.'];
 const MV={r:'roterend',s:'scharnierend',l:'lineair'},EQ={F:'voeding',W:'onder water',C:'chemicaliën',V:'vuil',E:'geleidend',B:'barstock'};
 // situatie > materiaal
 const W=[['Kosteneffectief, algemeen gebruik','G'],['Zeer zachte assen','J'],['Hoogste slijtvastheid','W300'],['Slijtvast met klein budget','R'],['Hoge nauwkeurigheid','P'],['Lage belasting en temperatuur','P'],['Incidentele beweging, goedkoop','G'],['Hoge druk','G, W300'],['Langdurig boven 120 °C','K'],['Kort boven 120 °C','G, Z'],['Hoge druk bij hoge temperatuur','X, Z'],['Beste algemene chemische weerstand','X'],['Natte omgeving','H'],['Slijtvast onder water','H370'],['Elektrisch geleidend','F, H, H370'],['Wand mechanisch nabewerken','M250'],['Lineair op inox','E7'],['Lineair op aluminium','J200'],['Voeding en veel reinigen','A160'],['Scharnieren boven 100 MPa','Q2, Q3E']];
@@ -161,11 +175,13 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 let logs=[],deck=[],i=0,right=0,wrong=[],locked=false;
 const nm=c=>(c.n[0]=='T'?'igutex ':'iglidur ')+c.n;
 const pic=c=>!c.s?`<img class="ph" src="img/${c.n}.jpg" alt="Kleur van ${c.n}: ${c.k}">`:c.s=='-'?`<span class="ph sw" style="background:var(--soft)"><span>Kleur niet gevonden</span></span>`:`<span class="ph sw" style="background:${c.s}"><span>Kleurstaal: ${c.k}</span></span>`;
+for(const c of C)c.pv=PV[c.n]??'';
+const blob=id=>id&&FO[id]||'';
 const mine=c=>logs.filter(l=>l.mat==c.n);
-const info=c=>`<span class="info"><span class="hd">${pic(c)}<span><span class="nr">${c.n}</span><span class="what">${c.w}</span></span></span>
+const info=c=>`<span class="info"><span class="hd">${pic(c)}<span><span class="tp"><span class="nr">${c.n}</span>${pvt(c)}</span><span class="what">${c.w}</span></span></span>
 <span class="ez">${c.z}</span><span class="blk"><span class="lab">Vergelijk</span>${c.v}</span>
 <span class="fig"><span><span class="lab">Druk</span><b>${c.p} MPa</b></span><span><span class="lab">Temperatuur</span><b>${c.lo?c.lo+' tot '+c.hi:'max. '+c.hi} °C</b></span><span><span class="lab">Vocht</span><b>${c.h?nl(c.h)+' %':'?'}</b></span><span><span class="lab">Beweging</span><b>${[...c.m].map(x=>MV[x]).join(', ')||'?'}</b></span></span>
-${mine(c).length?`<span class="logs"><span class="lab">Uit je logboek</span>${mine(c).slice(0,3).map(l=>`<span>${esc(l.app)}${RS[l.res]?' ('+RS[l.res].toLowerCase()+')':''}</span>`).join('')}</span>`:''}</span>`;
+${mine(c).length?`<span class="logs"><span class="lab">Uit je logboek</span>${mine(c).slice(0,3).map(l=>`<span${blob(l.photo)?' class="lt"':''}>${blob(l.photo)?`<img src="${blob(l.photo)}" alt="Foto bij ${esc(l.app)}">`:''}<span>${esc(l.app)}${RS[l.res]?' ('+RS[l.res].toLowerCase()+')':''}</span></span>`).join('')}</span>`:''}</span>`;
 const inG=(c,g)=>g=='x'||(g=='t'?!st.know[c.n]:c.g==(g=='x2'?'x':g)),pool=()=>C.filter(c=>inG(c,st.grp));
 const start=d=>{deck=d||shuf(pool());i=0;right=0;wrong=[];draw()};
 const press=(p,f)=>{for(const b of p.querySelectorAll('button'))b.setAttribute('aria-pressed',f(b))};
@@ -225,51 +241,66 @@ $('res').onclick=e=>{const b=e.target.closest('[data-o]');if(b){const n=b.datase
 // overzicht
 $('when').innerHTML=W.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 $('duo').innerHTML=D.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
-let so=['',1];const COL=[['n','Materiaal'],['p','MPa'],['hi','Max. °C'],['h','Vocht %'],['m','Beweging'],['q','Geschikt voor']];
+$('pvl').innerHTML=[1,2,3,4].map(n=>`<div class="p${n}">${bars(n)}<span><b>${PL[n][0].toUpperCase()+PL[n].slice(1)}</b>${PVU[n]}</span></div>`).join('');
+let so=['',1];const COL=[['n','Materiaal'],['p','MPa'],['hi','Max. °C'],['h','Vocht %'],['pv','pv'],['m','Beweging'],['q','Geschikt voor']];
 $('th').innerHTML=COL.map(([k,v])=>`<th><button data-s="${k}">${v}</button></th>`).join('');
 const table=()=>{const[k,d]=so;let r=[...C];if(k)r.sort((a,b)=>{const x=a[k],y=b[k];if(x===''||x==null)return 1;if(y===''||y==null)return -1;return d*(k=='n'?x.localeCompare(y,'nl',{numeric:true}):k=='m'||k=='q'?y.length-x.length:x-y)});
  for(const b of $('th').querySelectorAll('button')){b.setAttribute('aria-pressed',b.dataset.s==k);b.parentNode.setAttribute('aria-sort',b.dataset.s!=k?'none':d>0?'ascending':'descending')}
- $('tb').innerHTML=r.map(c=>`<tr><td><span class="dot" style="background:${DOT[c.n]||(c.s=='-'?'transparent':c.s)}"></span><b>${c.n}</b></td><td>${c.p}</td><td>${c.hi}</td><td>${c.h?nl(c.h):'?'}</td><td>${[...c.m].map(x=>MV[x]).join(', ')||'?'}</td><td>${[...c.q].map(x=>EQ[x]).join(', ')}</td></tr>`).join('')};
-$('th').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.s;so=so[0]==k?[k,-so[1]]:[k,k=='p'||k=='hi'?-1:1];table()}};
-// logboek
+ $('tb').innerHTML=r.map(c=>`<tr><td><span class="dot" style="background:${DOT[c.n]||(c.s=='-'?'transparent':c.s)}"></span><b>${c.n}</b></td><td>${c.p}</td><td>${c.hi}</td><td>${c.h?nl(c.h):'?'}</td><td>${PV[c.n]?nl(PV[c.n]):'?'}</td><td>${[...c.m].map(x=>MV[x]).join(', ')||'?'}</td><td>${[...c.q].map(x=>EQ[x]).join(', ')}</td></tr>`).join('')};
+$('th').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.s;so=so[0]==k?[k,-so[1]]:[k,k=='p'||k=='hi'||k=='pv'?-1:1];table()}};
 // logboek in deze browser, met back-upbestand
 const LK='iglidur-logboek';let meld=()=>{};
 const lees=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){return{}}},schrijf=o=>{localStorage.setItem(LK,JSON.stringify(o));meld()};
 const lokaal=()=>({doc:p=>{const id=p.split('/')[1];return{set:async v=>schrijf({...lees(),[id]:v}),delete:async()=>{const o=lees();delete o[id];schrijf(o)}}},
  collection:()=>({onSnapshot:f=>{meld=()=>f({docs:Object.entries(lees()).map(([id,v])=>({id,data:()=>v}))});meld();addEventListener('storage',e=>{if(e.key==LK)meld()})}})});
-let db=null,dbs='wait',edit=null,res='',busy=false;
+// foto's in IndexedDB van deze browser, ingeladen bij het openen
+const FO={},foto=(m,f)=>new Promise((y,n)=>{const q=indexedDB.open('iglidur-fotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=()=>n(q.error);q.onsuccess=()=>{const d=q.result,t=d.transaction('f',m),v=f(t.objectStore('f'));t.oncomplete=()=>{d.close();y(v&&v.result)};t.onerror=t.onabort=()=>{d.close();n(t.error)}}});
+const zetFoto=async(id,u)=>{await foto('readwrite',f=>{f.put(u,id)});FO[id]=u};
+const fotos={upload:async b=>{const u=await new Promise((y,n)=>{const l=new FileReader;l.onload=()=>y(l.result);l.onerror=()=>n(l.error);l.readAsDataURL(b)}),id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await zetFoto(id,u);return{id}},delete:async id=>{await foto('readwrite',f=>{f.delete(id)});delete FO[id]}};
+const laadFotos=async()=>{const k=await foto('readonly',f=>f.getAllKeys()),v=await foto('readonly',f=>f.getAll());k.forEach((x,i)=>FO[x]=v[i])};
+let ast=null,ph={id:'',file:null,url:''},big='',db=null,dbs='wait',edit=null,res='',busy=false;
 const LF=['mat','date','app','env','why'],today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 $('l_mat').innerHTML='<option value="">Kies een materiaal</option>'+[...C].sort((a,b)=>a.n.localeCompare(b.n,'nl',{numeric:true})).map(c=>`<option>${c.n}</option>`).join('');
 $('l_res').innerHTML=Object.entries(RS).map(([k,v])=>`<button type="button" data-r="${k}">${v}</button>`).join('');
 const say=t=>$('say').textContent=t,setR=r=>{res=r;press($('l_res'),b=>b.dataset.r==r)};
-const fill=o=>{for(const k of LF)$('l_'+k).value=o[k]||'';if(!$('l_date').value)$('l_date').value=today();setR(o.res||'')};
-const read=()=>({...Object.fromEntries(LF.map(k=>[k,$('l_'+k).value.trim()])),res});
+const showPh=()=>{const u=ph.url||(ph.id?blob(ph.id):'');$('l_prev').hidden=!u;if(u)$('l_prev').src=u;else $('l_prev').removeAttribute('src');$('l_del').hidden=!u;$('l_pick').textContent=u?'Andere foto':'Foto kiezen';$('l_ph').hidden=!ast};
+const setPh=(id,file)=>{if(ph.url)URL.revokeObjectURL(ph.url);ph={id:id||'',file:file||null,url:file?URL.createObjectURL(file):''};showPh()};
+// verkleinen tot 1600 px, zodat gsm-foto's vlot laden
+const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return new Promise((y,n)=>c.toBlob(z=>z?y(z):n(),'image/jpeg',.85))};
+const fill=o=>{setPh(o.photo);for(const k of LF)$('l_'+k).value=o[k]||'';if(!$('l_date').value)$('l_date').value=today();setR(o.res||'')};
+const read=()=>({...Object.fromEntries(LF.map(k=>[k,$('l_'+k).value.trim()])),res,photo:ph.id});
 const keep=()=>{st.draft={...read(),edit};save()};
 if(st.draft){edit=st.draft.edit||null;fill(st.draft)}else fill({});
-const head=()=>{$('lt').textContent=edit?'Toepassing aanpassen':'Toepassing toevoegen';$('lcancel').hidden=!edit;$('lsave').disabled=busy||!db};
+const head=()=>{$('lt').textContent=edit?'Toepassing aanpassen':'Toepassing toevoegen';$('lcancel').hidden=!edit;$('lsave').disabled=busy||!db;$('l_pick').disabled=$('l_del').disabled=busy};
 const clearF=()=>{edit=null;st.draft=null;save();fill({});head()};
 $('lf').oninput=keep;$('l_res').onclick=e=>{const b=e.target.closest('button');if(b){setR(res==b.dataset.r?'':b.dataset.r);keep()}};
+$('l_pick').onclick=()=>$('l_file').click();$('l_del').onclick=()=>{setPh('');keep()};
+$('l_file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;busy=true;head();say('Foto voorbereiden...');try{setPh('',await shrink(f));say('')}catch(x){say('Deze foto kan de browser niet lezen. Probeer een jpg of png.')}busy=false;head();keep()};
 $('lcancel').onclick=()=>{clearF();say('')};
 $('lf').onsubmit=async e=>{e.preventDefault();if(busy||!db)return;const v=read();busy=true;head();say('Bewaren...');
- try{const id=edit||Date.now().toString(36)+Math.random().toString(36).slice(2,7),old=edit&&logs.find(l=>l.id==edit);
-  await db.doc('logs/'+id).set({...v,at:old?old.at||Date.now():Date.now()});clearF();say('Bewaard. Je ziet dit voortaan ook op het kaartje van '+v.mat+'.')}
+ try{if(ph.file){say('Foto bewaren...');try{const a=await ast.upload(ph.file);setPh(a.id);keep()}catch(x){say('De foto bewaren lukte niet'+(x&&x.message?': '+x.message:'')+'. Probeer opnieuw of haal de foto weg.');busy=false;head();return}}v.photo=ph.id;
+  const id=edit||Date.now().toString(36)+Math.random().toString(36).slice(2,7),old=edit&&logs.find(l=>l.id==edit);
+  await db.doc('logs/'+id).set({...v,at:old?old.at||Date.now():Date.now()});if(old&&old.photo&&old.photo!=v.photo&&ast)ast.delete(old.photo).catch(()=>{});clearF();say('Bewaard. Je ziet dit voortaan ook op het kaartje van '+v.mat+'.')}
  catch(x){say('Bewaren lukte niet. Je tekst staat er nog, probeer het opnieuw.')}busy=false;head()};
 let sureD='';
 const showLogs=()=>{head();const s=$('lq').value.toLowerCase();$('lc').textContent=logs.length?`Logboek (${logs.length})`:'Logboek';$('lh').hidden=logs.length<2&&!s;$('lcopy').hidden=$('lsv').hidden=!logs.length;
  const r=logs.filter(l=>[l.mat,l.app,l.env,l.why,RS[l.res]].join(' ').toLowerCase().includes(s));
- $('ll').innerHTML=r.map(l=>`<div class="it">${by[l.mat]?pic(by[l.mat]):'<span></span>'}<span><b>${esc(l.mat)}: ${esc(l.app)}</b>${l.env?`<span class="blk">${esc(l.env)}</span>`:''}${l.why?`<span class="blk">Waarom: ${esc(l.why)}</span>`:''}<span class="hint">${[RS[l.res],/^\d{4}-\d\d-\d\d$/.test(l.date||'')?l.date.split('-').reverse().join('/'):''].filter(Boolean).join(', ')}</span></span><span class="row"><button data-e="${esc(l.id)}">Aanpassen</button><button data-d="${esc(l.id)}">${sureD==l.id?'Zeker? Tik nog eens':'Verwijderen'}</button></span></div>`).join('')||`<p class="hint">${dbs=='wait'?'Logboek laden...':dbs=='none'?'Het logboek werkt enkel als je deze pagina aangemeld in Claude opent.':dbs=='err'?'Het logboek laadt niet. Open de pagina opnieuw.':s?'Niets gevonden.':'Nog leeg. Voeg hierboven je eerste toepassing toe.'}</p>`};
+ $('ll').innerHTML=r.map(l=>`<div class="it">${by[l.mat]?pic(by[l.mat]):'<span></span>'}<span><b>${esc(l.mat)}: ${esc(l.app)}</b>${l.env?`<span class="blk">${esc(l.env)}</span>`:''}${l.why?`<span class="blk">Waarom: ${esc(l.why)}</span>`:''}${blob(l.photo)?`<button type="button" class="lp" data-z="${esc(l.id)}" aria-expanded="${big==l.id}" aria-label="Foto ${big==l.id?'verkleinen':'vergroten'}"><img src="${blob(l.photo)}" alt="Foto bij ${esc(l.app)}" loading="lazy"></button>`:''}<span class="hint">${[RS[l.res],/^\d{4}-\d\d-\d\d$/.test(l.date||'')?l.date.split('-').reverse().join('/'):''].filter(Boolean).join(', ')}</span></span><span class="row"><button data-e="${esc(l.id)}">Aanpassen</button><button data-d="${esc(l.id)}">${sureD==l.id?'Zeker? Tik nog eens':'Verwijderen'}</button></span></div>`).join('')||`<p class="hint">${dbs=='wait'?'Logboek laden...':dbs=='none'?'Het logboek werkt enkel als je deze pagina aangemeld in Claude opent.':dbs=='err'?'Het logboek laadt niet. Open de pagina opnieuw.':s?'Niets gevonden.':'Nog leeg. Voeg hierboven je eerste toepassing toe.'}</p>`};
 $('lq').oninput=showLogs;
-$('ll').onclick=async e=>{const a=e.target.closest('[data-e]'),d=e.target.closest('[data-d]');
+$('ll').onclick=async e=>{const z=e.target.closest('[data-z]');if(z){big=big==z.dataset.z?'':z.dataset.z;showLogs();return}const a=e.target.closest('[data-e]'),d=e.target.closest('[data-d]');
  if(a){const l=logs.find(x=>x.id==a.dataset.e);if(l){edit=l.id;fill(l);keep();head();say('');$('log').scrollIntoView();$('l_app').focus({preventScroll:true})}}
- if(d){const id=d.dataset.d;if(sureD!=id){sureD=id;return showLogs()}sureD='';try{await db.doc('logs/'+id).delete();if(edit==id)clearF();say('')}catch(x){say('Verwijderen lukte niet. Probeer het opnieuw.');showLogs()}}};
+ if(d){const id=d.dataset.d;if(sureD!=id){sureD=id;return showLogs()}sureD='';const gone=logs.find(x=>x.id==id);try{await db.doc('logs/'+id).delete();if(gone&&gone.photo&&ast)ast.delete(gone.photo).catch(()=>{});if(edit==id)clearF();say('')}catch(x){say('Verwijderen lukte niet. Probeer het opnieuw.');showLogs()}}};
 $('lcopy').onclick=async()=>{const t=[['Datum','Materiaal','Toepassing','Omstandigheden','Waarom','Resultaat'],...logs.map(l=>[l.date,l.mat,l.app,l.env,l.why,RS[l.res]])].map(r=>r.map(x=>String(x??'').replace(/\s+/g,' ')).join('\t')).join('\n');
  try{await navigator.clipboard.writeText(t);$('lcopy').textContent='Gekopieerd, plak in Excel'}catch(e){$('lcopy').textContent='Kopiëren lukte niet'}setTimeout(()=>$('lcopy').textContent='Alles kopiëren',2500)};
-$('lsv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(lees(),null,1)],{type:'application/json'}));a.download='iglidur-logboek.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('lsv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(Object.entries(lees()).map(([k,v])=>[k,blob(v.photo)?{...v,img:FO[v.photo]}:v])),null,1)],{type:'application/json'}));a.download='iglidur-logboek.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('lrs').onclick=()=>$('lfile').click();
 $('lfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const o=JSON.parse(await f.text()),ok=Object.entries(o).filter(([k,v])=>/^\w+$/.test(k)&&v&&typeof v=='object'&&by[v.mat]&&typeof v.app=='string');if(!ok.length)throw 0;schrijf({...lees(),...Object.fromEntries(ok)});$('lmsg').textContent=ok.length+(ok.length==1?' toepassing':' toepassingen')+' teruggezet.'}
+ try{const o=JSON.parse(await f.text()),ok=Object.entries(o).filter(([k,v])=>/^\w+$/.test(k)&&v&&typeof v=='object'&&by[v.mat]&&typeof v.app=='string');if(!ok.length)throw 0;
+  for(const[,v]of ok){const u=v.img;delete v.img;if(typeof v.photo!='string'||!/^\w+$/.test(v.photo))v.photo='';else if(typeof u=='string'&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(u))await zetFoto(v.photo,u)}
+  schrijf({...lees(),...Object.fromEntries(ok)});$('lmsg').textContent=ok.length+(ok.length==1?' toepassing':' toepassingen')+' teruggezet.'}
  catch(x){$('lmsg').textContent='Dit bestand is geen back-up van het logboek.'}};
-(async()=>{let x=lokaal();
+(async()=>{try{await laadFotos();ast=fotos}catch(e){}showPh();
+ let x=lokaal();
  if(!x){dbs='none';if(st.mode=='log')showLogs();return}
  db=x;head();const tm=setTimeout(()=>{if(dbs=='wait'){dbs='err';if(st.mode=='log')showLogs()}},10000);
  db.collection('logs').onSnapshot(sn=>{if(sn.metadata?.fromCache&&!sn.docs.length)return;clearTimeout(tm);dbs='ok';
