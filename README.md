@@ -6,7 +6,7 @@ Oefenkaarten voor igus-artikelnummers en -materialen.
 | --- | --- | --- |
 | `drylin-liners/` | Drylin liners & adapters | 44 |
 | `drylin-rails-wagens/` | Drylin rails & wagens | 71 |
-| `iglidur-materialen/` | Iglidur materialen, met keuzehulp en logboek | 43 |
+| `iglidur-materialen/` | Iglidur materialen, met keuzehulp en logboek | 40 |
 
 `index.html` is de landingspagina. Alles is gewone HTML, er hoeft niets gebouwd te worden.
 
