@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Drylin Rails &amp; Wagens</title>
-<meta name="description" content="Oefenprogramma met 71 flashcards voor drylin rails, blokken, wagens, telescooprails en assen. Kleurcode per reeks: W, N, T, R en Q. Elk nummer heeft xx op de plaats van de maat, met uitleg per deel, foto uit de catalogus, maten en wat erbij past. Ook meerkeuze, typen en nummers ontleden. Lichtgrijze pagina met witte kaarten en igus-logo.">
+<meta name="description" content="Oefenprogramma met 71 flashcards voor drylin rails, blokken, wagens, telescooprails en assen. Kleurcode per reeks: W, N, T, R en Q. Elk nummer heeft xx op de plaats van de maat, met uitleg per deel, foto uit de catalogus, maten en wat erbij past. Ook meerkeuze en typen. Lichtgrijze pagina met witte kaarten en igus-logo.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -70,7 +70,6 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end
 #logic,#rec{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}#logic div{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}dt{font-weight:700}dd{margin:0}
 
 .fold{margin:32px 0 0}.fold summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary h2{margin:0}.fold summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0 0;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.fold[open] summary::after{transform:rotate(225deg);margin-top:5px}.fold summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.fold[open] summary{margin-bottom:12px}
-#q{width:100%;border:1px solid var(--line);background:var(--card);margin-bottom:12px}
 #list{display:grid;gap:8px}.it{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;align-items:center;border:1px solid var(--line);border-left:6px solid var(--f);background:var(--card);border-radius:12px;padding:12px;width:100%;text-align:left;font-weight:400}.it>.ph{width:92px;padding:3px}.it b{font-size:18px;overflow-wrap:anywhere}.it>.info{grid-column:1/-1}
 @media(max-width:480px){#opts{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -80,7 +79,7 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end
 <section id="done" class="panel" hidden><div class="ask" id="end"></div></section>
 <section id="all" hidden>
 <details class="fold"><summary><h2>Verklaring artikelnaam</h2></summary><dl id="logic"></dl></details>
-<h2>Overzicht artikels</h2><input id="q" type="search" aria-label="Zoeken of nummer ontleden" placeholder="Zoek, of plak een nummer zoals WW-10-40-15"><div id="list"></div>
+<h2>Overzicht artikels</h2><div id="list"></div>
 <p><button id="reset">Voortgang wissen</button></p></section>
 </main>
 <script>{
@@ -160,7 +159,7 @@ Q|blok|0|Q:vierkant;J:liner in iglidur J;R:gesloten;M:metrisch;P:volledig kunsts
  return{id,g,t,own:own=='1',P,w,f,m,fit,tip,n:P.map(x=>x.c).join(''),ex:P.map(x=>x.e).join('')}});
 const FAM={W:['drylin W','Profielrails, enkel of dubbel, met blokken of wagens'],N:['drylin N','Lage inbouwhoogte, ook telescooprails'],T:['drylin T','T-rails met wagens met instelbare speling'],R:['drylin R','Ronde assen, met blokken voor RJUM- en OJUM-lagers'],Q:['drylin Q','Vierkante as: neemt ook koppel op']};
 const KIND={'':'Alles',rail:'Rails',blok:'Blokken en lagers',wagen:'Wagens',telescoop:'Telescooprails',as:'Assen'};
-const L=[['1 getal','WSQ-10: de asmaat. Dus een enkele rail.'],['2 getallen','WSQ-10-40: asmaat en railbreedte. Dus een dubbele rail.'],['3 getallen','WW-10-40-15: ook de wagenlengte, 15 is 150 mm.'],['Lengte','Komt bij rails en assen helemaal achteraan, in mm: AWMP-12-500.'],['-01-xx','Bij blokken, T en N staat eerst het type, dan pas de maat: TW-01-20.'],['Q','Vierkant'],['U','Bij assen: ondersteund. Bij W-blokken: rond (UM)'],['T','Tandem, 2 lagers achter elkaar'],['E','Instelbare speling'],['S','Smal, bij W-blokken'],['-ES / -FG','Inox / precisiegietwerk'],['-AL','Aluminium in plaats van zamak'],['-LL','Zwevend. LLY en LLZ geven de richting'],['-HKA','Handklem'],['-CA','Zilverkleurig geanodiseerd, voordeliger'],['-AR','Zwart, tegen weerspiegeling (drylin N)'],['TK / NK','Compleet systeem: rail met wagens']];
+const L=[['1 getal','WSQ-10: de asmaat. Dus een enkele rail.'],['2 getallen','WSQ-10-40: asmaat en railbreedte. Dus een dubbele rail.'],['3 getallen','WW-10-40-15: ook de wagenlengte, 15 is 150 mm.'],['Lengte','Komt bij rails en assen helemaal achteraan, in mm: AWMP-12-500.'],['-01-xx','Bij blokken, T en N staat eerst het type, dan pas de maat: TW-01-20.'],['Q','Vierkant'],['U','Bij assen: ondersteund. Bij W-blokken: rond (UM)'],['T','Tandem, 2 lagers achter elkaar'],['E','Instelbare speling'],['S','Smal, bij W-blokken'],['-ES / -FG','Inox / precisiegietwerk'],['-AL','Aluminium in plaats van zamak'],['-LL','Zwevend. LLY en LLZ geven de richting'],['-HKA','Handklem'],['-CA','Helder geanodiseerd, voordeliger'],['-AR','Zwart, tegen weerspiegeling (drylin N)'],['TK / NK','Compleet systeem: rail met wagens']];
 const M={cards:'Kaartjes',mc:'Meerkeuze',type:'Typen',all:'Overzicht'};
 const $=i=>document.getElementById(i),KEY='drylin1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let st={mode:'cards',grp:'x',kind:'',know:{},photo:false};
@@ -216,12 +215,7 @@ const answer=y=>{locked=true;const c=deck[i];mark(y);tabs();save();score();
 const finish=()=>{const none=!deck.length;$('done').className='panel';
  $('end').innerHTML=none?`<span class="what">Geen kaarten in deze selectie.</span><button class="pri" id="again">Toon alle kaarten</button>`:`<span class="nr">${right} / ${deck.length}</span><span class="what">${wrong.length?'Nog te oefenen: '+wrong.map(c=>c.n).join(', '):'Alles juist in deze ronde.'}</span><div class="row">${wrong.length?'<button class="pri" id="redo">Oefen de foute</button>':''}<button id="again">Nieuwe ronde</button></div>`;
  $('again').onclick=()=>{if(!pool().length){st.grp='x';st.kind=''}start()};if($('redo'))$('redo').onclick=()=>start(shuf(wrong))};
-// ingevuld nummer herkennen
-const fit=(c,s)=>{const r=new RegExp('^'+c.P.map(x=>x.v?`(${x.c=='xxx'?'\\d{3,4}|XXX':'\\d{2,3}|XX'})`:x.d&&/^voorspanning|^veer/.test(x.d)?'(P\\d{2,3})':x.c=='21'&&c.n.startsWith('NWV')?'(2[12])':x.c.replace(/\W/g,'\\$&')).join('')+'(-.*)?$'),m=s.match(r);if(!m)return null;let k=1;const v=c.P.map(x=>x.v||x.d&&/^voorspanning|^veer/.test(x.d)||x.c=='21'&&c.n.startsWith('NWV')?m[k++]:x.e);v.rest=(m[k]||'').replace(/^-/,'');return v};
-const list=()=>{const s=$('q').value.trim(),U=s.toUpperCase().replace(/\s+/g,'');
- let hit=/\d/.test(U)?C.map(c=>[c,fit(c,U)]).filter(x=>x[1]).sort((a,b)=>a[1].rest.length-b[1].rest.length||b[0].n.length-a[0].n.length):[];
- if(hit.length){const[c,v]=hit[0];$('list').innerHTML=`<div class="it f${c.g}">${info(c,v)}</div>`;return}
- const q=s.toLowerCase(),r=pool().filter(c=>(c.n+' '+c.w+' '+FAM[c.g][0]).toLowerCase().includes(q));
+const list=()=>{const r=pool();
  $('list').innerHTML=r.map(c=>`<button class="it f${c.g}" data-i="${c.id}" aria-expanded="${open==c.id}">${open==c.id?info(c):`${pic(c)}<span><b>${code(c)}</b><span class="blk">${c.w}</span><span class="hint">Maten: ${c.m}</span></span>`}</button>`).join('')||'<p class="hint">Niets gevonden in deze selectie.</p>'};
 $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const n=+b.dataset.i;open=open==n?-1:n;list();$('list').querySelector(`[data-i="${n}"]`).focus({preventScroll:true})}};
 $('logic').innerHTML=L.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
@@ -234,7 +228,7 @@ $('side').onclick=()=>{st.photo=!st.photo;save();card()};$('mix').onclick=()=>st
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||locked)return;for(const x of $('opts').children)if(x.dataset.n==good)x.className='ok';if(b.dataset.n!=good)b.className='ko';answer(b.dataset.n==good)};
 $('type').onsubmit=e=>{e.preventDefault();const a=$('ans').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!a||locked)return;$('ans').disabled=true;
  const r=new RegExp('^'+deck[i].P.filter(x=>x.d).map(x=>x.v?`(X{2,3}|\\d{2,4})${x==deck[i].P.at(-1)?'?':''}`:x.c.replace(/\W/g,'')).join('')+'$');answer(r.test(a))};
-$('q').oninput=list;let sure=false;$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Zeker? Tik nog eens om te wissen';return}sure=false;$('reset').textContent='Voortgang wissen';st.know={};draw()};
+let sure=false;$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Zeker? Tik nog eens om te wissen';return}sure=false;$('reset').textContent='Voortgang wissen';st.know={};draw()};
 addEventListener('keydown',e=>{if(st.mode!='cards'||$('cards').hidden||/SELECT|INPUT/.test(e.target.tagName))return;if(e.key=='ArrowRight')$('yes').click();else if(e.key=='ArrowLeft')$('no').click();else if(e.key==' '&&e.target==document.body){e.preventDefault();flip()}});
 start();
 }</script></body></html>
