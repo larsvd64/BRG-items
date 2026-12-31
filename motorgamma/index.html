@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>igus-motorgamma</title>
+<meta name="description" content="Oefenprogramma met 45 flashcards over het igus-motorgamma: stappenmotoren, spindelmotoren, EC, DC, dryve-sturingen, tandwielkasten en koppelingen. Achterkant met foto, kernzin, ezelsbruggetje, vergelijking, kerncijfers en cataloguspagina. Ook met meerkeuzequiz, keuzehulp op koppel, toerental en omgeving, sorteerbaar overzicht en de bedrijfsmodi S1 tot S10. Lichtgrijze pagina met witte kaarten, oranje accenten en het igus-logo.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f2,#1b1b1a);--soft:light-dark(#e4e3e1,#343331);--card:light-dark(#fff,#262524);--ink:light-dark(#2b2a29,#f2f0ee);--mut:light-dark(#63605d,#b5b1ac);--line:light-dark(#dcd9d6,#484643);--acc:#f07d00;--tint:light-dark(#fde9d3,#4a2f12);--good:light-dark(#12733f,#6fdc9f);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.05;margin:0;font-weight:700}h2{font-size:24px;line-height:1.15;margin:32px 0 12px}
+button,input,select,textarea{font:500 16px/1.25 Roboto,system-ui,sans-serif;min-height:44px;border-radius:8px;border:0;padding:8px 16px;color:inherit}
+button{cursor:pointer;background:var(--soft);color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px}button.pri{background:var(--acc);color:#1f1000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{background:#fff;border-bottom:1px solid var(--line)}.top div{max-width:860px;margin:auto;padding:12px 16px}.top img{display:block;width:210px;height:auto}</style>
+<style>.top div{display:flex;align-items:center;justify-content:space-between;gap:16px}.top a{flex:none;color:#2b2a29;font-weight:500;text-decoration:none;padding:10px 14px;border-radius:8px;background:#e4e3e1}.top a:focus-visible{outline:3px solid #f07d00;outline-offset:2px}@media(max-width:420px){.top img{width:170px}}</style>
+<div class="top"><div><img src="img/logo.png" alt="igus.be motion plastics" width="1068" height="178"><a href="../">Alle sets</a></div></div><main>
+<style>
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:18px}
+.bar{height:8px;border-radius:4px;background:var(--soft);margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#modes{align-items:flex-start}#modes .pick{flex:none;display:grid;min-width:160px;border-radius:8px;background:var(--soft)}#modes .pick.on{background:var(--tint);box-shadow:inset 0 0 0 2px var(--acc)}#modes .pick button{background:none;box-shadow:none;text-align:left}#modes .pick [data-m]{margin:0 16px;padding:8px 0;border-top:1px solid var(--line);border-radius:0}
+#modes .more{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-inline:16px}#modes .more::after{content:"";flex:none;width:8px;height:8px;border:solid var(--acc);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}#modes .more[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#modes .pk{display:flex;align-items:stretch}#modes .pk [data-m]{flex:1;margin:0;border-top:0;padding:8px 4px 8px 16px}#modes .pk .more{flex:none;width:44px;justify-content:center;padding:0}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}#groups{margin-top:12px;gap:6px}#groups button{font-size:14px;font-weight:400;min-height:38px;padding:6px 14px;border-radius:999px;background:none;border:1px solid var(--line)}#groups button:hover{border-color:var(--mut)}#groups button[aria-pressed=true]{background:var(--tint);border-color:var(--acc);box-shadow:none;font-weight:500}#groups button small{font-size:13px;color:var(--mut);margin-left:2px}
+@media(max-width:600px){#modes,#groups{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}#modes button,#groups button{flex:none}#modes button{padding:8px 11px;font-size:15px}}
+</style>
+<header><h1>igus-motorgamma</h1><span id="known"></span></header>
+<div class="row" id="modes" role="group" aria-label="Onderdeel"></div>
+<div class="row" id="groups" role="group" aria-label="Selectie"></div>
+<div class="bar"><i id="fill"></i></div><div class="meta"><span id="pos"></span><span id="score"></span></div>
+<style>
+#pick,#all{margin-top:22px}.stage{perspective:1400px}
+#card{display:grid;width:100%;padding:0;background:none;transform-style:preserve-3d;transition:transform .45s;min-height:min(430px,62vh);font-weight:400}
+#card.f{transform:rotateX(180deg)}
+.face,.panel{border:1px solid var(--line);border-top:4px solid var(--acc);background:var(--card);color:var(--ink);border-radius:14px;padding:24px}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.back{transform:rotateX(180deg);justify-content:flex-start}
+.nr{font-weight:700;font-size:clamp(44px,10vw,76px);line-height:1.05}
+.what{font-size:20px;line-height:1.35;font-weight:500;max-width:30em}.hint{color:var(--mut);font-size:15px;font-weight:400}
+.ph{background:#fff;border-radius:10px;display:block;width:180px;aspect-ratio:4/3;object-fit:contain}
+.sw{display:flex;align-items:end;justify-content:center;border:1px solid var(--line);font-size:14px;line-height:1.25;padding:8px;text-align:center}.sw span{background:#fff;color:#2b2a29;border-radius:6px;padding:3px 7px}
+.info{display:grid;gap:14px;width:100%;text-align:left}.hd{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}.hd .nr{display:block;font-size:40px;margin-bottom:4px}
+.hd{align-items:start!important}.tp{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pv{flex:none;display:grid;grid-template-columns:auto auto;align-items:end;gap:0 7px;font-size:14px;line-height:1.25;color:var(--mut);white-space:nowrap;text-align:right}.pv svg{display:block;color:var(--pc)}.pv b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}.pv i{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--pc)}
+.p0{--pc:var(--mut)}.p1{--pc:var(--bad)}.p2{--pc:light-dark(#a85500,#ffa347)}.p3,.p4{--pc:var(--good)}
+.pvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px}.pvl>div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px}.pvl svg{color:var(--pc);width:34px;height:auto}.pvl b{display:block;font-size:18px}
+.nr.lg{font-size:clamp(32px,7vw,54px)}.nr.xl{font-size:clamp(28px,5.6vw,44px);overflow-wrap:break-word}.hd .nr.lg{font-size:32px}.hd .nr.xl{font-size:26px}
+.ar{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 24px;border-top:1px solid var(--line);padding-top:12px}.ar>.lab{grid-column:1/-1}.ar>span:not(.lab){display:grid;font-size:15px;line-height:1.35}.ar span span{color:var(--mut);font-size:14px}.ar b{font-weight:500;overflow-wrap:anywhere}
+.kr{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 12px;border-top:1px solid var(--line);padding-top:12px}.kr>.lab{grid-column:1/-1}.kr>span:not(.lab){display:grid;gap:4px;font-size:14px;color:var(--mut)}.kr b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}.kr i{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.kr i::before{content:"";display:block;height:100%;width:var(--w);background:var(--acc)}
+.info p{margin:0}.lab{display:block;color:var(--mut);font-size:14px}.ez{display:block;background:var(--tint);border-radius:10px;padding:12px 14px;font-size:18px;line-height:1.4}.blk{display:block}
+.fig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 12px;border-top:1px solid var(--line);padding-top:12px}.fig b{display:block;font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ctl button{min-height:52px}.sub{margin-top:8px;justify-content:space-between}
+@media(max-width:560px){.face,.panel{padding:18px}.hd{grid-template-columns:112px 1fr;gap:14px}.hd .ph{width:112px}.hd .nr{font-size:32px}.hd .what{font-size:18px}.fig{grid-template-columns:1fr 1fr}.hd .nr.lg{font-size:26px}.hd .nr.xl{font-size:22px}}
+</style>
+<section id="cards"><div class="stage"><button id="card" aria-live="polite"><span class="face" id="front"></span><span class="face back" id="back"></span></button></div>
+<div class="ctl"><button id="no">Nog oefenen</button><button id="yes" class="pri">Ken ik</button></div>
+<div class="row sub"><button id="prev">Vorige</button><button id="side" aria-pressed="false">Begin met de eigenschap</button><button id="mix">Schudden</button></div></section>
+<style>
+.ask{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:18px;overflow-wrap:anywhere}
+.panel .nr{font-size:clamp(38px,8vw,56px)}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#opts button{background:none;border:2px solid var(--line);min-height:60px;text-align:left}
+#opts .ok{border-color:var(--good);color:var(--good)}#opts .ko{border-color:var(--bad);color:var(--bad)}
+#fb{margin-top:18px;display:grid;gap:14px}.g{color:var(--good)}.b{color:var(--bad)}#fb>b{font-size:18px}.panel .hd .nr{font-size:32px}.panel .hd .nr.lg,.panel .hd .nr.xl{font-size:24px}.panel .ask .nr.lg,.panel .ask .nr.xl{font-size:clamp(28px,6vw,40px)}.ask .ph{width:min(260px,80%)}
+@media(max-width:480px){#opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="quiz" class="panel" hidden><div class="ask" id="ask"></div><div id="opts"></div><div id="fb" aria-live="polite" hidden></div></section>
+<section id="done" class="panel" hidden><div class="ask" id="end"></div></section>
+<style>
+fieldset{border:0;padding:0;margin:0 0 16px}legend,label>span{font-weight:500;padding:0;margin-bottom:6px;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 20px}
+select,textarea,input[type=text],input[type=date],input[type=search],input[type=number]{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font-weight:400}
+textarea{min-height:76px;resize:vertical;line-height:1.4}
+.items{display:grid;gap:8px;margin-top:12px}.it{display:grid;grid-template-columns:84px 1fr;gap:4px 14px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;width:100%;text-align:left;font-weight:400}.it .ph{width:84px;font-size:0}.it .ph span{display:none}.it .info .ph{width:100%;font-size:14px}.it .info .ph span{display:inline}.it b{font-size:18px}.it .blk{overflow-wrap:anywhere}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0 28px}dl div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-top:1px solid var(--line)}dt{margin:0}dd{margin:0;font-weight:700;text-align:right}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.duo div{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px}.duo b{display:block;font-size:18px;margin-bottom:4px}.duo p{margin:0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 12px;text-align:left;border-top:1px solid var(--line);white-space:nowrap}thead th{border-top:0;padding:2px}thead .ht{padding:8px 12px;font-weight:500}th button{background:none;padding:6px 10px;font-size:15px;white-space:nowrap}th button[aria-pressed=true]{background:var(--tint);box-shadow:none}td .dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);vertical-align:-4px;margin-right:8px}.sm td{white-space:normal;vertical-align:top}.sm td:first-child{white-space:nowrap}#tb td:last-child{white-space:normal;min-width:120px}
+h2:first-child{margin-top:8px}.it .row{grid-column:1/-1;margin-top:6px}
+@media(max-width:420px){.it{grid-template-columns:64px 1fr}.it .ph{width:64px}.it .info .ph{width:100%}}
+</style>
+<section id="pick" hidden>
+<h2>Wat vraagt de toepassing?</h2>
+<form id="flt"><fieldset><legend>Type motor</legend><div class="row" data-one="mv"><button type="button" data-v="s">Stappenmotor</button><button type="button" data-v="l">Spindel of actuator</button><button type="button" data-v="e">EC/BLDC</button><button type="button" data-v="d">DC</button></div></fieldset>
+<fieldset><legend>Eisen</legend><div class="row" data-many="1"><button type="button" data-v="E">Encoder</button><button type="button" data-v="R">Rem</button><button type="button" data-v="S">Spatwater (IP65)</button><button type="button" data-v="W">Onder water</button><button type="button" data-v="U">Vacuüm</button><button type="button" data-v="C">Draait continu</button></div></fieldset>
+<div class="two"><fieldset><label><span>Koppel (Nm)</span><input type="text" id="ft" inputmode="decimal" placeholder="bv. 0,8"></label></fieldset><fieldset><label><span>Toerental (rpm)</span><input type="text" id="fn" inputmode="numeric" placeholder="bv. 500"></label></fieldset><fieldset id="ffx"><label><span>Axiale kracht (N)</span><input type="text" id="ff" inputmode="numeric" placeholder="bv. 80"></label></fieldset></div>
+<button type="button" id="clr">Filters wissen</button></form>
+<h2 id="cnt"></h2><p class="hint" id="cnth"></p><div class="items" id="res"></div></section>
+<section id="all" hidden>
+<h2>Snel kiezen</h2><dl id="when"></dl>
+<h2>Twijfelgevallen</h2><div class="duo" id="duo"></div>
+<h2>Welke sturing bij welke motor?</h2><div class="scroll"><table><thead><tr><th class="ht">Motor</th><th class="ht">Vraagt</th><th class="ht">Sturing</th></tr></thead><tbody id="st"></tbody></table></div><p class="hint">Stroomcijfers van D1, D2, D3, D7, D8 en D9 komen van de igus-website, D5 en D6 uit de catalogus.</p>
+<h2>Bedrijfsmodus S1 tot S10</h2><p class="hint">Hoe lang en in welk ritme een motor mag draaien, volgens de norm IEC 60034-1. In de praktijk vraag je vooral naar S1, S2 en S3.</p><div class="scroll"><table class="sm"><thead><tr><th class="ht">Modus</th><th class="ht">Wat het betekent</th><th class="ht">Voorbeeld</th></tr></thead><tbody id="sm"></tbody></table></div>
+<div class="duo" style="margin-top:10px"><div><b>DC-motoren: S2</b><p>Alle igus-datasheets voor DC noemen S2, zonder aantal minuten. Draait de klant langer of in een vast ritme, vraag het dan na.</p></div><div><b>Stappenmotor en EC: niet opgegeven</b><p>De catalogus en de igus-datasheets noemen geen modus. Voor EC schrijft igus wel tot 30.000 draaiuren. Beloof geen S1 zonder navraag.</p></div></div>
+<h2>Alles naast elkaar</h2><p class="hint">Tik op een kolomtitel om te sorteren. Koppel is houdkoppel bij stappen- en spindelmotoren, nominaal koppel bij EC en DC.</p><div class="scroll"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+<p><button id="reset">Voortgang wissen</button></p></section>
+</main>
+<script>{
+// Bronnen: drylin-catalogus 09/2023 p. 626-669 (pg = gedrukt paginanummer), datasheet MOT-XX-S 01/2017, igus-productpagina's voor de dryve-cijfers.
+// id: naam op het kaartje, g: groep, f: foto, w: kern, z: ezelsbrug, v: vergelijking, c: vier kerncijfers, m: wat past erbij, pg: bron, kr: koppelkromme
+const C=[
+{n:'NEMA',g:'b',f:'rij',w:'Maat van de vierkante flens, niet van de kracht',z:'Het getal is ongeveer tienden van een inch: NEMA17 is zo\'n 1,7 inch, dus 42 à 43 mm',v:'Zelfde NEMA zegt niets over koppel: NEMA23 bestaat van 0,7 tot 2,0 Nm.',c:[['NEMA11','28 mm'],['NEMA17','42 mm'],['NEMA23 / 24','56 / 60 mm'],['NEMA34','86 mm']],pg:'Catalogus p. 630-631'},
+{n:'Houdkoppel',g:'b',f:'s24',w:'Kracht waarmee een stappenmotor stilstaand zijn positie houdt',z:'Houdkoppel is om te houden. Wie draait, levert in',v:'Bij EC en DC staat er nominaal koppel in de catalogus: dat geldt terwijl de motor draait. Vergelijk die twee dus nooit zomaar.',c:[['NEMA24 stil','3,5 Nm'],['Bij 300 rpm','ca. 2,6 Nm'],['Bij 1000 rpm','ca. 1,0 Nm'],['Bij','48 V']],pg:'Catalogus p. 633 en 638'},
+{n:'Encoder',g:'b',f:'e4',w:'Meldt aan de sturing of de beweging echt gebeurd is',z:'Encoder is de controleur: hij duwt niet, hij kijkt',v:'Een stappenmotor kan ook zonder encoder positioneren. Een encoder voeg je toe voor zekerheid, een rem om de last vast te houden.',c:[['Stappenmotor','500 PPR'],['EC-motor','1000 PPR'],['Letter','C of I'],['DC met spline','Hallsensor']],pg:'Catalogus p. 630, 634 en 648'},
+{n:'Rem',g:'b',f:'eb2',w:'Houdt de last vast als de stroom wegvalt',z:'Rem is voor Recht naar boven: verticale assen',v:'Zonder stroom houdt een stappenmotor zijn last niet betrouwbaar vast. Verticaal? Dan met rem.',c:[['NEMA17','0,4 of 0,5 Nm'],['NEMA23 en 24','1,0 Nm'],['NEMA34','2,0 Nm'],['EC-motor','0,5 tot 1,5 Nm']],pg:'Catalogus p. 630, 635-636 en 649'},
+{n:'Bedrijfsmodus',g:'b',f:'dcs',w:'Zegt hoe lang een motor mag draaien voor hij moet afkoelen',z:'S1 is non-stop, S2 is een sprintje, S3 is intervaltraining',v:'igus geeft S2 op voor de DC-motoren, zonder aantal minuten. Voor stappenmotoren en EC staat er niets: ga dus niet zomaar uit van S1.',c:[['S1','continu'],['S2','kort, dan afkoelen'],['S3','aan en uit, vast ritme'],['DC-motoren','S2']],m:'Alle modi S1 tot S10 staan bij Overzicht',pg:'igus-datasheets MOT-AE-B, MOT-DC-PROTECT en MOT-DC-KERB, norm IEC 60034-1'},
+{n:'Stranded wire or connector',g:'b',f:'aansl',w:'De aansluiting bepaalt prijs en bescherming',z:'L van Losse draadjes, M van Metrische stekker',v:'Een stekker alleen maakt de motor nog geen IP65: standaard blijft hij IP52. Voor IP65 is er ook een asafdichting.',c:[['L, stranded wire','goedkoopst, 30 cm'],['L, klasse','IP40'],['M, connector','IP52'],['M, lengte','zo\'n 20 mm meer']],pg:'Catalogus p. 630 en 633'},
+{n:'Artikelnummer',g:'b',f:'s23',w:'MOT-AN-S-060-020-056-L-A-AAAA: lees koppel en maat er zo uit',z:'Volt, koppel, flens: 60 V, 2,0 Nm, 56 mm',v:'AAAA is standaardlengte, AAAO is kort. Daarna de optie: A zonder, B rem, C encoder, D encoder en rem.',c:[['060','max. 60 V'],['020','2,0 Nm'],['056','NEMA23'],['L / M / K','stranded wire / connector / klemmenkast']],pg:'Catalogus p. 632-640, datasheet p. 2'},
+
+{n:'NEMA11',g:'s',f:'s11',w:'Kleinste stappenmotor, voor testtoestellen en fijne verstellingen',z:'11 is de pinkmaat: 28 mm klein',v:'Meer dan 0,1 Nm nodig? NEMA17 levert vier keer zoveel.',c:[['Houdkoppel','0,12 Nm'],['Stroom','1,0 A'],['As','5 mm'],['Flens','28 mm']],m:'Sturing D7, of D1/D2',pg:'Catalogus p. 633 en 638',kr:'m11',T:.12},
+{n:'NEMA17',g:'s',f:'s17',w:'Klein en snel, voor lichte lasten',z:'17 is een puber: klein, licht en snel',v:'Zakt bij 1000 rpm maar weinig in. Middelzware last? NEMA23.',c:[['Houdkoppel','0,5 Nm'],['Stroom','1,8 A'],['As','5 mm'],['Flens','42 mm']],m:'Sturing D7, of D1/D2. Tandwielkast GEA-40-…-ST-050',pg:'Catalogus p. 633 en 638',kr:'m17',T:.5},
+{n:'NEMA23',g:'s',f:'s23',w:'De bekendste maat, beste keuze voor de meeste middelzware lasten',z:'23, daar begin je mee',v:'Te zwak? NEMA24 past op dezelfde gaten en houdt 3,5 Nm.',c:[['Houdkoppel','2,0 Nm'],['Stroom','4,2 A'],['As','6,35 mm'],['Flens','56 mm']],m:'Sturing D8, of D1/D2. Tandwielkast GEA-60-…-ST-063',pg:'Catalogus p. 630, 633 en 638',kr:'m23',T:2},
+{n:'NEMA24',g:'s',f:'s24',w:'Bijna dubbel zo sterk als NEMA23, met dezelfde montagematen',z:'24 is 23 plus 1 trap: zelfde gaten, meer kracht',v:'Let op de as: 8 mm, bij NEMA23 is dat 6,35 mm. De koppeling verandert dus mee.',c:[['Houdkoppel','3,5 Nm'],['Stroom','4,2 A'],['As','8 mm'],['Flens','60 mm']],m:'Sturing D8, of D1/D2. Tandwielkast GEA-60-…-ST-080',pg:'Catalogus p. 630, 633 en 638',kr:'m24',T:3.5},
+{n:'NEMA34',g:'s',f:'s34',w:'Krachtpatser voor zware verstellingen en dubbele assen',z:'34 is de grootste: 14 mm as, 6 Nm in je hoofd',v:'Sterk als hij traag draait. Bij 1000 rpm levert hij nog ongeveer evenveel als NEMA24.',c:[['Houdkoppel','5,9 Nm'],['Stroom','6,4 A'],['As','14 mm'],['Flens','86 mm']],m:'Sturing D9, of D1/D2. Tandwielkast GEA-60-…-90-ST-140',pg:'Catalogus p. 630, 633 en 638',kr:'m34',T:5.9},
+{n:'Korte stappenmotor',g:'s',f:'kort',w:'Voor krappe inbouw: korter, maar ongeveer de helft van het koppel',z:'AAAO: de O van Ophouden, hij stopt vroeger',v:'NEMA23 kort is 50 mm en 1,0 Nm, standaard 76 mm en 2,0 Nm. Niet met stekker, niet met rem.',c:[['NEMA11 / 17','0,06 / 0,2 Nm'],['NEMA23','1,0 Nm'],['NEMA24','1,7 Nm'],['NEMA34','3,6 Nm']],m:'Dezelfde sturing als de standaardlengte',pg:'Catalogus p. 632 en 639'},
+
+{n:'IP65 met encoder',g:'p',f:'ip2',w:'Standaard stappenmotor met asafdichting en encoder, in drie maten',z:'AAAS: de S van Seal, de afdichting op de as',v:'Heeft altijd een encoder. NEMA23 zonder encoder in IP65? Neem de spatwatermotor.',c:[['NEMA17','0,5 Nm'],['NEMA23','2,0 Nm'],['NEMA24','3,5 Nm'],['Klasse','IP65']],m:'D7 of D8 sturen alleen puls en richting. Encoder uitlezen? D1/D2',pg:'Catalogus p. 637'},
+{n:'IP65 spatwater',g:'p',f:'ip65',w:'NEMA23 voor een spatwaterzone, encoder is een optie',z:'AD: Af en toe Druppels',v:'Onder water? IP68. Meer koppel met IP65? Dan de versie met encoder, tot 3,5 Nm.',c:[['Houdkoppel','1,7 Nm'],['Stroom','3,0 A'],['Asbelasting','15 N ax., 23 N rad.'],['Klasse','IP65']],m:'Sturing D8, of D1/D2',pg:'Catalogus p. 640-641, datasheet p. 3',kr:'ip65',T:1.7},
+{n:'IP68 onder water',g:'p',f:'ip68',w:'NEMA23 die tot 10 meter onder water mag',z:'68: 6 en 8 zijn allebei rond, helemaal dicht',v:'Minder koppel dan spatwater (1,3 tegen 1,7 Nm), maar de as mag veel meer dragen. Bestand tegen 10% zuren en 50% natronloog.',c:[['Houdkoppel','1,3 Nm'],['Stroom','4,2 A'],['Asbelasting','80 N ax., 150 N rad.'],['Klasse','IP68, 10 m']],m:'Sturing D1/D2 of D8. Gebruik TPE-kabel, bv. CF9',pg:'Catalogus p. 640-641, datasheet p. 3, 6 en 8',kr:'ip68',T:1.3},
+{n:'Vacuüm',g:'p',f:'vac',w:'Roestvrije NEMA23 voor fijnvacuüm tot 10⁻³ mbar',z:'IP00: nul bescherming, want in vacuüm is er nul stof of water',v:'IP00 is hier geen fout. Mag niet vochtig worden, en er is geen encoder.',c:[['Houdkoppel','0,7 Nm'],['Stroom','2,5 A'],['Behuizing','inox V2A'],['Klasse','IP00']],m:'Sturing D8, of D1/D2, buiten de vacuümkamer',pg:'Catalogus p. 640-641, datasheet p. 3',kr:'vac',T:.7},
+{n:'Stappenmotor met kabel',g:'p',f:'spec',w:'Stappenmotor met vaste kabel van 1 meter en Molex-stekker',z:'De C van Cable: MOT-ST-…-C-A-C',v:'Even sterk als de standaard met stranded wire, maar met kabel in plaats van losse draadjes. Geen encoder of rem.',c:[['NEMA17','0,5 Nm'],['NEMA23','2,0 Nm'],['NEMA24','3,5 Nm'],['NEMA34','5,9 Nm']],m:'D7, D8 of D9 volgens de maat, of D1/D2',pg:'Catalogus p. 627 en 640'},
+
+{n:'Spindelmotor',g:'l',f:'l23',w:'Stappenmotor zonder as: de dryspin-spindel zit rechtstreeks in de motor',z:'Een gat in plaats van een as: daar gaat de spindel in',v:'Geen koppeling nodig. Spindel en moer kies je zelf. Alles in één artikel? Lineaire actuator.',c:[['NEMA11','0,12 Nm'],['NEMA17','0,5 Nm'],['NEMA23','2,0 Nm'],['Axiaal','tot 500 N']],m:'D7 of D8 volgens de maat, of D1/D2. Klasse IP42',pg:'Catalogus p. 631 en 644-646'},
+{n:'Korte spindelmotor',g:'l',f:'lk3',w:'Spindelmotor voor krappe inbouw, tot 1 Nm',z:'Achteraan een B van Beknopt: MOT-ST-56-L-A-B',v:'NEMA23 is 50 mm in plaats van 76 mm, met de helft van het koppel.',c:[['NEMA11','0,06 Nm'],['NEMA17','0,2 Nm'],['NEMA23','1,0 Nm'],['Klasse','IP42']],m:'D7 of D8 volgens de maat, of D1/D2',pg:'Catalogus p. 642-643 en 646'},
+{n:'Actuator NEMA11',g:'l',f:'la11',w:'Kant-en-klare lineaire actuator voor 50 N en 100 mm slag',z:'De maten verdubbelen bijna: 50, 100, dan 500 N',v:'Meer kracht of slag? NEMA17 doet 100 N over 150 mm.',c:[['Axiaal','50 N'],['Slag','100 mm'],['Spindel','Ds6,35x5,08'],['Klasse','IP40']],m:'Sturing D7, of D1/D2. DLE-LA-0001, met encoder 0002',pg:'Catalogus p. 660-661'},
+{n:'Actuator NEMA17',g:'l',f:'la17',w:'De snelste actuator: 15 mm per omwenteling, 100 N',z:'8x15: 15 mm vooruit per toer',v:'NEMA23 is vijf keer sterker, maar gaat 12 mm vooruit per toer.',c:[['Axiaal','100 N'],['Slag','150 mm'],['Spindel','Ds8x15'],['Klasse','IP40']],m:'Sturing D7, of D1/D2. DLE-LA-0003, met encoder 0004',pg:'Catalogus p. 660-661'},
+{n:'Actuator NEMA23',g:'l',f:'la23',w:'De sterkste actuator: 500 N over 200 mm slag',z:'500 N is een zak van 50 kg',v:'Geen spindel of moer apart kiezen. Wil je dat wel, neem dan een spindelmotor.',c:[['Axiaal','500 N'],['Slag','200 mm'],['Spindel','Ds10x12'],['Klasse','IP40']],m:'Sturing D8, of D1/D2. DLE-LA-0005, met encoder 0006',pg:'Catalogus p. 660-661'},
+
+{n:'EC NEMA17',g:'e',f:'ec17',w:'Borstelloze motor voor continu en snel draaien, 0,3 Nm tot 3000 rpm',z:'EC: Eindeloos Continu, tot 30.000 uur',v:'De as is 8 mm, bij de stappenmotor NEMA17 maar 5 mm.',c:[['Nominaal','0,3 Nm'],['Piek','ca. 0,9 Nm'],['Stroom','2,6 A'],['As','8 mm']],m:'Alleen D1/D2. Tandwielkast GEA-40-…-ST-080',pg:'Catalogus p. 631 en 647-650',N:.3},
+{n:'EC NEMA23',g:'e',f:'ec23',w:'Dubbel koppel van EC NEMA17, constant tot 3000 rpm',z:'Nominaal keer drie is de piek: 0,6 wordt 1,8 Nm',v:'Stil houdt een stappenmotor NEMA23 meer (2,0 Nm). Boven zo\'n 1500 rpm wint EC.',c:[['Nominaal','0,6 Nm'],['Piek','ca. 1,8 Nm'],['Stroom','5,0 A'],['As','8 mm']],m:'Alleen D1/D2. Tandwielkast GEA-60-…-ST-080',pg:'Catalogus p. 647-650',N:.6},
+{n:'EC NEMA24',g:'e',f:'ec24',w:'Compacte EC-motor met 0,8 Nm nominaal',z:'Korter dan EC NEMA23, toch sterker',v:'Reken de stroom na: 7,5 A, terwijl D1 nominaal 7 A geeft.',c:[['Nominaal','0,8 Nm'],['Piek','ca. 2,4 Nm'],['Stroom','7,5 A'],['As','8 mm']],m:'Alleen D1/D2, stroom laten nakijken. Tandwielkast GEA-60-…-ST-080',pg:'Catalogus p. 647-650',N:.8},
+{n:'EC NEMA34',g:'e',f:'ec34',w:'Sterkste EC-motor: 1,0 Nm nominaal, 3 Nm piek',z:'1-2-3: 1 Nm, 2 kilo en wat, 3 Nm piek',v:'Vraagt 8,7 A, meer dan de 7 A nominaal van D1.',c:[['Nominaal','1,0 Nm'],['Piek','ca. 3,0 Nm'],['Stroom','8,7 A'],['As','14 mm']],m:'Alleen D1/D2, stroom laten nakijken. Tandwielkast GEA-60-…-90-ST-140',pg:'Catalogus p. 647-650',N:1},
+
+{n:'DC planetair mini',g:'d',f:'dcp1',w:'Kleinste DC-motor: 22 mm rond en maar 0,15 A',z:'22 mm en 62 gram: een duim groot',v:'Meer dan 0,2 Nm? Neem de 36 of 42 mm.',c:[['Nominaal','0,025 tot 0,21 Nm'],['Bij 24 V','463 tot 45 rpm'],['Stroom','0,15 A'],['As','4 mm']],m:'Sturing D3, D5/D6 of D1/D2',pg:'Catalogus p. 651 en 653',N:.21},
+{n:'DC planetair',g:'d',f:'dcp2',w:'DC met de as in het midden, tot 1,8 Nm',z:'Planeten draaien rond het midden: daar zit de as',v:'Tandwielkast met rechte tanden heeft de as naast het midden en is lichter.',c:[['Nominaal','0,5 / 1,0 / 1,8 Nm'],['Bij 24 V','223 / 290 / 115 rpm'],['Stroom','0,9 / 2,3 / 2,0 A'],['Maat','36 en 42 mm']],m:'Sturing D3, D5/D6 of D1/D2',pg:'Catalogus p. 631, 651 en 656',N:1.8},
+{n:'DC rechte vertanding',g:'d',f:'dcs',w:'Eenvoudige DC-motor met de as onder het midden, tot 1,5 Nm',z:'Scheve as, simpele kast',v:'Laagste bescherming van het gamma: IP30. Netter en IP41? DC protect.',c:[['Nominaal','0,1 tot 1,5 Nm'],['Bij 24 V','440 tot 22 rpm'],['Stroom','0,5 A'],['Klasse','IP30']],m:'Sturing D3, D5/D6 of D1/D2',pg:'Catalogus p. 631, 652 en 656',N:1.5},
+{n:'DC protect recht',g:'d',f:'dsp',w:'De rechte vertanding in een beschermhuis, met metrische stekker',z:'Protect is een jasje: IP30 wordt IP41',v:'Zelfde koppels als zonder huis, wel 100 mm lang in plaats van 60 tot 67.',c:[['Nominaal','0,1 tot 1,5 Nm'],['Bij 24 V','440 tot 22 rpm'],['Stroom','0,5 A'],['Klasse','IP41']],m:'Sturing D3, D5/D6 of D1/D2',pg:'Catalogus p. 631, 654 en 656',N:1.5},
+{n:'DC protect planetair',g:'d',f:'dpp',w:'De planetaire DC-motor in een beschermhuis, tot 1,8 Nm',z:'Jasje aan, as in het midden',v:'As uit het midden is geen probleem? DC protect recht trekt maar 0,5 A.',c:[['Nominaal','0,5 / 1,0 / 1,8 Nm'],['Bij 24 V','223 / 290 / 115 rpm'],['Stroom','0,9 / 2,3 / 2,0 A'],['Klasse','IP41']],m:'Sturing D3, D5/D6 of D1/D2',pg:'Catalogus p. 631, 655 en 656',N:1.8},
+{n:'DC met spline',g:'d',f:'spl',w:'Wormmotor waar de as doorheen steekt, tot 3 Nm nominaal',z:'Een ruitenwissermotor: haakse hoek, veel kracht',v:'Sterkste DC-motor en plaatsbesparend. Heeft als enige DC een Hallsensor.',c:[['Nominaal','0,75 tot 3,0 Nm'],['Bij 24 V','60 tot 500 rpm'],['Stroom','1,5 tot 5,0 A'],['Klasse','IP41']],m:'D5/D6 of D1/D2. D3 kan maar 2,5 A aan',pg:'Catalogus p. 631 en 658-659',N:3},
+
+{n:'D1',g:'a',f:'d1',w:'Stuurt alles: stappenmotor, EC en DC, via de browser',z:'Nummer 1 kan alles',v:'Enige keuze voor EC, samen met D2. Alleen een stappenmotor achter een PLC? D7, D8 of D9 is goedkoper.',c:[['Nominaal','7 A'],['Piek','21 A'],['Voeding','12-48 V'],['Bus','CANopen, Ethernet']],m:'Alle igus-motoren, met encoder en rem',pg:'Catalogus p. 662, stroom en spanning: igus.com'},
+{n:'D2',g:'a',f:'d2',w:'D1 zonder behuizing, voor in een klein toestel',z:'D2 is D1 zonder jas',v:'Zelfde functies en stroom als D1. Schakelkast? Neem D1.',c:[['Nominaal','7 A'],['Piek','21 A'],['Voeding','tot 48 V'],['Bus','CANopen, Ethernet']],m:'Alle igus-motoren, met encoder en rem',pg:'Catalogus p. 662, stroom en spanning: igus.eu'},
+{n:'D3',g:'a',f:'d3',w:'DC-motor bedienen met knoppen op het kastje, zonder pc',z:'3 dingen om aan te draaien: links, rechts, snelheid',v:'Aansturen vanuit een PLC of meer dan 2,5 A? D5.',c:[['Motor','alleen DC'],['Stroom','2,5 A'],['Voeding','24 V'],['Bediening','knoppen, joystick']],m:'DC-motoren tot 2,5 A. Voorbeeld uit de catalogus: cameraslider',pg:'Catalogus p. 663, stroom en spanning: igus.co.uk'},
+{n:'D5',g:'a',f:'d5a',w:'DC-motor sturen met digitale signalen en PWM, in een behuizing',z:'5 van Vijf-en-dertig: klikt op een TS35-rail',v:'D3 bedien je met de hand, D5 met een signaal.',c:[['Motor','alleen DC'],['Stroom','10 A, piek 30 A'],['Voeding','12-24 V'],['Klasse','IP20']],m:'Alle igus DC-motoren, ook met spline',pg:'Catalogus p. 665'},
+{n:'D6',g:'a',f:'d6b',w:'D5 als losse printplaat van 20 gram',z:'Even getal, geen jas: D2 en D6 zijn printplaten',v:'Zelfde stroom als D5, maar IP00. Dus altijd in een eigen behuizing.',c:[['Motor','alleen DC'],['Stroom','10 A, piek 30 A'],['Voeding','12-24 V'],['Klasse','IP00']],m:'Alle igus DC-motoren, ook met spline',pg:'Catalogus p. 665'},
+{n:'D7',g:'a',f:'d7',w:'Goedkope eindtrap voor kleine stappenmotoren, NEMA11 en 17',z:'D7 hoort bij 17',v:'Instellen met DIP-schakelaars, zonder software. De PLC levert puls en richting.',c:[['Motor','stap, NEMA11/17'],['Stroom','2,7 A'],['Voeding','tot 48 V'],['Aansturing','puls en richting']],m:'NEMA11 en NEMA17, bv. met Siemens S7 of Beckhoff',pg:'Catalogus p. 664, stroom en maten: igus.eu'},
+{n:'D8',g:'a',f:'d8',w:'Dezelfde eindtrap voor NEMA23 en 24',z:'7, 8, 9 gaat mee met de motor: klein, midden, groot',v:'De motoren vragen 4,2 A en D8 geeft continu 4 A, met een piek van 5,5 A. igus koppelt ze zelf aan elkaar.',c:[['Motor','stap, NEMA23/24'],['Stroom','4 A'],['Voeding','tot 48 V'],['Aansturing','puls en richting']],m:'NEMA23 en NEMA24, bv. met Siemens S7 of Beckhoff',pg:'Catalogus p. 664, stroom en maten: igus.co.uk'},
+{n:'D9',g:'a',f:'d9',w:'Dezelfde eindtrap voor NEMA34',z:'Hoogste cijfer, grootste motor',v:'Met webinterface of encoder werken? Dan D1.',c:[['Motor','stap, NEMA34'],['Stroom','7 A'],['Voeding','tot 48 V'],['Aansturing','puls en richting']],m:'NEMA34, bv. met Siemens S7 of Beckhoff',pg:'Catalogus p. 664, stroom en maten: igus.eu'},
+
+{n:'Tandwielkast NEMA17',g:'k',f:'g17',w:'Planetaire kast voor NEMA17, tot 20 Nm',z:'GEA-40: 40 mm vierkant',v:'Kies op de motoras: ST-050 voor de stappenmotor (5 mm), ST-080 voor EC NEMA17 (8 mm).',c:[['Overbrenging','3, 5, 10, 15, 20, 40'],['i 3 / 5 / 10','11 / 14 / 5 Nm'],['i 15 / 20 / 40','18 / 20 / 18 Nm'],['Uitgaande as','12 mm']],m:'Stappenmotor en EC, NEMA17',pg:'Catalogus p. 666'},
+{n:'Tandwielkast NEMA23/24',g:'k',f:'g23',w:'Planetaire kast voor NEMA23 en 24, tot 44 Nm',z:'Trager maal zoveel, sterker maal zoveel, tot aan de grens van de kast',v:'ST-063 past op stappenmotor NEMA23, ST-080 op NEMA24 en op EC NEMA23 en 24.',c:[['Overbrenging','3, 5, 10, 15, 20, 40'],['i 3 / 5 / 10','28 / 40 / 15 Nm'],['i 15 / 20 / 40','44 / 44 / 40 Nm'],['Uitgaande as','14 mm']],m:'Stappenmotor en EC, NEMA23 en NEMA24',pg:'Catalogus p. 667'},
+{n:'Tandwielkast NEMA34',g:'k',f:'g34',w:'Planetaire kast voor NEMA34, met een ingaande as van 14 mm',z:'ST-140: 14,0 mm as',v:'De catalogus en de datasheet van igus geven andere koppels. Laat het koppel bevestigen voor je het belooft.',c:[['Overbrenging','3, 5, 10, 15, 20, 40'],['Catalogus i 5 / 10 / 15','28 / 40 / 40 Nm'],['Datasheet i 5 / 10 / 15','40 / 15 / 44 Nm'],['Uitgaande as','14 mm']],m:'Stappenmotor en EC, NEMA34',pg:'Catalogus p. 668, datasheet GEA-60 op igus.de'},
+{n:'Koppeling',g:'k',f:'c2',w:'Verbindt motor en lineaire as, dempt trillingen en is insteekbaar',z:'Roze hart van TPU: zacht vanbinnen, alu vanbuiten',v:'Kijk naar beide boringen: motoras (5, 6, 6,35, 8 of 14 mm) en lineaire as, soms een vierkant van 6 mm.',c:[['Diameter','25 of 32 mm'],['Temperatuur','-30 tot +100 °C'],['Materiaal','aluminium, TPU'],['Hardheid','98 Shore A']],m:'ZLW, ZAW, SAW, SLW en SHT-assen. Niet nodig bij een spindelmotor',pg:'Catalogus p. 669'}
+];
+// koppel (Nm) bij 100, 300, 500, 1000, 2000 rpm, 48 V, afgelezen uit de grafieken p. 638-641 en 646: bij benadering, 0 = niet in de grafiek
+const RP=[100,300,500,1000,2000],KR={m11:[.12,.11,.11,.11,.08],m17:[.5,.5,.47,.36,0],m23:[1.6,1.5,1.3,.9,.5],m24:[3,2.6,1.8,.95,0],m34:[4.7,3,2,1,0],k17:[.22,.2,.19,0,0],k23:[.72,.49,.39,0,0],k24:[1.3,1.2,1.1,0,0],k34:[2.8,2.4,2.2,0,0],ip65:[1.6,1.5,1.3,.8,0],ip68:[.87,.84,.78,.45,0],vac:[.45,.44,.39,0,0],st17:[.5,.49,.47,.4,0],st23:[1.6,1.5,1.35,.95,.5],st24:[3,2.7,2,1.1,0],st34:[4.9,3.7,2.6,1.2,0],l11:[.12,.12,.12,.11,.08],l17:[.5,.49,.47,.39,.24],l23:[1.6,1.5,1.3,.9,.47],l11k:[.06,.06,.06,.06,.05],l17k:[.24,.24,.23,.21,.16],l23k:[.9,.81,.75,.64,.33]};
+// uitvoeringen: artikel|kaartje|type|NEMA|koppel|A|opties E encoder R rem|omgeving S spat W water U vacuüm|klasse|kromme of max. rpm:aanloopkoppel|kracht N|pagina
+const V=`MOT-AN-S-060-001-028-…-AAAO|Korte stappenmotor|s|11|.06|.7|E||IP40|-||632
+MOT-AN-S-060-002-042-…-AAAO|Korte stappenmotor|s|17|.2|1.4|E||IP40|k17||632
+MOT-AN-S-060-010-056-…-AAAO|Korte stappenmotor|s|23|1|2.8|E||IP40|k23||632
+MOT-AN-S-060-016-060-…-AAAO|Korte stappenmotor|s|24|1.7|4.3|E||IP40|k24||632
+MOT-AN-S-060-036-086-…-AAAO|Korte stappenmotor|s|34|3.6|6.4|E||IP40|k34||632
+MOT-AN-S-060-001-028|NEMA11|s|11|.12|1|E||IP40/52|m11||633
+MOT-AN-S-060-005-042|NEMA17|s|17|.5|1.8|ER||IP40/52|m17||633
+MOT-AN-S-060-020-056|NEMA23|s|23|2|4.2|ER||IP40/52|m23||633
+MOT-AN-S-060-035-060|NEMA24|s|24|3.5|4.2|ER||IP40/52|m24||633
+MOT-AN-S-060-059-086|NEMA34|s|34|5.9|6.4|ER||IP40/52|m34||633
+MOT-AN-S-060-005-042-M-C-AAAS|IP65 met encoder|s|17|.5|1.8|E|S|IP65|m17||637
+MOT-AN-S-060-020-056-M-C-AAAS|IP65 met encoder|s|23|2|4.2|E|S|IP65|m23||637
+MOT-AN-S-060-035-060-M-C-AAAS|IP65 met encoder|s|24|3.5|4.2|E|S|IP65|m24||637
+MOT-AD-S-060-017-056-M|IP65 spatwater|s|23|1.7|3|E|S|IP65|ip65||640
+MOT-AP-S-060-013-056-K|IP68 onder water|s|23|1.3|4.2|E|SW|IP68|ip68||640
+MOT-AP-S-060-007-056-L-A-AAAJ|Vacuüm|s|23|.7|2.5||U|IP00|vac||640
+MOT-ST-42-C-A-C|Stappenmotor met kabel|s|17|.5|1.8|||?|st17||640
+MOT-ST-56-C-A-C|Stappenmotor met kabel|s|23|2|4.2|||?|st23||640
+MOT-ST-60-C-A-C|Stappenmotor met kabel|s|24|3.5|4.2|||?|st24||640
+MOT-ST-86-C-A-C|Stappenmotor met kabel|s|34|5.9|6.4|||?|st34||640
+MOT-ST-28-L-…-B|Korte spindelmotor|l|11|.06|.67|E||IP42|l11k|?|642
+MOT-ST-42-L-…-B|Korte spindelmotor|l|17|.2|1.4|E||IP42|l17k|?|642
+MOT-ST-56-L-…-B|Korte spindelmotor|l|23|1|2.8|E||IP42|l23k|?|642
+MOT-ST-28-L-…-A|Spindelmotor|l|11|.12|1|E||IP42|l11|?|644
+MOT-ST-42-L-…-A|Spindelmotor|l|17|.5|1.8|E||IP42|l17|?|644
+MOT-ST-56-L-…-A|Spindelmotor|l|23|2|4.2|E||IP42|l23|?|644
+DLE-LA-0001 / 0002|Actuator NEMA11|l|11|.12|1|E||IP40|l11|50|660
+DLE-LA-0003 / 0004|Actuator NEMA17|l|17|.5|1.8|E||IP40|l17|100|660
+DLE-LA-0005 / 0006|Actuator NEMA23|l|23|2|4.2|E||IP40|l23|500|660
+MOT-EC-42|EC NEMA17|e|17|.3|2.6|ER||IP40|3000||647
+MOT-EC-56|EC NEMA23|e|23|.6|5|ER||IP40|3000||647
+MOT-EC-60|EC NEMA24|e|24|.8|7.5|ER||IP40|3000||647
+MOT-EC-86|EC NEMA34|e|34|1|8.7|ER||IP40|3000||647
+MOT-DC-22-F-A-D|DC planetair mini|d||.025|.15|||IP40/52|463:.13||651
+MOT-DC-22-F-A-E|DC planetair mini|d||.06|.15|||IP40/52|169:.35||651
+MOT-DC-22-F-A-J|DC planetair mini|d||.21|.15|||IP40/52|45:1.18||651
+MOT-AE-B-024-005-036|DC planetair|d||.5|.9|||IP40/52|223:1||651
+MOT-AE-B-024-010-042|DC planetair|d||1|2.3|||IP40/52|290:3||651
+MOT-AE-B-024-018-042|DC planetair|d||1.8|2|||IP40/52|115:6||651
+MOT-AE-B-024-001-037|DC rechte vertanding|d||.1|.5|||IP30|440:.3||652
+MOT-AE-B-024-003-037|DC rechte vertanding|d||.3|.5|||IP30|146:.5||652
+MOT-AE-B-024-007-037|DC rechte vertanding|d||.7|.5|||IP30|58:1||652
+MOT-AE-B-024-015-037|DC rechte vertanding|d||1.5|.5|||IP30|22:1.8||652
+MOT-DC-37-M-A-A|DC protect recht|d||.1|.5|||IP41|440:.3||654
+MOT-DC-37-M-A-B|DC protect recht|d||.3|.5|||IP41|146:.5||654
+MOT-DC-37-M-A-D|DC protect recht|d||.7|.5|||IP41|58:1||654
+MOT-DC-37-M-A-H|DC protect recht|d||1.5|.5|||IP41|22:1.8||654
+MOT-DC-36-M-A-D|DC protect planetair|d||.5|.9|||IP41|223:1||655
+MOT-DC-42-M-A-D|DC protect planetair|d||1|2.3|||IP41|290:3||655
+MOT-DC-42-M-A-F|DC protect planetair|d||1.8|2|||IP41|115:6||655
+MOT-DC-42-J-H-H|DC met spline|d||.75|1.9|||IP41|400:5||658
+MOT-DC-42-J-H-F|DC met spline|d||1.25|1.9|||IP41|230:7.5||658
+MOT-DC-42-J-H-P|DC met spline|d||1.4|4|||IP41|500:9||658
+MOT-DC-42-J-H-N|DC met spline|d||1.6|5|||IP41|350:7||658
+MOT-DC-42-J-H-D|DC met spline|d||1.75|2.8|||IP41|125:8||658
+MOT-DC-42-J-H-B|DC met spline|d||2|1.5|||IP41|60:10||658
+MOT-DC-42-J-H-L|DC met spline|d||2.5|4|||IP41|135:13||658
+MOT-DC-42-J-H-J|DC met spline|d||3|4|||IP41|100:18||658`.split('\n').map((s,id)=>{const[a,k,t,ne,T,A,o,om,ip,r,F,pg]=s.split('|');return{id,a,k,t,ne:+ne||'',T:+T,A:+A,o,om,ip,r,F,pg:+pg,md:t=='d'&&!/-J-H-[JLNP]$/.test(a)?'S2':''}});
+const by=Object.fromEntries(C.map(c=>[c.n,c]));
+// bedrijfsmodus: alleen DC heeft er een in de igus-datasheets (S2), voor stappenmotoren en EC geeft igus niets op
+const SM=[['S1','Continu','Draait bij vaste last tot hij op temperatuur is, en langer','Transportband'],['S2','Kortstondig','Draait kort bij vaste last en koelt daarna helemaal af','Formaatverstelling'],['S3','Periodiek met pauzes','Steeds dezelfde cyclus van draaien en stilstaan, het starten warmt nauwelijks op','Klep of schuif in een vast ritme'],['S4','S3 met zware start','De start telt mee in de opwarming','Vaak starten met veel massa'],['S5','S4 met elektrisch remmen','Ook het remmen telt mee','Snel positioneren'],['S6','Doorlopend, wisselend belast','Draait altijd, met en zonder last, nooit stil','Zaag die blijft draaien'],['S7','Doorlopend met start en rem','Zoals S5, maar zonder rustpauze','Voortdurend omkeren'],['S8','Doorlopend, last en toeren wisselen','Vaste cyclus met verschillende snelheden','Meertrapsbeweging'],['S9','Onregelmatig','Last en toeren wisselen zonder vast patroon, met pieken','Servotoepassing'],['S10','Losse vaste lasten','Enkele vaste lasten, elk lang genoeg om op temperatuur te komen','Testbank']];
+// exacte artikelnummers per kaartje: [uitvoering, artikel]
+const st5=(k,o)=>[['stranded wire','L-A-AAAA'],['connector','M-A-AAAA'],['stranded wire, encoder','L-C-AAAC'],['connector, encoder','M-C-AAAC'],['stranded wire, rem','L-B-AAAA'],['connector, encoder en rem','M-D-AAAD']].filter((x,i)=>o.includes(i)).map(([a,b])=>[a,`MOT-AN-S-060-${k}-${b}`]);
+const ec=m=>[['Hallsensor','H'],['met encoder','I'],['met encoder en rem','K']].map(([a,b])=>[a,`MOT-EC-${m}-C-${b}-A`]);
+const vs=n=>V.filter(v=>v.k==n).map(v=>[nl(v.T)+' Nm',v.a.replace(/^(MOT-AE-B-.*)$/,'$1-F-A-AAAA')]);
+const AR={NEMA11:()=>st5('001-028',[0,1,2]),NEMA17:()=>st5('005-042',[0,1,2,3,4,5]),NEMA23:()=>st5('020-056',[0,1,2,3,4,5]),NEMA24:()=>st5('035-060',[0,1,2,3,4,5]),NEMA34:()=>st5('059-086',[0,1,2,3,4,5]),
+'Korte stappenmotor':()=>[['NEMA11','001-028'],['NEMA17','002-042'],['NEMA23','010-056'],['NEMA24','016-060'],['NEMA34','036-086']].map(([a,b])=>[a,`MOT-AN-S-060-${b}-L-A-AAAO`]).concat([['met encoder','L-C in plaats van L-A']]),
+'IP65 met encoder':()=>V.filter(v=>v.k=='IP65 met encoder').map(v=>['NEMA'+v.ne,v.a]),
+'IP65 spatwater':()=>[['zonder encoder','MOT-AD-S-060-017-056-M-A-AAAK'],['met encoder','MOT-AD-S-060-017-056-M-C-AAAL']],
+'IP68 onder water':()=>[['zonder encoder','MOT-AP-S-060-013-056-K-A-AAAI'],['met encoder','MOT-AP-S-060-013-056-K-C-AAAM']],
+'Vacuüm':()=>[['enige uitvoering','MOT-AP-S-060-007-056-L-A-AAAJ']],
+'Stappenmotor met kabel':()=>V.filter(v=>v.k=='Stappenmotor met kabel').map(v=>['NEMA'+v.ne,v.a]),
+'Spindelmotor':()=>[['NEMA11',28],['NEMA17',42],['NEMA23',56]].flatMap(([a,m])=>[[a,`MOT-ST-${m}-L-A-A`],[a+', encoder',`MOT-ST-${m}-L-C-A`]]),
+'Korte spindelmotor':()=>[['NEMA11',28],['NEMA17',42],['NEMA23',56]].flatMap(([a,m])=>[[a,`MOT-ST-${m}-L-A-B`],[a+', encoder',`MOT-ST-${m}-L-C-B`]]),
+'Actuator NEMA11':()=>[['zonder encoder','DLE-LA-0001'],['met encoder','DLE-LA-0002']],'Actuator NEMA17':()=>[['zonder encoder','DLE-LA-0003'],['met encoder','DLE-LA-0004']],'Actuator NEMA23':()=>[['zonder encoder','DLE-LA-0005'],['met encoder','DLE-LA-0006']],
+'EC NEMA17':()=>ec(42),'EC NEMA23':()=>ec(56),'EC NEMA24':()=>ec(60),'EC NEMA34':()=>ec(86),
+'Tandwielkast NEMA17':()=>[['motoras 5 mm','GEA-40-i-40-ST-050'],['motoras 8 mm','GEA-40-i-40-ST-080'],['i','3, 5, 10, 15, 20 of 40']],
+'Tandwielkast NEMA23/24':()=>[['motoras 6,35 mm','GEA-60-i-60-ST-063'],['motoras 8 mm','GEA-60-i-60-ST-080'],['i','3, 5, 10, 15, 20 of 40']],
+'Tandwielkast NEMA34':()=>[['motoras 14 mm','GEA-60-i-90-ST-140'],['i','3, 5, 10, 15, 20 of 40']],
+'Koppeling':()=>[['5 op 8 mm, Ø 25','COU-AR-K-050-080-25-26-B-AAAA'],['6,35 op 10 mm, Ø 32','COU-AR-K-063-100-32-32-B-AAAA'],['5 mm op vierkant 6 mm','COU-AR-K-050-000-25-26-B-AAAB']]};
+const arts=c=>{const a=AR[c.n]?AR[c.n]():c.g=='d'?vs(c.n):[];return a.length?`<span class="ar"><span class="lab">${c.n=='Koppeling'?'Voorbeelden van artikelnummers':a.length>1?'Artikelnummers':'Artikelnummer'}</span>${a.map(([x,y])=>`<span><span>${x}</span><b>${y}</b></span>`).join('')}</span>`:''};
+// situatie > kaartje
+const W=[['Middelzware last, je weet nog niets meer','NEMA23'],['NEMA23 past, maar is te zwak','NEMA24'],['Zware formaatverstelling, traag','NEMA34'],['Klein testtoestel, fijne verstelling','NEMA11'],['Lichte last, snel verplaatsen','NEMA17'],['Te weinig inbouwlengte voor een stappenmotor','Korte stappenmotor'],['Verticale as die niet mag zakken bij stroomuitval','Rem'],['Zekerheid dat de beweging echt gebeurd is','Encoder'],['Motor in een spatwaterzone, zonder encoder','IP65 spatwater'],['Motor hangt onder water','IP68 onder water'],['Motor in een vacuümkamer','Vacuüm'],['Dag en nacht snel draaien','EC NEMA17, EC NEMA23, EC NEMA24, EC NEMA34'],['Lineair duwen, alles in één artikel, 500 N','Actuator NEMA23'],['Spindel zelf kiezen, zonder koppeling','Spindelmotor, Korte spindelmotor'],['DC-motor met de as er dwars doorheen','DC met spline'],['Cameraslider bedienen met knoppen op het kastje','D3'],['EC-motor aansturen in een schakelkast','D1'],['NEMA34 stappenmotor achter een Siemens-PLC, goedkoop','D9'],['NEMA23 stappenmotor achter een Beckhoff-PLC, goedkoop','D8'],['DC-motor van 4 A sturen met PWM, op een DIN-rail','D5'],['Alle motortypes sturen met een kale printplaat','D2']];
+const D=[['Stap, EC of DC','Positioneren en stilhouden: stappenmotor. Lang en snel draaien: EC. Eenvoudig en op batterij: DC.'],['NEMA23 of NEMA24','Zelfde montagegaten. Tot 2 Nm: NEMA23. Tot 3,5 Nm: NEMA24, met 8 mm as.'],['NEMA24 of NEMA34','Boven zo\'n 1000 rpm leveren ze ongeveer evenveel. NEMA34 loont vooral bij traag en zwaar werk.'],['Standaard of kort','Plaats genoeg: standaard. Krap: kort, met ongeveer de helft van het koppel.'],['IP65 spatwater of met encoder','Encoder nodig, of NEMA17 of 24: IP65 met encoder. Alleen NEMA23 zonder encoder: spatwater.'],['Spindelmotor of actuator','Zelf spindel en moer kiezen: spindelmotor. Kant-en-klaar tot 200 mm slag: actuator.'],['Planetair of recht','As in het midden en tot 1,8 Nm: planetair. Licht en eenvoudig: recht.'],['DC of DC protect','In een kast ingebouwd: gewoon. Los gemonteerd, met metrische stekker: protect, IP41.'],['D1 of D7, D8, D9','EC, webinterface of encoder: D1. Stappenmotor achter een PLC: D7 tot D9.'],['D3 of D5','Met de hand bedienen: D3. Met een signaal of boven 2,5 A: D5.'],['D1 en D2, D5 en D6','Oneven heeft een behuizing, even is een printplaat.'],['ST-050, 063, 080 of 140','Het getal is de motoras: 5, 6,35, 8 of 14 mm.']];
+
+const M={cards:'Kaartjes',mc:'Meerkeuze',pick:'Kiezen',all:'Overzicht'},G={x:'Alles',b:'Basis',s:'Stappenmotor',p:'Speciaal',l:'Lineair',e:'EC/BLDC',d:'DC',a:'Sturing',k:'Kast en koppeling',t:'Nog te leren'};
+const $=i=>document.getElementById(i),KEY='motor1',esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nl=x=>String(x).replace('.',',');
+let st={mode:'cards',grp:'x',know:{},rev:false};
+try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+if(st.know['Litze of stekker']){delete st.know['Litze of stekker'];st.know['Stranded wire or connector']=1}
+if(!M[st.mode])st.mode='cards';if(!G[st.grp])st.grp='x';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let deck=[],i=0,right=0,wrong=[],locked=false;
+const pic=c=>`<img class="ph" src="img/${c.f}.jpg" alt="Foto van ${c.n}">`;
+const nr=c=>`<span class="nr${c.n.length>16?' xl':c.n.length>8?' lg':''}">${c.n}</span>`;
+const curve=c=>{const k=KR[c.kr];return k?`<span class="kr"><span class="lab">Koppel bij 48 V, bij benadering uit de grafiek</span>${[0,1,2,3].map(i=>`<span>${RP[i]} rpm<b>${k[i]?nl(k[i])+' Nm':'geen data'}</b><i style="--w:${Math.min(100,k[i]/c.T*100)}%"></i></span>`).join('')}</span>`:''};
+const info=c=>`<span class="info"><span class="hd">${pic(c)}<span>${nr(c)}<span class="what">${c.w}</span></span></span>
+<span class="ez">${c.z}</span><span class="blk"><span class="lab">Vergelijk</span>${c.v}</span>
+<span class="fig">${c.c.map(([a,b])=>`<span><span class="lab">${a}</span><b>${b}</b></span>`).join('')}</span>${curve(c)}${arts(c)}
+${c.m?`<span class="blk"><span class="lab">Past erbij</span>${c.m}</span>`:''}<span class="hint">${c.pg}</span></span>`;
+const inG=(c,g)=>g=='x'||(g=='t'?!st.know[c.n]:c.g==g),pool=()=>C.filter(c=>inG(c,st.grp));
+const start=d=>{deck=d||shuf(pool());i=0;right=0;wrong=[];draw()};
+const press=(p,f)=>{for(const b of p.querySelectorAll('button'))b.setAttribute('aria-pressed',f(b))};
+// oefenvormen onder één knop die openvouwt, de rest ernaast
+const PM=['cards','mc'];let mopen=false;
+const modes=()=>{const on=PM.includes(st.mode),cur=on?st.mode:st.last||'cards';
+ $('modes').innerHTML=`<div class="pick${on?' on':''}"><div class="pk"><button data-m="${cur}" aria-pressed="${on}">${M[cur]}</button><button type="button" class="more" data-x="1" aria-expanded="${mopen}" aria-label="Andere oefenvormen"></button></div>${mopen?PM.filter(k=>k!=cur).map(k=>`<button data-m="${k}">${M[k]}</button>`).join(''):''}</div>`+Object.keys(M).filter(k=>!PM.includes(k)).map(k=>`<button data-m="${k}" aria-pressed="${st.mode==k}">${M[k]}</button>`).join('')};
+$('groups').innerHTML=Object.keys(G).map(k=>`<button data-g="${k}"></button>`).join('');
+const tabs=()=>{modes();press($('groups'),b=>b.dataset.g==st.grp);
+ for(const b of $('groups').children)b.innerHTML=`${G[b.dataset.g]} <small>${C.filter(c=>inG(c,b.dataset.g)).length}</small>`;
+ $('known').textContent=C.filter(c=>st.know[c.n]).length+' van '+C.length+' gekend'};
+const draw=()=>{tabs();save();const m=st.mode,q=m=='cards'||m=='mc',end=q&&i>=deck.length;
+ $('cards').hidden=m!='cards'||end;$('quiz').hidden=m!='mc'||end;$('done').hidden=!end;$('pick').hidden=m!='pick';$('all').hidden=m!='all';
+ $('groups').hidden=document.querySelector('.bar').hidden=document.querySelector('.meta').hidden=!q;
+ if(m=='pick')return pick();if(m=='all')return table();
+ $('fill').style.width=(deck.length?i/deck.length*100:0)+'%';$('pos').textContent=deck.length?`Kaart ${Math.min(i+1,deck.length)} van ${deck.length}`:'';score();
+ if(end)return finish();m=='cards'?card():ask()};
+const score=()=>$('score').textContent=i||wrong.length||right?`${right} juist, ${wrong.length} nog oefenen`:'';
+const card=()=>{const c=deck[i],k=$('card');k.style.transition='none';k.classList.remove('f');
+ $('front').innerHTML=(st.rev?`<span class="what">${c.w}</span><span class="hint">Wat is dit?</span>`:nr(c))+'<span class="hint">Tik om te draaien</span>';
+ $('back').innerHTML=info(c);void k.offsetWidth;k.style.transition='';
+ $('front').ariaHidden='false';$('back').ariaHidden='true';$('side').setAttribute('aria-pressed',st.rev);$('prev').disabled=!i};
+const flip=()=>{const f=$('card').classList.toggle('f');$('front').ariaHidden=String(f);$('back').ariaHidden=String(!f)};
+const mark=ok=>{const c=deck[i];wrong=wrong.filter(x=>x!=c);if(ok){right++;st.know[c.n]=1}else{wrong.push(c);delete st.know[c.n]}};
+const ask=()=>{locked=false;const c=deck[i];$('fb').hidden=true;
+ const T=['n','w','w'];const ws=W.filter(x=>x[1].split(', ').includes(c.n));if(ws.length)T.push('s','s');
+ const kv=c.T?'T':c.g=='e'?'N':'';if(kv)T.push('k');if('pldak'.includes(c.g))T.push('f');if(c.T&&C.filter(x=>x.T<c.T).length>2)T.push('p');
+ const t=T[Math.random()*T.length|0];let no=C.filter(x=>x!=c),q,txt=x=>x.n;
+ if(t=='n'){q=`<span class="hint">Wat klopt hierbij?</span>${nr(c)}`;txt=x=>x.w}
+ else if(t=='w')q=`<span class="hint">Waarover gaat dit?</span><span class="what">${c.w}</span>`;
+ else if(t=='f')q=`<img class="ph" src="img/${c.f}.jpg" alt=""><span class="what">Wat zie je hier?</span>`;
+ else if(t=='k'){q=`<span class="hint">${kv=='T'?'Hoeveel houdkoppel heeft deze motor?':'Wat is het nominale koppel?'}</span>${nr(c)}`;no=no.filter(x=>x[kv]&&(kv=='T'||x.g=='e')&&x[kv]!=c[kv]);txt=x=>nl(x[kv])+' Nm'}
+ else if(t=='s'){const s=ws[Math.random()*ws.length|0];no=no.filter(x=>!s[1].split(', ').includes(x.n)&&(c.g=='b'||x.g!='b'));q=`<span class="hint">Wat kies je?</span><span class="what">${s[0]}</span>`}
+ else{no=no.filter(x=>x.T&&x.T<c.T);q=`<span class="hint">Vergelijk</span><span class="what">Welke motor heeft het hoogste houdkoppel?</span>`}
+ // familie eerst als afleider; bij situaties en vergelijking willekeurig
+ no=shuf(no);if(t=='n'||t=='f'||t=='s')no.sort((a,b)=>(b.g==c.g)-(a.g==c.g));if(t=='f'&&(c.n=='D7'||c.n=='D8'||c.n=='D9'))no=no.filter(x=>!['D7','D8','D9'].includes(x.n));if(t=='w')no=[...no.filter(x=>x.g==c.g).slice(0,2),...no.filter(x=>x.g!=c.g)];
+ $('ask').innerHTML=q;$('opts').innerHTML=shuf([c,...no.slice(0,3)]).map(x=>`<button data-n="${x.n}">${txt(x)}</button>`).join('')};
+const answer=ok=>{locked=true;const c=deck[i];mark(ok);tabs();save();score();
+ $('fb').innerHTML=`<b class="${ok?'g':'b'}">${ok?'Juist':'Niet juist, het is '+c.n}</b>${info(c)}<button class="pri" id="next">Volgende</button>`;$('fb').hidden=false;
+ $('next').onclick=()=>{i++;draw();scrollTo({top:0})};$('next').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest'})};
+const finish=()=>{const none=!deck.length;
+ $('end').innerHTML=none?`<span class="what">Hier staan geen kaarten meer. Je kent ze allemaal.</span><button class="pri" id="again">Alles opnieuw oefenen</button>`:`<span class="nr">${right} / ${deck.length}</span><span class="what">${wrong.length?'Nog te oefenen: '+wrong.map(c=>c.n).join(', '):'Alles juist in deze ronde.'}</span><div class="row">${wrong.length?'<button class="pri" id="redo">Oefen de foute</button>':''}<button id="again">Nieuwe ronde</button></div>`;
+ $('again').onclick=()=>{if(!pool().length)st.grp='x';start()};if($('redo'))$('redo').onclick=()=>start(shuf(wrong))};
+// keuzehulp
+const F={mv:'',q:new Set()};let open='';
+// koppel bij toerental n. Stap: uit de grafiek (48 V). EC: vlak tot 3000 rpm. DC: rechte lijn van aanloopkoppel naar maximaal toerental (24 V), nooit boven nominaal
+const at=(v,n)=>{if(n==null)return v.T;if(v.t=='e')return n<=+v.r?v.T:0;if(v.t=='d'){const[m,s]=v.r.split(':');return n>=m?0:Math.min(v.T,s*(1-n/m))}
+ const k=KR[v.r];if(!k)return null;if(n<=RP[0])return k[0];for(let i=1;i<RP.length;i++)if(n<=RP[i])return k[i]?k[i-1]+(k[i]-k[i-1])*(Math.log(n/RP[i-1])/Math.log(RP[i]/RP[i-1])):0;return 0};
+const drv=v=>v.t=='e'?(v.A>7?'D1/D2, stroom nakijken':'D1/D2'):v.t=='d'?(v.A>2.5?'D5/D6 of D1/D2':'D3, D5/D6 of D1/D2'):({11:'D7',17:'D7',23:'D8',24:'D8',34:'D9'})[v.ne]+' of D1/D2';
+const r2=x=>nl(+x.toPrecision(2));
+const item=(v,n)=>{const c=by[v.k],x=at(v,n);return `<button class="it" data-o="${v.id}" aria-expanded="${open===v.id}">${open===v.id?`<span style="grid-column:1/-1">${info(c)}</span>`:`${pic(c)}<span><b>${c.n}${v.ne&&!c.n.includes('NEMA')?' NEMA'+v.ne:''}</b><span class="blk">${nl(v.T)} Nm ${v.t=='s'||v.t=='l'?'houdkoppel':'nominaal'}${n!=null&&x?', ca. '+r2(x)+' Nm bij '+n+' rpm':''}${+v.F?', '+v.F+' N':''}. Sturing: ${drv(v)}</span><span class="hint">${v.a}, p. ${v.pg}${v.ip=='?'?'':', '+v.ip}, ${nl(v.A)} A</span></span>`}</button>`};
+const pick=()=>{press($('flt').querySelector('[data-one]'),b=>b.dataset.v==F.mv);press($('flt').querySelector('[data-many]'),b=>F.q.has(b.dataset.v));$('ffx').hidden=!!F.mv&&F.mv!='l';
+ const num=id=>{const x=$(id).value.trim().replace(',','.');return x===''||!isFinite(x)?null:+x},t=num('ft'),n=num('fn'),f=$('ffx').hidden?null:num('ff');
+ const base=V.filter(v=>(!F.mv||v.t==F.mv)&&[...F.q].every(x=>x=='C'?v.t!='d':(v.o+v.om).includes(x))&&(f==null||v.t=='l'&&(v.F=='?'?f<=500:f<=+v.F))),ok=v=>{const x=at(v,n);return x==null?null:x>0&&(t==null||x>=t)};
+ const yes=base.filter(v=>ok(v)&&!(f!=null&&v.F=='?')).sort((a,b)=>'sled'.indexOf(a.t)-'sled'.indexOf(b.t)||a.T-b.T),may=base.filter(v=>ok(v)==null&&(t==null||v.T>=t)||ok(v)&&f!=null&&v.F=='?');
+ $('cnt').textContent=yes.length==1?'1 uitvoering past':yes.length+' uitvoeringen passen';
+ $('cnth').textContent=!yes.length?'Laat een eis weg, of denk aan een tandwielkast: die geeft meer koppel bij minder toeren.':n==null&&t!=null?'Vul ook het toerental in: een stappenmotor verliest koppel als hij sneller draait.':'De lichtste motor staat eerst per type. Stappenmotor bij 48 V, DC bij 24 V, bij benadering. Hou zelf marge en laat de definitieve keuze narekenen.';if(F.q.has('C'))$('cnth').textContent+=' DC valt weg, want die is S2. Voor de andere geeft igus geen modus op: vraag na of continu mag.';
+ $('res').innerHTML=yes.map(v=>item(v,n)).join('')+(may.length?`<p class="hint">Past misschien ook, maar de catalogus geeft hier geen ${f!=null?'kracht per maat':'grafiek'}: ${may.map(v=>v.k+' NEMA'+v.ne).join(', ')}</p>`:'')};
+$('flt').onsubmit=e=>e.preventDefault();$('ft').oninput=$('fn').oninput=$('ff').oninput=pick;
+$('flt').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;if(b.parentNode.dataset.one)F.mv=F.mv==v?'':v;else F.q.has(v)?F.q.delete(v):F.q.add(v);pick()};
+$('clr').onclick=()=>{F.mv='';F.q.clear();$('ft').value=$('fn').value=$('ff').value='';pick()};
+$('res').onclick=e=>{const b=e.target.closest('[data-o]');if(b){const n=+b.dataset.o;open=open===n?'':n;pick();const x=$('res').querySelector(`[data-o="${n}"]`);x.focus({preventScroll:true})}};
+// overzicht
+$('when').innerHTML=W.map(([a,b])=>`<div><dt>${a}</dt><dd>${b.split(', ').length>2?b.split(', ')[0]+' t/m '+b.split(', ').pop().replace(/\D/g,''):b}</dd></div>`).join('');
+$('duo').innerHTML=D.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+$('st').innerHTML=[['Stap NEMA11 en 17','0,7 tot 1,8 A','D7 (2,7 A) of D1/D2'],['Stap NEMA23 en 24','2,5 tot 4,3 A','D8 (4 A, piek 5,5) of D1/D2'],['Stap NEMA34','6,4 A','D9 (7 A) of D1/D2'],['EC NEMA17 en 23','2,6 en 5,0 A','D1/D2 (7 A, piek 21)'],['EC NEMA24 en 34','7,5 en 8,7 A','D1/D2, stroom laten nakijken'],['DC tot 2,5 A','0,15 tot 2,3 A','D3 (2,5 A), D5/D6 of D1/D2'],['DC met spline','1,5 tot 5,0 A','D5/D6 (10 A) of D1/D2']].map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:'<b>'+x+'</b>'}</td>`).join('')}</tr>`).join('');
+$('sm').innerHTML=SM.map(([a,b,c,d])=>`<tr><td><b>${a}</b></td><td><b>${b}</b><br>${c}</td><td>${d}</td></tr>`).join('');
+let so=['',1];const COL=[['k','Motor'],['ne','NEMA'],['T','Koppel Nm'],['A','Stroom A'],['ip','Klasse'],['md','Modus'],['F','Kracht N'],['a','Artikel'],['pg','Pagina']];
+$('th').innerHTML=COL.map(([k,v])=>`<th><button data-s="${k}">${v}</button></th>`).join('');
+const table=()=>{const[k,d]=so;let r=[...V];const val=v=>k=='F'?+v.F||'':k=='ip'&&v.ip=='?'?'':v[k];if(k)r.sort((a,b)=>{const x=val(a),y=val(b);if(x==='')return y===''?0:1;if(y==='')return -1;return d*(k=='k'||k=='a'||k=='ip'||k=='md'?x.localeCompare(y,'nl',{numeric:true}):x-y)});
+ for(const b of $('th').querySelectorAll('button')){b.setAttribute('aria-pressed',b.dataset.s==k);b.parentNode.setAttribute('aria-sort',b.dataset.s!=k?'none':d>0?'ascending':'descending')}
+ $('tb').innerHTML=r.map(v=>`<tr><td><b>${v.k}</b></td><td>${v.ne||'-'}</td><td>${nl(v.T)}</td><td>${nl(v.A)}</td><td>${v.ip}</td><td>${v.md||'?'}</td><td>${v.F=='?'?'max. 500':v.F||'-'}</td><td>${v.a}</td><td>${v.pg}</td></tr>`).join('')};
+$('th').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.s;so=so[0]==k?[k,-so[1]]:[k,k=='T'||k=='A'||k=='F'?-1:1];table()}};
+// bediening
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.x){mopen=!mopen;modes();$('modes').querySelector('.more').focus({preventScroll:true});return}
+ mopen=false;const m=b.dataset.m;st.mode=m;if(PM.includes(m)){st.last=m;start()}else draw()};
+$('groups').onclick=e=>{const b=e.target.closest('button');if(b){st.grp=b.dataset.g;start()}};
+$('card').onclick=flip;$('yes').onclick=()=>{mark(true);i++;draw()};$('no').onclick=()=>{mark(false);i++;draw()};
+$('prev').onclick=()=>{if(i){i--;const c=deck[i];if(wrong.includes(c))wrong=wrong.filter(x=>x!=c);else right--;draw()}};
+$('side').onclick=()=>{st.rev=!st.rev;save();card()};$('mix').onclick=()=>start();
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||locked)return;const n=deck[i].n;for(const x of $('opts').children)if(x.dataset.n==n)x.className='ok';if(b.dataset.n!=n)b.className='ko';answer(b.dataset.n==n)};
+let sure=false;$('reset').onclick=()=>{if(!sure){sure=true;$('reset').textContent='Zeker? Tik nog eens om te wissen';return}sure=false;$('reset').textContent='Voortgang wissen';st.know={};draw()};
+addEventListener('keydown',e=>{if(st.mode!='cards'||$('cards').hidden)return;if(e.key=='ArrowRight')$('yes').click();else if(e.key=='ArrowLeft')$('no').click();else if(e.key==' '&&e.target==document.body){e.preventDefault();flip()}});
+start();
+}</script></body></html>
